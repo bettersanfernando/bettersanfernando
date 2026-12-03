@@ -54,9 +54,10 @@ approximate.
   RSC and segment, by path, by bot and by cache result needs Observability
   Plus, which is not available on Hobby (`payment_required`). Bots fetch only
   HTML, which suggests HTML dominates, but this is unmeasured.
-- **Unit basis.** Vercel states that ISR reads and writes are compressed
-  (changelog, 2025-01-30). It does not state whether the 8 KB unit is
-  counted on compressed or stored bytes. Unresolved discrepancy: at
+- **Unit basis.** Vercel's 2025-01-30 changelog says ISR reads and writes
+  are compressed, "using fewer ISR write and read units (8KB chunks)", so
+  units track compressed size. The codec, level and per-read rounding are
+  not documented. Unresolved discrepancy: at
   measured compressed sizes (HTML about 17–21 KB, about 3 units), 796K units
   over about 30 days implies more ISR reads a day than the about 3,900
   requests a day the metrics show. Possible causes: a different billing
@@ -119,8 +120,9 @@ fetched only on map pages and served by the CDN outside the ISR store.
 
 ### Estimated production effect (not measured)
 
-If ISR read bytes track compressed object size and HTML dominates reads:
-roughly 10–20% fewer ISR read units and a similar cut to the ISR share of
+This is not weighted by actual request mix: the per-route and per-type
+(HTML / RSC / segment) split of ISR reads is unavailable on Hobby. If HTML
+dominates reads, expect roughly 10–20% fewer ISR read units and a similar cut to the ISR share of
 Fast Origin Transfer, with larger savings when homepage or map pages miss.
 RSC and segment reads are essentially unchanged. Function transfer from
 the `force-dynamic` list pages is unaffected apart from the smaller
