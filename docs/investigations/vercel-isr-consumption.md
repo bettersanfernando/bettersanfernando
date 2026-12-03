@@ -108,22 +108,23 @@ approximate.
 ### Measured build payloads (same machine, command and environment)
 
 `vercel build` with `NEXT_PUBLIC_SITE_URL=https://bettersanfernando.org`,
-before `a216d40` and after `1fb8742`; gzip level 6, brotli quality 5. Vercel's
-own ISR compression codec and level are not documented, so compressed
-figures are indicative.
+before `a216d40` and after `f7d6f95` (final Phase 1 commit); gzip level 6,
+brotli quality 5. A second, independent build of `a216d40` reproduced the
+baseline byte-for-byte. Vercel's own ISR compression codec and level are not
+documented, so compressed figures are indicative.
 
 | Type (avg per entry)        | Entries | Raw KB                 | Gzip KB              | Brotli KB            |
 | --------------------------- | ------: | ---------------------- | -------------------- | -------------------- |
-| HTML                        |   1,109 | 163.0 → 105.3 (−35.4%) | 20.7 → 17.4 (−16.3%) | 16.9 → 14.6 (−13.2%) |
+| HTML                        |   1,109 | 163.0 → 105.6 (−35.3%) | 20.7 → 17.4 (−16.1%) | 16.9 → 14.6 (−13.2%) |
 | RSC                         |   1,109 | 43.8 → 42.9 (−2.0%)    | 8.4 → 8.2 (−2.9%)    | 7.9 → 7.7 (−2.0%)    |
 | Segment                     |   4,435 | 21.8 → 21.3 (−2.0%)    | 4.5 → 4.4 (−2.7%)    | 4.2 → 4.1 (−1.8%)    |
-| All page entries (total MB) |   6,653 | 333.8 → 265.2 (−20.5%) | 53.5 → 48.8 (−8.7%)  | 47.2 → 44.1 (−6.5%)  |
+| All page entries (total MB) |   6,653 | 333.8 → 265.5 (−20.5%) | 53.5 → 48.9 (−8.6%)  | 47.2 → 44.1 (−6.5%)  |
 
 | Page                | HTML gzip KB        | RSC gzip KB        | Segments (4) gzip KB |
 | ------------------- | ------------------- | ------------------ | -------------------- |
 | `/` (EN)            | 110.9 → 34.1 (−69%) | 90.3 → 16.5 (−82%) | 182.0 → 34.3 (−81%)  |
 | `/fil`              | 112.6 → 35.5 (−68%) | 91.1 → 17.2 (−81%) | 183.6 → 35.9 (−80%)  |
-| `/projects/map`     | 93.4 → 16.6 (−82%)  | 80.2 → 6.2 (−92%)  | 161.0 → 13.4 (−92%)  |
+| `/projects/map`     | 93.4 → 16.7 (−82%)  | 80.2 → 6.2 (−92%)  | 161.0 → 13.4 (−92%)  |
 | `/fil/projects/map` | 99.3 → 22.5 (−77%)  | 85.8 → 11.6 (−86%) | 172.4 → 24.3 (−86%)  |
 | Service detail      | 18.9 → 15.7 (−17%)  | unchanged          | unchanged            |
 | Project detail      | 19.2 → 16.3 (−15%)  | unchanged          | unchanged            |
