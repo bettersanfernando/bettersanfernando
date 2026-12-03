@@ -6,9 +6,6 @@ import { usePageT } from '../i18n/PageMessages';
 // must-revalidate, so a deploy with new geometry is picked up on next load.
 export const MAP_GEOMETRY_URL = '/map-geometry.json';
 
-export const MAP_LOAD_FAILED_MESSAGE =
-  'The interactive map could not be loaded. Refresh the page to try again.';
-
 interface MapGeometry {
   boundaries: readonly BarangayFeature[];
   cityBoundary: CityFeature;
@@ -23,7 +20,9 @@ function MapGeometryUnavailable({ className }: { className?: string }) {
       className={`${className ?? 'h-[26rem] w-full sm:h-[32rem] lg:h-full lg:min-h-[36rem]'} flex items-center justify-center bg-gray-100 px-4 text-center text-sm text-gray-600`}
       role="status"
     >
-      {t(MAP_LOAD_FAILED_MESSAGE)}
+      {t(
+        'The interactive map could not be loaded. Refresh the page to try again.'
+      )}
     </div>
   );
 }

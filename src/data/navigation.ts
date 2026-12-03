@@ -548,6 +548,9 @@ export const footerNavigation = {
       title: 'Public Information',
       links: [
         { label: 'City Offices', href: '/government/offices' },
+        // Keeps the project listing one hop from every page now that the
+        // mobile drawer's links are no longer server-rendered.
+        { label: 'City Projects', href: '/projects/city-projects' },
         { label: 'Contact the City', href: '/government/contact' },
         { label: 'Emergency Hotlines', href: '/government/hotlines' },
         { label: 'Official Government Links', href: '/government/links' },

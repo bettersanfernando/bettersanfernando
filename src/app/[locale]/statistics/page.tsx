@@ -1,6 +1,8 @@
 import {
   ArrowDown,
   ArrowRight,
+  Building2,
+  ChartPie,
   FolderKanban,
   Landmark,
   Library,
@@ -12,6 +14,8 @@ import Breadcrumbs from '../../../components/ui/Breadcrumbs';
 import { getStatisticsSummary } from '../../../data/civic/statisticsSummary';
 import { getLegislationSummary } from '../../../data/civic/legislationSummary';
 import { getPublicRecordsMetrics } from '../../../data/civic/publicRecordsCoverage';
+import { getHouseholdPopulation2024 } from '../../../data/civic/demographicProfile';
+import { getGovernmentStructureMetadata } from '../../../data/civic/governmentStructureSummary';
 import { buildPageMetadata } from '../../../lib/metadata';
 import { getPageT, type PageT } from '../../../i18n/server';
 
@@ -33,6 +37,8 @@ const numberFormatter = new Intl.NumberFormat('en-PH');
 const summary = getStatisticsSummary();
 const legislation = getLegislationSummary();
 const publicRecordsDatasetCount = getPublicRecordsMetrics().length;
+const households2024 = getHouseholdPopulation2024();
+const governmentStructure = getGovernmentStructureMetadata();
 
 const scopeDescription = (t: PageT) =>
   [
@@ -88,6 +94,23 @@ const topicThemes = (t: PageT) =>
             'What are the City’s barangays, geographic coverage, and basic institutional statistics?'
           ),
           action: t('Explore City Profile'),
+        },
+        {
+          href: '/statistics/demographics',
+          title: t('Demographics'),
+          icon: ChartPie,
+          measure:
+            households2024.cityNumberOfHouseholds === null
+              ? t('Not available')
+              : t('{{n}} households', {
+                  n: numberFormatter.format(
+                    households2024.cityNumberOfHouseholds
+                  ),
+                }),
+          question: t(
+            'What do the 2024 household counts, 2020 age and sex structure, and 2023 poverty estimate show for San Fernando?'
+          ),
+          action: t('Explore Demographics'),
         },
       ],
     },
@@ -146,6 +169,20 @@ const topicThemes = (t: PageT) =>
             'What datasets does BetterSanFernando publish, and what are the coverage limits of each?'
           ),
           action: t('Explore Public Records Statistics'),
+        },
+        {
+          href: '/statistics/government',
+          title: t('Government'),
+          icon: Building2,
+          measure: t('{{n}} published government records', {
+            n: numberFormatter.format(
+              governmentStructure.betterSanFernandoDirectoryRecordCount
+            ),
+          }),
+          question: t(
+            'Which City Government entities are in BetterSanFernando’s verified directory, and which relationships between them are source-supported?'
+          ),
+          action: t('Explore Government Statistics'),
         },
       ],
     },
@@ -318,7 +355,15 @@ export default async function Statistics() {
                   </h3>
                 </div>
 
-                <div className="mt-2 grid grid-cols-1 divide-y divide-gray-200 rounded-sm border border-gray-200 bg-white md:grid-cols-2 md:divide-x md:divide-y-0">
+                <div
+                  className={`mt-2 grid grid-cols-1 divide-y divide-gray-200 rounded-sm border border-gray-200 bg-white ${
+                    // Three-card themes go straight from one column to three,
+                    // so no column ever holds an orphaned card.
+                    topic.views.length === 3
+                      ? 'lg:grid-cols-3 lg:divide-x lg:divide-y-0'
+                      : 'md:grid-cols-2 md:divide-x md:divide-y-0'
+                  }`}
+                >
                   {topic.views.map(view => {
                     const Icon = view.icon;
                     return (

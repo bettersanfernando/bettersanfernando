@@ -86,9 +86,24 @@ approximate.
    same schema-parsed accessors (byte-identical values). Both map wrappers
    load it in parallel with the MapLibre chunk; a failed fetch shows a
    localized status message.
-3. `dynamicParams = false` on project and office detail routes. Service
-   detail is unchanged because wrong-category URLs must still 308 to the
-   canonical category (`smoke-batch7-http.ts`).
+3. `dynamicParams = false` on project and office detail routes. Every
+   published ID is prerendered, retired project IDs 308 in `next.config.ts`,
+   and `globalNotFound` serves the localized noindex 404 (verified EN/FIL).
+   **Service routes are deliberately excluded:** a valid slug under the
+   wrong category, and legacy one-segment slugs, must still 308 to the
+   canonical service URL at runtime (`smoke-batch7-http.ts`,
+   `smoke-batch4-dynamic-routes.ts`), which requires their fallback.
+   `smoke-static-locales.ts` and `docs/VERCEL-DEPLOYMENT-FOOTPRINT.md` now
+   encode this split.
+4. Link discoverability restored for what the drawer used to provide:
+   `/transparency` gains a "Public Records & Documents" catalog row (Full
+   Disclosure, Official Documents); `/statistics` gains Demographics and
+   Government cards (three-card themes use a 1→3 column grid); the footer's
+   Public Information group gains "City Projects" so the project listing
+   stays one hop from every page (`smoke-crawl-discovery.ts` requires it).
+5. Localization fix found during this follow-up: the map-failure string is
+   now a literal `t()` key registered for the home and projects-map bundles
+   (`smoke-page-localization.ts` failed on the first Phase 1 commit).
 
 ### Measured build payloads (same machine, command and environment)
 
@@ -131,21 +146,45 @@ and after deploy.
 
 ## Remaining options (not in Phase 1)
 
-- Link the four pages that lost sitewide internal links when the drawer
-  markup was removed (`/transparency/full-disclosure`,
-  `/transparency/documents`, `/statistics/demographics`,
-  `/statistics/government`) from their hub pages. They remain in the
-  footer-linked HTML sitemap and in `sitemap.xml`.
 - Crawler policy for SEO-tool and AI-training bots (deferred by decision).
 - Converting the `force-dynamic` list pages to static output plus
   client-side filtering (higher risk).
 
-## Known stale tests (pre-existing on `main`)
+## Internal-link depth (measured, accepted trade-off pending review)
 
-`scripts/smoke-batch7-http.ts` expects the pre-#38 FIL homepage title (line 691) and verbatim project titles across locales (line 734). Production
-`main` already serves the newer titles. With line 691 patched in a
-temporary copy, everything up to line 734 passed against a local
-production build (sitemap and hreflang parity, aliases, legacy service
-redirects, noindex 404s, query-state canonicals). Office-title parity and
-the FIL 404 page were then checked by hand; the remaining assertions
-(malformed-locale 404, breadcrumb JSON-LD) were not run.
+Breadth-first crawl from `/` over server-rendered anchors only, local
+production builds of `main` (`a216d40`) and this branch, 1,162 sitemap URLs.
+The hidden drawer used to give every page direct links to all 51 menu
+destinations, so removing it adds one hop for pages previously reached only
+that way. Every sitemap URL stays linked from server HTML and listed in
+`sitemap.xml`; `smoke-crawl-discovery.ts` passes.
+
+| Family           |   n | Deeper | Avg depth main → branch |
+| ---------------- | --: | -----: | ----------------------- |
+| Hub/info pages   |  82 |     28 | 1.48 → 1.82             |
+| Service category |  32 |     20 | 1.50 → 2.13             |
+| Service detail   | 354 |    120 | 2.88 → 3.22             |
+| Project detail   | 606 |    146 | 4.44 → 4.68             |
+| Office detail    |  88 |      0 | 3.23 → 3.23             |
+
+The 28 hub/info pages (14 per locale: statistics views, transparency
+sub-pages, procurement listings, project methodology) moved from depth 1 to 2,
+the same hub → page structure desktop navigation already had. 23 project
+details that were already 6 hops deep (pagination-only) moved beyond the
+crawl's depth-6 cap. No URL became unreachable from server HTML.
+
+## Test status
+
+All 54 smoke/check scripts were run. Pre-existing failures, identical on
+unmodified `main` (`a216d40`) — not regressions:
+
+- `project-statistics`, `project-cost-utilization` (already recorded in
+  `VERCEL-DEPLOYMENT-FOOTPRINT.md`), `contracts`, `services`, and
+  `batch5-routes` — expectations behind the current civic export.
+- `smoke-batch7-http.ts` lines 691 and 734 expect the pre-#38 FIL homepage
+  title and verbatim project titles; production `main` serves the newer
+  titles. With only those two assertions neutralized in a temporary copy,
+  the whole test passes against this branch.
+
+Everything else passes, including `crawl-discovery` and the updated
+`static-locales`.

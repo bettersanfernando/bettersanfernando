@@ -84,8 +84,12 @@ Discovery routes and icons remain outside that tree.
   unnecessary runtime fallbacks for unsupported locale values. This cannot be
   set on the shared layout: the installed static-path builder combines the
   setting across segments, which would disable necessary record fallbacks too.
-- The four civic-record families retain blocking fallbacks for legacy service
-  redirects, category corrections, and localized missing-record responses.
+- The two service-record families retain blocking fallbacks for legacy service
+  redirects and category corrections. Since `perf/isr-payload-phase1`
+  (2026-12-03), `/projects/[projectId]` and `/government/offices/[officeId]`
+  set `dynamicParams = false`: every published ID is prerendered, retired
+  project IDs 308 in `next.config.ts`, and unknown IDs get the same localized
+  noindex 404 from `globalNotFound` without an on-demand render.
   Their known generated paths are static. Next's experimental `globalNotFound`
   restores the existing full server-rendered shell, language, noindex directive,
   and real 404 status for unmatched URLs. It reuses the same layout and 404 UI.
@@ -117,10 +121,10 @@ to redirect bookmarked legacy listing filters to `/projects/city-projects`.
 It also remains dynamic. These 12 families serve both locales.
 
 There is also one dynamic global localized 404, plus blocking fallbacks for
-`/services/[category]`, `/services/[category]/[serviceSlug]`,
-`/projects/[projectId]`, and `/government/offices/[officeId]`. Known valid URLs
-in those four families use prerendered output; only fallback requests need
-their functions. There are no runtime discovery handlers. The Filipino-only
+`/services/[category]` and `/services/[category]/[serviceSlug]` (project and
+office detail dropped theirs on 2026-12-03; see above). Known valid URLs in
+those families use prerendered output; only fallback requests need their
+functions. There are no runtime discovery handlers. The Filipino-only
 Proxy remains separate from these app-function counts.
 
 ### Measurement and verification

@@ -437,6 +437,26 @@ assert.match(
   /setIsMobileOpen\(open => !open\);\s*setHasOpenedMobile\(true\);/,
   'the mobile menu trigger must mark the drawer as opened'
 );
+// With the drawer deferred, these mega-menu destinations rely on their hub
+// pages (plus the footer-linked HTML sitemap) for server-rendered links.
+for (const [hub, hrefs] of [
+  [
+    'src/app/[locale]/transparency/page.tsx',
+    ['/transparency/full-disclosure', '/transparency/documents'],
+  ],
+  [
+    'src/app/[locale]/statistics/page.tsx',
+    ['/statistics/demographics', '/statistics/government'],
+  ],
+] as const) {
+  const hubSource = readFileSync(hub, 'utf8');
+  for (const href of hrefs) {
+    assert.ok(
+      hubSource.includes(`'${href}'`),
+      `${hub} must link ${href} in server-rendered HTML`
+    );
+  }
+}
 
 // Regression guard for the exact bug this rebalance fixes: every mega
 // menu's section count must map to its own dedicated grid-cols-N class in

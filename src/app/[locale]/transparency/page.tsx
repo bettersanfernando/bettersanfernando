@@ -3,6 +3,7 @@ import {
   Building2,
   Database,
   FileSearch,
+  FileText,
   Info,
   Landmark,
   Layers,
@@ -106,6 +107,17 @@ const catalog = (t: PageT): CatalogRow[] =>
         'Selected official aggregate finance reports, shown as reported by their source rather than combined into one total.'
       ),
       links: [['/transparency/finance', t('Explore City Finances')]],
+    },
+    {
+      title: t('Public Records & Documents'),
+      icon: FileText,
+      description: t(
+        'Verified Full Disclosure Policy report metadata and a partial collection of official City Government documents.'
+      ),
+      links: [
+        ['/transparency/full-disclosure', t('View Full Disclosure reports')],
+        ['/transparency/documents', t('View official documents')],
+      ],
     },
     {
       title: t('Population & Geography'),

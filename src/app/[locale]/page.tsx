@@ -31,7 +31,6 @@ import {
 } from '../../data/civic/demographics';
 import { aggregatePopulationStatistics } from '../../data/civic/populationStatistics';
 import { getBarangayBoundaries } from '../../data/civic/geography';
-import { MAP_LOAD_FAILED_MESSAGE } from '../../components/projects/withMapGeometry';
 import { aggregateProjectsByBarangay } from '../../data/civic/projectMap';
 import { getProjects } from '../../data/civic/projects';
 import { getLegislationSummary } from '../../data/civic/legislationSummary';
@@ -62,7 +61,10 @@ export default async function Home() {
   // so BarangayProjectMap only ever needs these keys here — passing the
   // full home bundle would leak every other English key into the fil HTML.
   const mapMessages = {
-    [MAP_LOAD_FAILED_MESSAGE]: messages[MAP_LOAD_FAILED_MESSAGE],
+    'The interactive map could not be loaded. Refresh the page to try again.':
+      messages[
+        'The interactive map could not be loaded. Refresh the page to try again.'
+      ],
     'Interactive barangay project distribution map':
       messages['Interactive barangay project distribution map'],
     'The interactive map cannot be displayed because your browser graphics support is unavailable.':
