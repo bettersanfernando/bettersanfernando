@@ -5,10 +5,7 @@ import dynamic from 'next/dynamic';
 import Link from '../../../../components/i18n/LocaleLink';
 import { RotateCcw, Search } from 'lucide-react';
 import PageLoading from '../../../../components/ui/PageLoading';
-import type {
-  BarangayFeature,
-  CityFeature,
-} from '../../../../data/civic/geography';
+import { withMapGeometry } from '../../../../components/projects/withMapGeometry';
 import type { BarangayProjectSummary } from '../../../../data/civic/projectMap';
 import {
   ProjectLifecycleStatus,
@@ -23,7 +20,10 @@ import { usePageT } from '../../../../components/i18n/PageMessages';
 // wrapping it) owns the dynamic import — MapLibre's `window`/DOM access
 // never runs during server rendering.
 const BarangayProjectMap = dynamic(
-  () => import('../../../../components/projects/BarangayProjectMap'),
+  () =>
+    withMapGeometry(
+      import('../../../../components/projects/BarangayProjectMap')
+    ),
   { ssr: false, loading: () => <PageLoading /> }
 );
 
@@ -41,14 +41,10 @@ const selectClass =
   'h-10 rounded-sm border border-gray-300 bg-white px-3 text-sm text-gray-900 focus:border-[#0066EB] focus:outline-none focus:ring-2 focus:ring-[#0066EB]/20';
 
 export default function ProjectMapView({
-  boundaries,
-  cityBoundary,
   barangays,
   attributedProjects,
   unattributedProjects,
 }: {
-  boundaries: readonly BarangayFeature[];
-  cityBoundary: CityFeature;
   barangays: readonly BarangayProjectSummary[];
   attributedProjects: number;
   unattributedProjects: number;
@@ -164,8 +160,6 @@ export default function ProjectMapView({
       <div className="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] lg:items-stretch">
         <div className="min-w-0 overflow-hidden rounded-sm border border-gray-200 lg:h-full">
           <BarangayProjectMap
-            boundaries={boundaries}
-            cityBoundary={cityBoundary}
             summaries={barangays}
             selectedPsgc={selectedPsgc}
             onSelect={setSelectedPsgc}

@@ -425,6 +425,18 @@ assert.match(
   /item\.sections\.map\(section =>/,
   'mobile navigation must render from the same item.sections structure, not a separate mobile-only data model'
 );
+// The closed drawer must stay out of every prerendered page (~57 KB each):
+// its shell keeps id/inert/dialog semantics, its contents mount on first open.
+assert.match(
+  navbarSource,
+  /id="mobile-navigation"[\s\S]*?inert=\{!isMobileOpen\}[\s\S]*?>\s*\{hasOpenedMobile && \(/,
+  'mobile drawer contents must mount only after the first open, inside the persistent inert drawer shell'
+);
+assert.match(
+  navbarSource,
+  /setIsMobileOpen\(open => !open\);\s*setHasOpenedMobile\(true\);/,
+  'the mobile menu trigger must mark the drawer as opened'
+);
 
 // Regression guard for the exact bug this rebalance fixes: every mega
 // menu's section count must map to its own dedicated grid-cols-N class in

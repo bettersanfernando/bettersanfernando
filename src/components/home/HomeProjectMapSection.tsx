@@ -5,12 +5,12 @@ import dynamic from 'next/dynamic';
 import { useTranslation } from 'react-i18next';
 import Link from '../i18n/LocaleLink';
 import { ArrowRight, ChevronLeft } from 'lucide-react';
-import type { BarangayFeature, CityFeature } from '../../data/civic/geography';
 import type { BarangayProjectSummary } from '../../data/civic/projectMap';
 import PageLoading from '../ui/PageLoading';
+import { withMapGeometry } from '../projects/withMapGeometry';
 
 const BarangayProjectMap = dynamic(
-  () => import('../projects/BarangayProjectMap'),
+  () => withMapGeometry(import('../projects/BarangayProjectMap')),
   {
     ssr: false,
     loading: () => (
@@ -22,8 +22,6 @@ const BarangayProjectMap = dynamic(
 );
 
 interface HomeProjectMapSectionProps {
-  boundaries: readonly BarangayFeature[];
-  cityBoundary: CityFeature;
   summaries: readonly BarangayProjectSummary[];
   totalProjects: number;
   attributedProjects: number;
@@ -31,8 +29,6 @@ interface HomeProjectMapSectionProps {
 }
 
 export default function HomeProjectMapSection({
-  boundaries,
-  cityBoundary,
   summaries,
   totalProjects,
   attributedProjects,
@@ -48,8 +44,6 @@ export default function HomeProjectMapSection({
       {/* Left: Locked Curated Map View (63%) */}
       <div className="relative aspect-square w-full overflow-hidden rounded-sm border border-gray-200 bg-gray-50 sm:aspect-[4/3] lg:aspect-[16/10] lg:h-full">
         <BarangayProjectMap
-          boundaries={boundaries}
-          cityBoundary={cityBoundary}
           summaries={summaries}
           selectedPsgc={selectedPsgc}
           onSelect={setSelectedPsgc}
@@ -207,7 +201,7 @@ export default function HomeProjectMapSection({
               <p className="mt-3 text-xs leading-relaxed text-gray-500">
                 {t('home.map.breakdown', {
                   attributed: attributedProjects,
-                  barangays: boundaries.length,
+                  barangays: summaries.length,
                   unassigned: unattributedProjects,
                   total: totalProjects,
                 })}

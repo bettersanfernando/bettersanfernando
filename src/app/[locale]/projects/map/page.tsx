@@ -1,9 +1,6 @@
 import Link from '../../../../components/i18n/LocaleLink';
 import Breadcrumbs from '../../../../components/ui/Breadcrumbs';
-import {
-  getBarangayBoundaries,
-  getCityBoundary,
-} from '../../../../data/civic/geography';
+import { getBarangayBoundaries } from '../../../../data/civic/geography';
 import { aggregateProjectsByBarangay } from '../../../../data/civic/projectMap';
 import { getProjects } from '../../../../data/civic/projects';
 import ProjectMapView from './project-map-view';
@@ -40,9 +37,10 @@ export async function generateMetadata() {
 export default async function ProjectMapPage() {
   const { t, messages } = await getPageT('projects-map');
   const projects = getProjects();
-  const boundaries = getBarangayBoundaries();
-  const cityBoundary = getCityBoundary();
-  const distribution = aggregateProjectsByBarangay(projects, boundaries);
+  const distribution = aggregateProjectsByBarangay(
+    projects,
+    getBarangayBoundaries()
+  );
 
   const top10 = [...distribution.barangays]
     .sort(
@@ -117,8 +115,6 @@ export default async function ProjectMapPage() {
 
         <PageMessages messages={messages}>
           <ProjectMapView
-            boundaries={boundaries}
-            cityBoundary={cityBoundary}
             barangays={distribution.barangays}
             attributedProjects={distribution.attributedProjects}
             unattributedProjects={distribution.unattributedProjects}

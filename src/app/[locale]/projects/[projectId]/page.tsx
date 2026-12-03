@@ -24,6 +24,10 @@ export function generateStaticParams() {
   return getProjects().map(project => ({ projectId: project.id }));
 }
 
+// Every published ID is prerendered above and retired IDs 308 in
+// next.config.ts, so unknown IDs 404 without an on-demand render/ISR write.
+export const dynamicParams = false;
+
 export async function generateMetadata({
   params,
 }: {

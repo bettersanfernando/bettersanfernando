@@ -30,10 +30,8 @@ import {
   getCityTotalPopulation,
 } from '../../data/civic/demographics';
 import { aggregatePopulationStatistics } from '../../data/civic/populationStatistics';
-import {
-  getBarangayBoundaries,
-  getCityBoundary,
-} from '../../data/civic/geography';
+import { getBarangayBoundaries } from '../../data/civic/geography';
+import { MAP_LOAD_FAILED_MESSAGE } from '../../components/projects/withMapGeometry';
 import { aggregateProjectsByBarangay } from '../../data/civic/projectMap';
 import { getProjects } from '../../data/civic/projects';
 import { getLegislationSummary } from '../../data/civic/legislationSummary';
@@ -61,9 +59,10 @@ export const metadata = {
 export default async function Home() {
   const { t, locale, messages } = await getPageT('home');
   // HomeProjectMapSection always renders the map with lifecycleFilter={null},
-  // so BarangayProjectMap only ever needs these four keys here — passing the
+  // so BarangayProjectMap only ever needs these keys here — passing the
   // full home bundle would leak every other English key into the fil HTML.
   const mapMessages = {
+    [MAP_LOAD_FAILED_MESSAGE]: messages[MAP_LOAD_FAILED_MESSAGE],
     'Interactive barangay project distribution map':
       messages['Interactive barangay project distribution map'],
     'The interactive map cannot be displayed because your browser graphics support is unavailable.':
@@ -79,9 +78,10 @@ export default async function Home() {
   const summary = getHomeSummary();
   const services = getServices();
   const projects = getProjects();
-  const boundaries = getBarangayBoundaries();
-  const cityBoundary = getCityBoundary();
-  const distribution = aggregateProjectsByBarangay(projects, boundaries);
+  const distribution = aggregateProjectsByBarangay(
+    projects,
+    getBarangayBoundaries()
+  );
   const legislationSummary = getLegislationSummary();
   const fdpRecords = getFullDisclosureRecords();
   const financeReports = getFinanceReports();
@@ -603,8 +603,6 @@ export default async function Home() {
           <div className="mt-8">
             <PageMessages messages={mapMessages}>
               <HomeProjectMapSection
-                boundaries={boundaries}
-                cityBoundary={cityBoundary}
                 summaries={distribution.barangays}
                 totalProjects={distribution.totalProjects}
                 attributedProjects={distribution.attributedProjects}

@@ -218,6 +218,9 @@ function QueryAwareCivicUtilityBar({
 
 export default function Navbar() {
   const [isMobileOpen, setIsMobileOpen] = useState(false);
+  // The closed drawer's links were ~57 KB of every prerendered page; mount
+  // them on first open and keep them mounted so later opens still animate.
+  const [hasOpenedMobile, setHasOpenedMobile] = useState(false);
   const [openDesktopMenu, setOpenDesktopMenu] = useState<NavigationId | null>(
     null
   );
@@ -459,6 +462,7 @@ export default function Navbar() {
             type="button"
             onClick={() => {
               setIsMobileOpen(open => !open);
+              setHasOpenedMobile(true);
               setOpenMobileMenu(null);
             }}
             aria-expanded={isMobileOpen}
@@ -555,238 +559,245 @@ export default function Navbar() {
           inert={!isMobileOpen}
           className={`fixed inset-y-0 right-0 z-[61] flex w-full max-w-full flex-col bg-white shadow-[-12px_0_40px_rgba(15,23,42,0.14)] transition-transform duration-[250ms] motion-reduce:transition-none sm:w-[min(92vw,420px)] xl:hidden ${isMobileOpen ? 'translate-x-0' : 'pointer-events-none translate-x-full'}`}
         >
-          <div className="flex h-16 shrink-0 items-center justify-between border-b border-gray-100 bg-white px-5">
-            <Link
-              href={withLocalePrefix('/', currentLanguage)}
-              onClick={closeNavigation}
-              className={`rounded-md ${focusStyles}`}
-            >
-              <BrandLogo />
-            </Link>
-            <button
-              type="button"
-              onClick={closeNavigation}
-              aria-label={t('navigation.accessibility.closeMenu')}
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-900 ${focusStyles}`}
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
+          {hasOpenedMobile && (
+            <>
+              <div className="flex h-16 shrink-0 items-center justify-between border-b border-gray-100 bg-white px-5">
+                <Link
+                  href={withLocalePrefix('/', currentLanguage)}
+                  onClick={closeNavigation}
+                  className={`rounded-md ${focusStyles}`}
+                >
+                  <BrandLogo />
+                </Link>
+                <button
+                  type="button"
+                  onClick={closeNavigation}
+                  aria-label={t('navigation.accessibility.closeMenu')}
+                  className={`inline-flex h-10 w-10 items-center justify-center rounded-lg text-slate-700 transition-colors duration-200 hover:bg-slate-100 hover:text-slate-900 ${focusStyles}`}
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
 
-          <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
-            <Link
-              href={withLocalePrefix(searchNavigation.href, currentLanguage)}
-              onClick={closeNavigation}
-              className={`group mb-4 flex min-h-[48px] items-center justify-between rounded-md border border-gray-200/90 bg-gray-50/60 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition-colors duration-200 hover:border-primary-300 hover:bg-primary-50/50 hover:text-primary-800 ${focusStyles}`}
-            >
-              <span className="flex items-center gap-2.5">
-                <Search
-                  className="h-4 w-4 text-slate-500 transition-colors group-hover:text-primary-700"
-                  aria-hidden="true"
-                />
-                <span>{t(searchNavigation.labelKey)}</span>
-              </span>
-              <ChevronRight
-                className="h-4 w-4 text-slate-400 transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-primary-700"
-                aria-hidden="true"
-              />
-            </Link>
+              <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4">
+                <Link
+                  href={withLocalePrefix(
+                    searchNavigation.href,
+                    currentLanguage
+                  )}
+                  onClick={closeNavigation}
+                  className={`group mb-4 flex min-h-[48px] items-center justify-between rounded-md border border-gray-200/90 bg-gray-50/60 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition-colors duration-200 hover:border-primary-300 hover:bg-primary-50/50 hover:text-primary-800 ${focusStyles}`}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Search
+                      className="h-4 w-4 text-slate-500 transition-colors group-hover:text-primary-700"
+                      aria-hidden="true"
+                    />
+                    <span>{t(searchNavigation.labelKey)}</span>
+                  </span>
+                  <ChevronRight
+                    className="h-4 w-4 text-slate-400 transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-primary-700"
+                    aria-hidden="true"
+                  />
+                </Link>
 
-            <nav aria-label={t('navigation.accessibility.primary')}>
-              <div className="space-y-1">
-                {mainNavigation.map(item => {
-                  const isActive = activeNavigationId === item.id;
-                  const isOpen = openMobileMenu === item.id;
+                <nav aria-label={t('navigation.accessibility.primary')}>
+                  <div className="space-y-1">
+                    {mainNavigation.map(item => {
+                      const isActive = activeNavigationId === item.id;
+                      const isOpen = openMobileMenu === item.id;
 
-                  if (item.sections) {
-                    return (
-                      <div key={item.id}>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            setOpenMobileMenu(isOpen ? null : item.id)
-                          }
-                          aria-expanded={isOpen}
-                          aria-controls={`mobile-mega-${item.id}`}
-                          aria-label={t(
-                            isOpen
-                              ? 'navigation.accessibility.closeSection'
-                              : 'navigation.accessibility.openSection',
-                            { section: t(item.labelKey) }
-                          )}
-                          className={`flex min-h-[50px] w-full items-center justify-between rounded-md px-3.5 py-3 text-left text-[15px] font-medium transition-colors duration-200 ${focusStyles} ${
-                            isActive
-                              ? 'bg-[#F3F6FB] font-semibold text-primary-700'
-                              : 'text-slate-800 hover:bg-slate-50 hover:text-slate-950'
-                          }`}
-                        >
-                          <span>{t(item.labelKey)}</span>
-                          <ChevronDown
-                            className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
-                              isOpen ? 'rotate-180 text-primary-700' : ''
-                            }`}
-                            aria-hidden="true"
-                          />
-                        </button>
+                      if (item.sections) {
+                        return (
+                          <div key={item.id}>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setOpenMobileMenu(isOpen ? null : item.id)
+                              }
+                              aria-expanded={isOpen}
+                              aria-controls={`mobile-mega-${item.id}`}
+                              aria-label={t(
+                                isOpen
+                                  ? 'navigation.accessibility.closeSection'
+                                  : 'navigation.accessibility.openSection',
+                                { section: t(item.labelKey) }
+                              )}
+                              className={`flex min-h-[50px] w-full items-center justify-between rounded-md px-3.5 py-3 text-left text-[15px] font-medium transition-colors duration-200 ${focusStyles} ${
+                                isActive
+                                  ? 'bg-[#F3F6FB] font-semibold text-primary-700'
+                                  : 'text-slate-800 hover:bg-slate-50 hover:text-slate-950'
+                              }`}
+                            >
+                              <span>{t(item.labelKey)}</span>
+                              <ChevronDown
+                                className={`h-4 w-4 shrink-0 text-slate-400 transition-transform duration-200 ${
+                                  isOpen ? 'rotate-180 text-primary-700' : ''
+                                }`}
+                                aria-hidden="true"
+                              />
+                            </button>
 
-                        <div
-                          id={`mobile-mega-${item.id}`}
-                          className={`grid transition-[grid-template-rows,opacity] duration-[250ms] motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
-                        >
-                          <div className="min-h-0 overflow-hidden">
-                            <div className="space-y-4 pt-1 pb-3 pl-3.5 pr-1">
-                              <Link
-                                href={withLocalePrefix(
-                                  item.href,
-                                  currentLanguage
-                                )}
-                                onClick={closeNavigation}
-                                className={`group flex min-h-[44px] items-center justify-between rounded-md px-3 py-2.5 text-sm font-semibold text-primary-700 transition-colors duration-150 hover:bg-primary-50 hover:text-primary-800 ${focusStyles}`}
-                              >
-                                <span>
-                                  {t('navigation.viewOverview', {
-                                    section: t(item.labelKey),
-                                  })}
-                                </span>
-                                <ChevronRight
-                                  className="h-4 w-4 text-primary-600 transition-transform duration-150 group-hover:translate-x-0.5"
-                                  aria-hidden="true"
-                                />
-                              </Link>
-
-                              {item.sections.map(section => {
-                                const sectionIdx =
-                                  item.sections!.indexOf(section);
-                                return (
-                                  <div
-                                    key={section.labelKey}
-                                    className="space-y-1"
+                            <div
+                              id={`mobile-mega-${item.id}`}
+                              className={`grid transition-[grid-template-rows,opacity] duration-[250ms] motion-reduce:transition-none ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'}`}
+                            >
+                              <div className="min-h-0 overflow-hidden">
+                                <div className="space-y-4 pt-1 pb-3 pl-3.5 pr-1">
+                                  <Link
+                                    href={withLocalePrefix(
+                                      item.href,
+                                      currentLanguage
+                                    )}
+                                    onClick={closeNavigation}
+                                    className={`group flex min-h-[44px] items-center justify-between rounded-md px-3 py-2.5 text-sm font-semibold text-primary-700 transition-colors duration-150 hover:bg-primary-50 hover:text-primary-800 ${focusStyles}`}
                                   >
-                                    <div className="flex items-center gap-2 border-b border-gray-100 px-3 pt-2 pb-1.5">
-                                      <span
-                                        className="rounded bg-primary-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-primary-600"
-                                        aria-hidden="true"
-                                      >
-                                        {String(sectionIdx + 1).padStart(
-                                          2,
-                                          '0'
-                                        )}
-                                      </span>
-                                      <h2 className="text-xs font-semibold text-gray-900">
-                                        {t(section.labelKey)}
-                                      </h2>
-                                    </div>
-                                    <ul className="space-y-0.5">
-                                      {section.items.map(destination => {
-                                        const isExternal =
-                                          destination.kind === 'external';
-                                        const linkClasses = `group flex min-h-[44px] w-full items-center justify-between rounded-md px-3 py-2 text-sm text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-950 ${focusStyles}`;
-                                        return (
-                                          <li key={destination.href}>
-                                            {isExternal ? (
-                                              <a
-                                                href={destination.href}
-                                                className={linkClasses}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                onClick={closeNavigation}
-                                              >
-                                                <span className="leading-snug">
-                                                  {t(destination.labelKey)}
-                                                </span>
-                                                <ExternalLink
-                                                  className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-primary-700"
-                                                  aria-hidden="true"
-                                                />
-                                              </a>
-                                            ) : (
-                                              <Link
-                                                href={withLocalePrefix(
-                                                  destination.href,
-                                                  currentLanguage
-                                                )}
-                                                className={linkClasses}
-                                                onClick={closeNavigation}
-                                              >
-                                                <span className="leading-snug">
-                                                  {t(destination.labelKey)}
-                                                </span>
-                                                <ChevronRight
-                                                  className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:text-primary-700"
-                                                  aria-hidden="true"
-                                                />
-                                              </Link>
-                                            )}
-                                          </li>
-                                        );
+                                    <span>
+                                      {t('navigation.viewOverview', {
+                                        section: t(item.labelKey),
                                       })}
-                                    </ul>
-                                  </div>
-                                );
-                              })}
+                                    </span>
+                                    <ChevronRight
+                                      className="h-4 w-4 text-primary-600 transition-transform duration-150 group-hover:translate-x-0.5"
+                                      aria-hidden="true"
+                                    />
+                                  </Link>
+
+                                  {item.sections.map(section => {
+                                    const sectionIdx =
+                                      item.sections!.indexOf(section);
+                                    return (
+                                      <div
+                                        key={section.labelKey}
+                                        className="space-y-1"
+                                      >
+                                        <div className="flex items-center gap-2 border-b border-gray-100 px-3 pt-2 pb-1.5">
+                                          <span
+                                            className="rounded bg-primary-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-primary-600"
+                                            aria-hidden="true"
+                                          >
+                                            {String(sectionIdx + 1).padStart(
+                                              2,
+                                              '0'
+                                            )}
+                                          </span>
+                                          <h2 className="text-xs font-semibold text-gray-900">
+                                            {t(section.labelKey)}
+                                          </h2>
+                                        </div>
+                                        <ul className="space-y-0.5">
+                                          {section.items.map(destination => {
+                                            const isExternal =
+                                              destination.kind === 'external';
+                                            const linkClasses = `group flex min-h-[44px] w-full items-center justify-between rounded-md px-3 py-2 text-sm text-slate-700 transition-colors duration-150 hover:bg-slate-50 hover:text-slate-950 ${focusStyles}`;
+                                            return (
+                                              <li key={destination.href}>
+                                                {isExternal ? (
+                                                  <a
+                                                    href={destination.href}
+                                                    className={linkClasses}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    onClick={closeNavigation}
+                                                  >
+                                                    <span className="leading-snug">
+                                                      {t(destination.labelKey)}
+                                                    </span>
+                                                    <ExternalLink
+                                                      className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-primary-700"
+                                                      aria-hidden="true"
+                                                    />
+                                                  </a>
+                                                ) : (
+                                                  <Link
+                                                    href={withLocalePrefix(
+                                                      destination.href,
+                                                      currentLanguage
+                                                    )}
+                                                    className={linkClasses}
+                                                    onClick={closeNavigation}
+                                                  >
+                                                    <span className="leading-snug">
+                                                      {t(destination.labelKey)}
+                                                    </span>
+                                                    <ChevronRight
+                                                      className="h-3.5 w-3.5 shrink-0 text-slate-400 transition-[transform,color] duration-150 group-hover:translate-x-0.5 group-hover:text-primary-700"
+                                                      aria-hidden="true"
+                                                    />
+                                                  </Link>
+                                                )}
+                                              </li>
+                                            );
+                                          })}
+                                        </ul>
+                                      </div>
+                                    );
+                                  })}
+                                </div>
+                              </div>
                             </div>
                           </div>
+                        );
+                      }
+
+                      return (
+                        <div key={item.id}>
+                          <Link
+                            href={withLocalePrefix(item.href, currentLanguage)}
+                            onClick={closeNavigation}
+                            aria-current={isActive ? 'page' : undefined}
+                            className={`group flex min-h-[50px] items-center justify-between rounded-md px-3.5 py-3 text-[15px] font-medium transition-colors duration-200 ${focusStyles} ${
+                              isActive
+                                ? 'bg-[#F3F6FB] font-semibold text-primary-700'
+                                : 'text-slate-800 hover:bg-slate-50 hover:text-slate-950'
+                            }`}
+                          >
+                            <span className="flex items-center gap-2.5">
+                              {item.id === 'home' && (
+                                <House
+                                  className="h-4 w-4 text-slate-400"
+                                  aria-hidden="true"
+                                />
+                              )}
+                              <span>{t(item.labelKey)}</span>
+                            </span>
+                            {item.id !== 'home' && (
+                              <ChevronRight
+                                className="h-4 w-4 text-slate-400 transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-primary-700"
+                                aria-hidden="true"
+                              />
+                            )}
+                          </Link>
                         </div>
-                      </div>
-                    );
-                  }
-
-                  return (
-                    <div key={item.id}>
-                      <Link
-                        href={withLocalePrefix(item.href, currentLanguage)}
-                        onClick={closeNavigation}
-                        aria-current={isActive ? 'page' : undefined}
-                        className={`group flex min-h-[50px] items-center justify-between rounded-md px-3.5 py-3 text-[15px] font-medium transition-colors duration-200 ${focusStyles} ${
-                          isActive
-                            ? 'bg-[#F3F6FB] font-semibold text-primary-700'
-                            : 'text-slate-800 hover:bg-slate-50 hover:text-slate-950'
-                        }`}
-                      >
-                        <span className="flex items-center gap-2.5">
-                          {item.id === 'home' && (
-                            <House
-                              className="h-4 w-4 text-slate-400"
-                              aria-hidden="true"
-                            />
-                          )}
-                          <span>{t(item.labelKey)}</span>
-                        </span>
-                        {item.id !== 'home' && (
-                          <ChevronRight
-                            className="h-4 w-4 text-slate-400 transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-primary-700"
-                            aria-hidden="true"
-                          />
-                        )}
-                      </Link>
-                    </div>
-                  );
-                })}
+                      );
+                    })}
+                  </div>
+                </nav>
               </div>
-            </nav>
-          </div>
 
-          <div className="shrink-0 p-4 pt-1">
-            <div className="relative overflow-hidden rounded-md bg-[#002EAC] p-4 text-white">
-              <div className="relative z-10">
-                <span className="block font-mono text-[10px] font-semibold tracking-wider text-blue-200 uppercase">
-                  BETTER SAN FERNANDO
-                </span>
-                <p className="mt-1 text-sm font-medium leading-snug text-white">
-                  {t('navigation.brandPanel.tagline')}
-                </p>
-                <p className="mt-3 text-xs text-blue-100/80">
-                  San Fernando, Pampanga
-                </p>
+              <div className="shrink-0 p-4 pt-1">
+                <div className="relative overflow-hidden rounded-md bg-[#002EAC] p-4 text-white">
+                  <div className="relative z-10">
+                    <span className="block font-mono text-[10px] font-semibold tracking-wider text-blue-200 uppercase">
+                      BETTER SAN FERNANDO
+                    </span>
+                    <p className="mt-1 text-sm font-medium leading-snug text-white">
+                      {t('navigation.brandPanel.tagline')}
+                    </p>
+                    <p className="mt-3 text-xs text-blue-100/80">
+                      San Fernando, Pampanga
+                    </p>
+                  </div>
+                  <img
+                    src="/assets/brand/illustrations/san-fernando-civic-skyline-blue.png"
+                    alt=""
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -right-4 -bottom-1 h-20 w-auto object-contain opacity-15 select-none"
+                  />
+                </div>
               </div>
-              <img
-                src="/assets/brand/illustrations/san-fernando-civic-skyline-blue.png"
-                alt=""
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-4 -bottom-1 h-20 w-auto object-contain opacity-15 select-none"
-              />
-            </div>
-          </div>
+            </>
+          )}
         </aside>
       </nav>
     </header>

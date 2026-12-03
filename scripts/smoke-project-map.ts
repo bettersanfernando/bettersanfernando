@@ -7,6 +7,10 @@ import * as TypeScript from 'typescript';
 import { GPUInitializationError, LngLatBounds } from 'maplibre-gl';
 import { getProjects } from '../src/data/civic/projects.ts';
 import { BarangaysGeojsonSchema } from '../src/data/civic/geography.schemas.ts';
+import {
+  getBarangayBoundaries,
+  getCityBoundary,
+} from '../src/data/civic/geography.ts';
 import { aggregateProjectsByBarangay } from '../src/data/civic/projectMap.ts';
 
 type MapInitializationMode = 'success' | 'gpu-error' | 'unexpected-error';
@@ -180,6 +184,46 @@ for (const asset of [
   assert(
     existsSync(fileURLToPath(new URL(`../${asset}`, import.meta.url))),
     `${asset} is missing — run \`node scripts/sync-maplibre-worker.mjs\` (or \`pnpm install\`)`
+  );
+}
+
+// The map's geometry is a static file (scripts/sync-map-geometry.ts), not
+// props: it must exist, match the validated accessors exactly, and never be
+// serialized back into the homepage or /projects/map HTML/RSC payloads.
+const mapGeometryPath = fileURLToPath(
+  new URL('../public/map-geometry.json', import.meta.url)
+);
+assert(
+  existsSync(mapGeometryPath),
+  'public/map-geometry.json is missing — run `node --experimental-strip-types scripts/sync-map-geometry.ts` (or `pnpm install`)'
+);
+assert.deepEqual(
+  JSON.parse(readFileSync(mapGeometryPath, 'utf8')),
+  JSON.parse(
+    JSON.stringify({
+      boundaries: getBarangayBoundaries(),
+      cityBoundary: getCityBoundary(),
+    })
+  ),
+  'public/map-geometry.json is stale — rerun scripts/sync-map-geometry.ts'
+);
+for (const wrapper of [
+  'src/components/home/HomeProjectMapSection.tsx',
+  'src/app/[locale]/projects/map/project-map-view.tsx',
+]) {
+  const source = readFileSync(
+    fileURLToPath(new URL(`../${wrapper}`, import.meta.url)),
+    'utf8'
+  );
+  assert.match(
+    source,
+    /withMapGeometry\(\s*import\(/,
+    `${wrapper} must load the map through withMapGeometry`
+  );
+  assert.doesNotMatch(
+    source,
+    /boundaries=\{|cityBoundary=\{/,
+    `${wrapper} must not pass geometry as props (it would be serialized into the page payload)`
   );
 }
 
