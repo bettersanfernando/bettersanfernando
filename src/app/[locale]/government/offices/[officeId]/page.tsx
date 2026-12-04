@@ -47,6 +47,10 @@ export function generateStaticParams() {
   return getCityOffices().map(office => ({ officeId: office.office_id }));
 }
 
+// Every published office is prerendered above, so unknown IDs 404 without an
+// on-demand render/ISR write.
+export const dynamicParams = false;
+
 export async function generateMetadata({
   params,
 }: {

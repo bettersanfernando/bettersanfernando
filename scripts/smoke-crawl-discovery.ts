@@ -304,6 +304,16 @@ assert.ok(
   sitemapUrls.every(url => !/[?#]/.test(url)),
   'pagination stays out of XML sitemap'
 );
+const sitemapPaths = new Set(sitemapUrls.map(url => new URL(url).pathname));
+for (const locale of ['en', 'fil'] as const) {
+  for (const project of projects) {
+    const path = localizeHref(`/projects/${project.id}`, locale);
+    assert.ok(
+      sitemapPaths.has(path),
+      `${path} must be listed in the XML sitemap`
+    );
+  }
+}
 console.log(
   `Crawl discovery smoke passed: ${offices.length} offices, ${services.length} services, ${projects.length} projects per locale; real pagination and locale hrefs, SSR page selection, edge cases, canonicals, hreflang, contextual links, and ${sitemapUrls.length} sitemap URLs verified (${responses.size} HTML requests).`
 );

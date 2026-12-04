@@ -97,16 +97,29 @@ for (const locale of ['en', 'fil']) {
     );
   }
 }
+// Service families keep runtime fallbacks: legacy slugs and wrong-category
+// URLs must still 308 to their canonical service page.
 for (const family of [
   '/services/[category]',
   '/services/[category]/[serviceSlug]',
-  '/projects/[projectId]',
-  '/government/offices/[officeId]',
 ]) {
   assert.notEqual(
     manifest.dynamicRoutes[`/[locale]${family}`]?.fallback,
     false,
     `${family} must retain redirects/404 fallbacks`
+  );
+}
+// Project and office IDs are fully prerendered, retired project IDs 308 in
+// next.config.ts, and globalNotFound serves the localized noindex 404, so no
+// runtime fallback (or on-demand render) is needed for unknown IDs.
+for (const family of [
+  '/projects/[projectId]',
+  '/government/offices/[officeId]',
+]) {
+  assert.equal(
+    manifest.dynamicRoutes[`/[locale]${family}`]?.fallback,
+    false,
+    `${family} must not deploy a runtime fallback`
   );
 }
 const proxy = JSON.parse(

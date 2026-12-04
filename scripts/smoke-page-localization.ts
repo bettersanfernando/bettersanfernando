@@ -73,6 +73,7 @@ const PAGES: Record<string, string[]> = {
   home: [
     'src/app/[locale]/page.tsx',
     'src/components/projects/BarangayProjectMap.tsx',
+    'src/components/projects/withMapGeometry.tsx',
     `${STATISTICS}enum-labels.ts`,
   ],
   'statistics-projects': [
@@ -112,6 +113,7 @@ const PAGES: Record<string, string[]> = {
     'src/app/[locale]/projects/map/project-map-view.tsx',
     'src/app/[locale]/projects/map/barangay-table.tsx',
     'src/components/projects/BarangayProjectMap.tsx',
+    'src/components/projects/withMapGeometry.tsx',
     `${STATISTICS}enum-labels.ts`,
   ],
   'projects-methodology': [
