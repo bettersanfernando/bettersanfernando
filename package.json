@@ -86,7 +86,7 @@
     "@bettergov/kapwa": "^1.2.4",
     "@tailwindcss/typography": "^0.5.18",
     "clsx": "^2.1.1",
-    "i18next": "^26.5.11",
+    "i18next": "^27.2.9",
     "i18next-http-backend": "^4.1.0",
     "lucide-react": "^0.577.0",
     "maplibre-gl": "^6.19.0",
