@@ -2,6 +2,8 @@ import type { MetadataRoute } from 'next';
 import { absoluteUrl } from '../lib/site-url';
 
 // Search engines, AI answer crawlers, and link-preview fetchers stay allowed.
+// OAI-SearchBot (ChatGPT Search) is allowed while GPTBot (OpenAI training) is
+// blocked: blocking one must never collaterally block the other.
 // SEO-tool crawlers that send no search traffic are blocked alongside the
 // thin, request-only /search surface (which also has its own noindex robots
 // meta). No asset paths are blocked: /_next/static, /assets, and the icon
