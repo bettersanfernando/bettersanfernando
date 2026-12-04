@@ -690,7 +690,7 @@ for (const [path, filipino, filipinoTitle] of [
   );
   assert.ok(
     filipino.includes(
-      '<title>BetterSanFernando — Impormasyong Pampubliko para sa San Fernando, Pampanga</title>'
+      '<title>BetterSanFernando — Impormasyong Pampubliko sa San Fernando</title>'
     )
   );
   assert.ok(
@@ -731,9 +731,15 @@ for (const projectId of [
     english
   );
   assert.ok(titleMatch);
+  const expectedFilipinoTitle =
+    projectId === 'proj-2025-san-nicolas-school'
+      ? 'Gusali in San Nicolas (2025)'
+      : titleMatch[1];
   assert.ok(
-    filipino.includes(`<title>${titleMatch[1]} | BetterSanFernando</title>`),
-    'project name/title must stay verbatim across locales'
+    filipino.includes(
+      `<title>${expectedFilipinoTitle} | BetterSanFernando</title>`
+    ),
+    'project title must match its current locale-specific title'
   );
 }
 

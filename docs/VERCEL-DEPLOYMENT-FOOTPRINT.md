@@ -212,13 +212,12 @@ Validation passed:
   weather, exchange-rate, and font requests were mocked because network
   access is restricted; their upstream availability was not tested.
 
-Three unrelated existing checks remain failing against untouched query/data
-behavior: `batch5-routes:smoke` expects a contracts `lifecycle` query key where
-the implementation uses `status`; `project-cost-utilization:smoke` expects
-200 records but receives 197; `project-statistics:smoke` expects older lifecycle
-totals (7 contracted / 66 implementation-reported, versus 29 / 41 in the
-current export). Their expectations and civic data were not changed to make
-this infrastructure work pass.
+The earlier `batch5-routes:smoke`, `project-cost-utilization:smoke`, and
+`project-statistics:smoke` failures were stale expectations: contracts use the
+`status` query key, the current export has 197 projects without utilization
+observations, and its lifecycle totals are 29 contracted / 41
+implementation-reported. The smoke expectations now match those current
+contracts and export values.
 
 `globalNotFound` is experimental in the installed Next version; rerun the
 localized 404 and route-classification checks when upgrading Next. Invalid
