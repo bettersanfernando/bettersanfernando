@@ -733,7 +733,7 @@ for (const projectId of [
   assert.ok(titleMatch);
   const expectedFilipinoTitle =
     projectId === 'proj-2025-san-nicolas-school'
-      ? 'Gusali in San Nicolas (2025)'
+      ? 'Gusali sa San Nicolas (2025)'
       : titleMatch[1];
   assert.ok(
     filipino.includes(

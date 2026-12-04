@@ -233,7 +233,13 @@ export async function generateMetadata({
   const seoTitle = serviceSeoTitle(
     service,
     getServices(),
-    getCategoryDisplay(category, t).name
+    getCategoryDisplay(category, t).name,
+    (office, categoryName, n) =>
+      t('{{office}} — {{category}} service {{n}}', {
+        office,
+        category: categoryName,
+        n,
+      })
   );
   const metadata = buildPageMetadata({
     title: seoTitle,

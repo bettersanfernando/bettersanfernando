@@ -245,13 +245,26 @@ for (const locale of ['en', 'fil'] as const) {
       serviceSeoTitle(
         services[0],
         services,
-        getCategoryDisplay(getServiceCategory(services[0]), serviceT).name
+        getCategoryDisplay(getServiceCategory(services[0]), serviceT).name,
+        (office, categoryName, n) =>
+          serviceT('{{office}} — {{category}} service {{n}}', {
+            office,
+            category: categoryName,
+            n,
+          })
       ),
     ],
     [
       `/projects/${projects[0].id}`,
       projects[0].project_name,
-      projectSeoTitle(projects[0], projects, projectType, projectT),
+      projectSeoTitle(
+        projects[0],
+        projects,
+        projectType,
+        projectT,
+        (type, place, year) =>
+          projectT('{{type}} in {{place}} ({{year}})', { type, place, year })
+      ),
     ],
   ] as const) {
     const localized = localizeHref(path, locale);

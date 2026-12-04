@@ -67,7 +67,17 @@ for (const locale of ['en', 'fil'] as const) {
         .toLowerCase()
         .replace(/(^|_)\w/g, match => match.replace('_', ' ').toUpperCase())
     );
-    const title = projectSeoTitle(project, projects, typeLabel, projectT);
+    const title = projectSeoTitle(
+      project,
+      projects,
+      typeLabel,
+      projectT,
+      (type, place, year) =>
+        projectT('{{type}} in {{place}} ({{year}})', { type, place, year })
+    );
+    if (locale === 'fil' && title !== project.project_name) {
+      assert.ok(!title.includes(' in '), `English project fallback: ${title}`);
+    }
     check(
       finalDetailTitle(title),
       `${locale}/projects/${project.id}`,
@@ -79,8 +89,20 @@ for (const locale of ['en', 'fil'] as const) {
     const title = serviceSeoTitle(
       service,
       services,
-      getCategoryDisplay(category, serviceT).name
+      getCategoryDisplay(category, serviceT).name,
+      (office, categoryName, n) =>
+        serviceT('{{office}} — {{category}} service {{n}}', {
+          office,
+          category: categoryName,
+          n,
+        })
     );
+    if (locale === 'fil' && title !== service.title) {
+      assert.ok(
+        !title.includes(' service '),
+        `English service fallback: ${title}`
+      );
+    }
     check(
       finalDetailTitle(title),
       `${locale}${getServiceHref(service)}`,

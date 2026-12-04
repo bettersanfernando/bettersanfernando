@@ -20,7 +20,8 @@ export function projectSeoTitle(
   project: Project,
   projects: readonly Project[],
   typeLabel: string,
-  t: PageT
+  t: PageT,
+  formatFallback: (type: string, place: string, year: number) => string
 ): string {
   const duplicateName = projects.some(
     candidate =>
@@ -32,7 +33,11 @@ export function projectSeoTitle(
     : project.project_name;
   if (sourceTitle.length <= TITLE_LIMIT) return sourceTitle;
 
-  const base = `${typeLabel} in ${project.barangay ?? t('San Fernando')} (${project.year})`;
+  const base = formatFallback(
+    typeLabel,
+    project.barangay ?? t('San Fernando'),
+    project.year
+  );
   const collides = projects.some(
     candidate =>
       candidate.id !== project.id &&
@@ -46,7 +51,8 @@ export function projectSeoTitle(
 export function serviceSeoTitle(
   service: Service,
   services: readonly Service[],
-  categoryName: string
+  categoryName: string,
+  formatFallback: (office: string, category: string, n: string) => string
 ): string {
   const duplicateName = services.some(
     candidate =>
@@ -59,7 +65,7 @@ export function serviceSeoTitle(
   const itemNumber = service.id.match(/-(\d{2})$/)?.[1];
   if (!itemNumber)
     throw new Error(`Missing charter item number: ${service.id}`);
-  return `${service.office.acronym} — ${categoryName} service ${itemNumber}`;
+  return formatFallback(service.office.acronym, categoryName, itemNumber);
 }
 
 export function officeSeoTitle(office: CityOffice): string {
