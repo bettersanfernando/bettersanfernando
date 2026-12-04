@@ -49,7 +49,9 @@ export async function generateMetadata({
     project,
     getProjects(),
     enumLabel(t, project.project_type),
-    t
+    t,
+    (type, place, year) =>
+      t('{{type}} in {{place}} ({{year}})', { type, place, year })
   );
 
   const status = enumLabel(t, project.lifecycle_status);

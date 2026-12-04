@@ -743,6 +743,7 @@ export default function Projects() {
               <li key={project.id}>
                 <Link
                   href={`/projects/${project.id}`}
+                  prefetch={false}
                   className="group flex items-center justify-between gap-4 px-2 py-5 transition-colors hover:bg-[#F3F6FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0066EB] sm:px-3"
                 >
                   <div className="min-w-0 flex-1">

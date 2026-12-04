@@ -288,8 +288,8 @@ assert.ok(
   'sitemap.ts omits a lastModified field entirely (no verified per-page date is available)'
 );
 
-// 12. Robots: sitemap reference, per-agent rules (OAI-SearchBot allowed,
-// GPTBot disallowed), and /search kept out of general crawling.
+// 12. Robots: sitemap reference, search engines/answer crawlers allowed,
+// SEO-tool crawlers and GPTBot disallowed, and /search kept from general crawl.
 const robotsSource = readFileSync('src/app/robots.ts', 'utf8');
 assert.match(
   robotsSource,
@@ -311,6 +311,27 @@ assert.match(
   /userAgent:\s*'OAI-SearchBot',\s*allow:\s*'\/'/,
   'robots.ts must explicitly allow OAI-SearchBot (ChatGPT Search discovery)'
 );
+for (const userAgent of ['Googlebot', 'Bingbot']) {
+  assert.match(
+    robotsSource,
+    new RegExp(`userAgent:\\s*'${userAgent}',\\s*allow:\\s*'/'`),
+    `robots.ts must explicitly allow ${userAgent}`
+  );
+}
+for (const userAgent of [
+  'SemrushBot',
+  'AhrefsBot',
+  'MJ12bot',
+  'DotBot',
+  'DataForSeoBot',
+  'BLEXBot',
+]) {
+  assert.match(
+    robotsSource,
+    new RegExp(`userAgent:\\s*'${userAgent}',\\s*disallow:\\s*'/'`),
+    `robots.ts must disallow ${userAgent}`
+  );
+}
 assert.match(
   robotsSource,
   /userAgent:\s*'GPTBot',\s*disallow:\s*'\/'/,
@@ -429,5 +450,5 @@ for (const href of ['/', '/services', '/projects', '/government', '/search']) {
 }
 
 console.log(
-  `Batch 6/9 SEO smoke passed: 16 redirects verified exactly, site-URL resolver honors its 3-tier priority (and fails loudly on Vercel with none configured), metadataBase/canonical/OG/sitemap (${expectedTotal} URLs)/robots (OAI-SearchBot allowed, GPTBot disallowed)/JSON-LD (Organization+WebSite @graph)/icons (favicon/icon/apple-icon/logo-512)/404-noindex/search-noindex all present and safe.`
+  `Batch 6/9 SEO smoke passed: 16 redirects verified exactly, site-URL resolver honors its 3-tier priority (and fails loudly on Vercel with none configured), metadataBase/canonical/OG/sitemap (${expectedTotal} URLs)/robots (search and answer crawlers allowed, SEO-tool bots and GPTBot disallowed)/JSON-LD (Organization+WebSite @graph)/icons (favicon/icon/apple-icon/logo-512)/404-noindex/search-noindex all present and safe.`
 );

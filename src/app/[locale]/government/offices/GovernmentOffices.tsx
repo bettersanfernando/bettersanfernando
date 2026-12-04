@@ -629,6 +629,7 @@ export default function GovernmentOffices() {
                         <div className="flex flex-wrap items-baseline gap-2">
                           <Link
                             href={`/government/offices/${office.office_id}`}
+                            prefetch={false}
                             className="text-base font-bold text-gray-950 hover:text-[#0066EB] transition-colors"
                           >
                             {office.office_name}
@@ -760,6 +761,7 @@ export default function GovernmentOffices() {
                       <div className="flex flex-col items-start gap-2 sm:flex-row lg:flex-col lg:items-end">
                         <Link
                           href={`/government/offices/${office.office_id}`}
+                          prefetch={false}
                           className="group inline-flex items-center gap-1 text-xs font-semibold text-[#0066EB] hover:text-[#0052BC] sm:text-sm"
                         >
                           <span>{t('View office')}</span>

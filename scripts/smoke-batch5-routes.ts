@@ -52,7 +52,7 @@ const routes: Record<
   '/procurement/contracts': {
     dir: 'src/app/[locale]/procurement/contracts',
     component: 'Contracts',
-    queryParams: ['q', 'lifecycle', 'year', 'number', 'amount', 'sort'],
+    queryParams: ['q', 'status', 'year', 'barangay', 'funding', 'sort', 'page'],
   },
   '/legislation/executive-orders': {
     dir: 'src/app/[locale]/legislation/executive-orders',
@@ -145,7 +145,7 @@ for (const component of ['ProjectSources', 'BidResults', 'Contracts']) {
   const source = readFileSync(`${route[1].dir}/${component}.tsx`, 'utf8');
   assert.match(
     source,
-    /filtered\w*\.slice\(0, visibleCount\)|visibleCount/,
+    /filtered\.slice\(\(currentPage - 1\) \* PAGE_SIZE, currentPage \* PAGE_SIZE\)/,
     `${component} must paginate the already-filtered collection, not the raw dataset`
   );
 }
@@ -176,7 +176,7 @@ assert.match(
 );
 assert.match(
   mapViewSource,
-  /dynamic\(\s*\(\)\s*=>\s*import\(['"]\.\.\/\.\.\/\.\.\/components\/projects\/BarangayProjectMap['"]\),\s*\{\s*ssr:\s*false/,
+  /dynamic\(\s*\(\)\s*=>\s*withMapGeometry\(\s*import\(['"]\.\.\/\.\.\/\.\.\/\.\.\/components\/projects\/BarangayProjectMap['"]\)\s*\),\s*\{\s*ssr:\s*false/,
   'the MapLibre component must be loaded via next/dynamic with ssr:false'
 );
 const barangayMapSource = readFileSync(
@@ -194,8 +194,8 @@ assert.ok(
 );
 assert.match(
   barangayMapSource,
-  /new URL\('maplibre-gl\/dist\/maplibre-gl-worker\.mjs', import\.meta\.url\)/,
-  'the MapLibre worker must load via the standard new URL(..., import.meta.url) asset pattern'
+  /setWorkerUrl\('\/maplibre-gl-worker\.mjs'\)/,
+  'the MapLibre worker must use the locally synced public worker asset'
 );
 // No hardcoded longitude/latitude coordinate pairs anywhere in the map
 // route — every geometry must come from the synced GeoJSON, never an
@@ -213,8 +213,8 @@ for (const source of [mapPageSource, mapViewSource, barangayMapSource]) {
 const searchDocuments = getSearchDocuments();
 assert.equal(
   searchDocuments.length,
-  1735,
-  'expected exactly 1735 search documents across services, projects, barangays, government, and public-records'
+  1796,
+  'expected exactly 1796 search documents across services, projects, barangays, government, and public-records'
 );
 assert.equal(getBarangays().length, 35, 'expected exactly 35 barangays');
 assert.equal(

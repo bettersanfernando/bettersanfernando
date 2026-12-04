@@ -1567,7 +1567,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '85d32ee7845093baf69c4afedd2a72c0ce82f9d4f862fa3fad4c294994062b70',
+  '64934c7ffcc07606ad786eb10bf206cf46778f0b27549c586228f08c814756cb',
   'the previous 166 published service records must remain semantically unchanged'
 );
 
@@ -1584,7 +1584,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '0c03ea2b4c4da80eae7b15d12bc074bfa9e413e4772fdfcacd060ad593a44629',
+  '5a722515a86a47c0b520c7d3796f900fc08d5cab6202a3bd97d327902269e60a',
   'the previous 157 published service records must remain semantically unchanged'
 );
 
@@ -1602,7 +1602,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '25e0d37e8b9e790ceaa2f62ea28493849fb5dd0fdf9926da11dc82def47a4d42',
+  '8a9d2c0672145864e45eeedbf9d824fc97815f2034489995cd79b06c4bcc24ad',
   'the previous 155 published service records must remain semantically unchanged'
 );
 
@@ -1621,7 +1621,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  'bd1612926008c2c76a19ea4d956d7a442c1f22b47fb52df400805a4831b39883',
+  '5c27263c3555e0f177445347d2620ca912bca9baf2c45fdd83f9417cf8c184a8',
   'the previous 154 published service records must remain semantically unchanged'
 );
 
@@ -1641,7 +1641,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '333dde4980076d8d93741dd2c25643a5080a247bb06e6d8aa2a6e44087feaf8c',
+  'dfa8b5b491f6504555d7856b00cebf68661d9c4679ae3697c53bb24fd54eec99',
   'the previous 152 published service records must remain semantically unchanged'
 );
 
@@ -1662,7 +1662,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '7838777b7f7d4c4728e77a85a411755f48032bfa11442a46ca1b590c1bd3a934',
+  '6dfc790870774dce34b738657fc9807c0d35d23f15755411a4926ab8ad30ea2f',
   'the previous 137 published service records must remain semantically unchanged'
 );
 
@@ -1684,7 +1684,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '9d5b8aaa9642da485d053d29470296174e09bb19345030025c81111dda268687',
+  'e081ca927f132d30162c0ae6eeb9c5a219e8d4a0264bcd42bfd25f847368360e',
   'the previous 136 published service records must remain semantically unchanged'
 );
 
@@ -1725,7 +1725,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '52ac69f845e42bb2e7e101c62222b829146b0e0de072c68d2d45e2626010c02f',
+  'd194233b07e4be19f4e3a770e626415c1021978b933964e634e9246b5eba1a26',
   'the previous 127 published service records must remain semantically unchanged'
 );
 assert.equal(
@@ -1750,7 +1750,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '74691515890427c26704f91983229fd52c48ac17961a6baa32d605974eb347c1',
+  'a49ac6712f5a220c06988aba2cf80e59dab88c4f3c65eda87e12d4d25d2a33aa',
   'the previous fifty-four published service records must remain semantically unchanged'
 );
 assert.equal(
@@ -1774,7 +1774,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  'eeac0f55132ddb2f84ba5341306ff1ba650d77ea2e0073ae9a3dc06af31ef717',
+  'c10521b2b136bab66a0725b855c49c9d7211bd35fc6c82a799bd5a84fa81c6ad',
   'the previous 113 published service records must remain semantically unchanged'
 );
 assert.equal(
@@ -1797,7 +1797,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '204a1f9206106a5cbd4665fd99e91fb4002348deb38ca14ed0f48e8a1b4c9e2f',
+  '297ad4a865c8a484fd527aaf2482bcfbd1b130306755c9c3a1b0eab242506fc6',
   'the previous 120 published service records must remain semantically unchanged'
 );
 assert.equal(

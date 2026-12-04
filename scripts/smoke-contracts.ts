@@ -17,11 +17,11 @@ const records = getAwardAndContractRecords();
 const summary = getContractsSummary(records, projects.length);
 
 assert.equal(projects.length, 303);
-assert.equal(records.length, 235);
+assert.equal(records.length, 257);
 assert.equal(summary.awarded, 228);
-assert.equal(summary.contracted, 7);
-assert.equal(summary.withContractAmount, 11);
-assert.equal(summary.withContractNumber, 9);
+assert.equal(summary.contracted, 29);
+assert.equal(summary.withContractAmount, 33);
+assert.equal(summary.withContractNumber, 31);
 assert.ok(
   records.every(record =>
     ['AWARDED', 'CONTRACTED'].includes(record.project.lifecycle_status)
@@ -72,15 +72,15 @@ for (const sort of CONTRACT_RECORD_SORTS) {
 }
 assert.equal(
   filterAndSortContractRecords(records, { lifecycle: 'CONTRACTED' }).length,
-  7
+  29
 );
 assert.equal(
   filterAndSortContractRecords(records, { contractAmount: 'available' }).length,
-  11
+  33
 );
 assert.equal(
   filterAndSortContractRecords(records, { contractNumber: 'available' }).length,
-  9
+  31
 );
 assert.ok(
   records

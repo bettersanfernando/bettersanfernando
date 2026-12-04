@@ -227,7 +227,7 @@ assert.equal(
   getProjects().filter(
     project => getObservationsForProject(project.id).length === 0
   ).length,
-  200
+  getProjects().length - 106
 );
 
 // 9. No affirmative actual-spending/payment/disbursement claims, and no PHP
@@ -306,7 +306,7 @@ assert.match(
 );
 assert.match(
   pageSource,
-  /aria-label="Project utilization data pagination"/,
+  /<nav\s+aria-label=\{t\('Project utilization data pagination'\)\}/,
   'the project-browsing pagination must be in an accessible landmark'
 );
 assert.match(
@@ -316,7 +316,7 @@ assert.match(
 );
 assert.match(
   pageSource,
-  /Sort: \{option\.label\}/,
+  /t\('Sort: \{\{label\}\}', \{ label: option\.label \}\)/,
   'the snapshot directory must offer a sort control'
 );
 assert.match(
@@ -331,14 +331,14 @@ assert.match(
 );
 assert.match(
   pageSource,
-  /aria-label="Source observations pagination"/,
+  /<nav[\s\S]{0,160}aria-label=\{t\('Source observations pagination'\)\}/,
   'pagination controls must be in an accessible landmark'
 );
-assert.match(pageSource, />\s*Previous\s*</);
-assert.match(pageSource, />\s*Next\s*</);
+assert.match(pageSource, /\{t\('Previous'\)\}/);
+assert.match(pageSource, /\{t\('Next'\)\}/);
 assert.match(
   pageSource,
-  /Browse all \{metadata\.canonicalProjectCount\} projects/,
+  /t\('Browse all \{\{canonicalProjectCount\}\} projects/,
   'the page must link to /projects/city-projects labeled to browse all 303 projects'
 );
 assert.match(
@@ -350,7 +350,7 @@ assert.match(
 // represented-project count, and avoid treating the subset as citywide data.
 assert.match(
   pageSource,
-  /\{metadata\.uniqueProjectCount\}\s+of\s+\{metadata\.canonicalProjectCount\}/,
+  /'\{\{uniqueProjectCount\}\} of \{\{canonicalProjectCount\}\} published projects'[\s\S]{0,200}uniqueProjectCount: metadata\.uniqueProjectCount,[\s\S]{0,100}canonicalProjectCount: metadata\.canonicalProjectCount/,
   'the coverage stat must state uniqueProjectCount of canonicalProjectCount, derived from metadata'
 );
 assert.match(
@@ -380,7 +380,7 @@ assert.match(
 );
 assert.match(
   pageSource,
-  /View all \{metadata\.recordCount\} source observations/,
+  /'View all \{\{count\}\} source observations'[\s\S]{0,100}count: metadata\.recordCount/,
   'the detailed-data disclosure must derive its observation count from metadata'
 );
 assert.match(
