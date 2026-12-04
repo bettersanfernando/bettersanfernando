@@ -738,6 +738,7 @@ export default function Contracts() {
                         <div className="min-w-0 flex-1">
                           <Link
                             href={`/projects/${cp.id}`}
+                            prefetch={false}
                             className="font-medium text-gray-950 hover:text-[#0066EB] line-clamp-1"
                             title={cp.name}
                           >
@@ -1118,6 +1119,7 @@ export default function Contracts() {
                             <td className="py-3 px-4 align-top">
                               <Link
                                 href={`/projects/${project.id}`}
+                                prefetch={false}
                                 className="font-semibold text-gray-950 hover:text-[#0066EB] line-clamp-2"
                                 aria-label={t(
                                   'View project: {{project_name}}',
@@ -1217,6 +1219,7 @@ export default function Contracts() {
                                 )}
                                 <Link
                                   href={`/projects/${project.id}`}
+                                  prefetch={false}
                                   className="inline-flex items-center text-gray-600 hover:text-gray-950 hover:underline"
                                 >
                                   {t('View project →')}
@@ -1256,6 +1259,7 @@ export default function Contracts() {
                           </span>
                           <Link
                             href={`/projects/${project.id}`}
+                            prefetch={false}
                             className="mt-2 block font-bold text-gray-950 hover:text-[#0066EB] leading-snug"
                           >
                             {project.project_name}
@@ -1340,6 +1344,7 @@ export default function Contracts() {
                         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-3 text-xs font-semibold">
                           <Link
                             href={`/projects/${project.id}`}
+                            prefetch={false}
                             className="text-gray-700 hover:text-gray-950"
                           >
                             {t('View project →')}

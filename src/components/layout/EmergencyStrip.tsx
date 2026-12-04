@@ -186,6 +186,7 @@ export default function EmergencyStrip() {
         <div className="flex shrink-0 items-center">
           <Link
             href={localizeHref('/government/hotlines', locale)}
+            prefetch={false}
             className={`inline-flex items-center gap-1 font-medium text-white transition-colors hover:text-white hover:underline decoration-white/40 underline-offset-2 ${focusStyles}`}
           >
             <span className="hidden xl:inline">

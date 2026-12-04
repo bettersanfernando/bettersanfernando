@@ -187,6 +187,7 @@ function ServiceRow({ service }: { service: (typeof services)[number] }) {
           <h3 className="text-lg font-bold leading-snug text-gray-950 md:text-xl">
             <Link
               href={getServiceHref(service)}
+              prefetch={false}
               className="hover:text-[#0066EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0066EB]"
             >
               {service.title}
@@ -246,6 +247,7 @@ function ServiceRow({ service }: { service: (typeof services)[number] }) {
           </p>
           <Link
             href={getServiceHref(service)}
+            prefetch={false}
             className="group/details inline-flex items-center gap-1.5 font-semibold text-[#0066EB] hover:text-[#0052BC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066EB] focus-visible:ring-offset-2"
             aria-label={t('View details for {{title}}', {
               title: service.title,

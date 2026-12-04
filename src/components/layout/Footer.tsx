@@ -154,6 +154,7 @@ export default function Footer() {
                     <li key={link.label}>
                       <Link
                         href={withLocalePrefix(link.href, locale)}
+                        prefetch={false}
                         className="text-sm text-slate-300 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066EB]"
                       >
                         {footerLabel(link.label)}
@@ -211,12 +212,14 @@ export default function Footer() {
               </span>
               <Link
                 href={withLocalePrefix('/sitemap', locale)}
+                prefetch={false}
                 className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066EB]"
               >
                 {t('footerCopy.sitemap')}
               </Link>
               <Link
                 href={withLocalePrefix('/accessibility', locale)}
+                prefetch={false}
                 className="hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066EB]"
               >
                 {t('footerCopy.accessibility')}
