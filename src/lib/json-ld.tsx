@@ -58,7 +58,7 @@ export function OrganizationWebSiteJsonLd({
             '@id': organizationId,
             name: SITE_NAME,
             alternateName: SITE_ALTERNATE_NAME,
-            url: rootUrl,
+            url: absoluteUrl('/'),
             logo: {
               '@type': 'ImageObject',
               url: absoluteUrl('/logo-512.png'),

@@ -34,7 +34,8 @@ const translations = (names: string[]) =>
   );
 // Internal codes that must never stand in for a name: "CSWDO — Assistance
 // Programs service 03", "(proj-2024-…)", "(charter-2026-…)", "— 00335".
-const CODED = /\b(?:service|serbisyo) \d|proj-\d|charter-\d|— \w*\d{3,}$/i;
+const CODED =
+  /\b(?:service|serbisyo|record) \d|proj-\d|charter-\d|— \w*\d{3,}$/i;
 const words = (text: string) =>
   text.toLowerCase().match(/[\p{L}\d]{4,}/gu) ?? [];
 
@@ -110,7 +111,7 @@ for (const locale of ['en', 'fil'] as const) {
           service.office.name,
           getServiceHref(service),
           ...service.client_steps.map(step => step.instruction),
-          'replacement renewal payment reconnection',
+          'replacement renewal payment reconnection second charter entry cedula individuals',
         ].join(' ')
       )
     );

@@ -21,6 +21,7 @@ async function request(path: string) {
 
 function redirectLocation(response: Response) {
   const values = response.headers.get('location')!.split(', ');
+  assert.ok(values[0], 'a redirect must name its destination');
   assert.ok(values.every(value => value === values[0]));
   return new URL(values[0], baseUrl);
 }

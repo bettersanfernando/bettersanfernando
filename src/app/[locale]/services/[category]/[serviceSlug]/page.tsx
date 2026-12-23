@@ -34,6 +34,7 @@ import {
   finalDetailTitle,
   serviceDisplayName,
   serviceSeoTitle,
+  unshout,
 } from '../../../../../lib/detailTitles';
 
 // Canonical service-detail route.
@@ -290,13 +291,13 @@ export default async function ServiceDetailPage({
                   label: categoryName,
                   href: `/services/${category}`,
                 },
-                { label: service.title },
+                { label: unshout(service.title) },
               ]}
             />
             <div className="mt-6 max-w-4xl">
               <p className="text-eyebrow text-[#0066EB]">{categoryName}</p>
               <h1 className="mt-3 text-4xl font-extrabold leading-tight tracking-[-0.02em] text-gray-950 md:text-5xl">
-                {service.title}
+                {unshout(service.title)}
               </h1>
               <div className="mt-4 flex items-center gap-2 text-sm font-semibold text-[#0066EB]">
                 <Building2 className="h-4 w-4" aria-hidden="true" />

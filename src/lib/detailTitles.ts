@@ -22,7 +22,7 @@ export function finalDetailTitle(title: string): string {
 
 /** Adds the city, which also tells this San Fernando from the one in La Union. */
 export function inCity(name: string, t: PageT): string {
-  return name.includes('San Fernando')
+  return /San Fernando,? Pampanga/.test(name)
     ? name
     : t('{{name}} in San Fernando, Pampanga', { name });
 }
@@ -75,7 +75,15 @@ const NAME_RULES: ReadonlyArray<readonly [RegExp, string]> = [
   ],
   [
     /^Processing of Complaints.*Territorial Jurisdiction.*$/,
-    'Complaints and Territorial Jurisdiction Issues',
+    'Territorial Jurisdiction Complaints and Issues',
+  ],
+  [
+    /^Request for IPM\/INM\/Crop Production\/IEC$/,
+    'Crop Production and Pest Management Assistance',
+  ],
+  [
+    /^Securing Community Tax Certificate - Individual$/,
+    'Community Tax Certificate (Cedula) for Individuals',
   ],
   // Families whose names differ only at the end, past where results cut off.
   [
@@ -108,7 +116,7 @@ const NAME_RULES: ReadonlyArray<readonly [RegExp, string]> = [
   ],
   [
     /^(Petition for Correction of Clerical Error) .+$/,
-    '$1 or Change of First Name',
+    '$1, First Name, Sex, or Day and Month of Birth',
   ],
   [
     /^Applying for the Replacement of the Lost Senior Citizen’s Card$/,
@@ -147,8 +155,8 @@ const NAME_RULES: ReadonlyArray<readonly [RegExp, string]> = [
 
 const MINOR_WORDS = /^(?:a|and|for|in|of|on|or|the|to|with)$/;
 
-/** Some Charter entries are typed in capitals; titles should not shout. */
-const unshout = (name: string) =>
+/** Some Charter entries are typed in capitals; same words, normal case. */
+export const unshout = (name: string) =>
   name === name.toUpperCase()
     ? name
         .toLowerCase()
@@ -167,13 +175,11 @@ export function serviceDisplayName(
     (current, [pattern, replacement]) => current.replace(pattern, replacement),
     unshout(service.title)
   );
-  // The Charter lists one procedure twice; its own number is the only difference.
+  // The Charter lists one procedure twice; nothing else tells them apart.
   const isRepeat =
     services.find(candidate => candidate.title === service.title)?.id !==
     service.id;
-  return shorten(
-    isRepeat ? `${name}, Charter Record ${service.id.slice(-2)}` : name
-  );
+  return shorten(isRepeat ? `${name}, Second Charter Entry` : name);
 }
 
 export function serviceSeoTitle(

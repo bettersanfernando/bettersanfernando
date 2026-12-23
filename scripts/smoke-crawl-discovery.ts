@@ -14,6 +14,7 @@ import {
   officeSeoTitle,
   projectSeoTitle,
   serviceSeoTitle,
+  unshout,
 } from '../src/lib/detailTitles.ts';
 import { footerNavigation } from '../src/data/navigation.ts';
 
@@ -236,7 +237,7 @@ for (const locale of ['en', 'fil'] as const) {
     ],
     [
       getServiceHref(services[0]),
-      services[0].title,
+      unshout(services[0].title),
       serviceSeoTitle(services[0], services, serviceT),
     ],
     [
