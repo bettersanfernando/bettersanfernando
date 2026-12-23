@@ -495,6 +495,12 @@ export const searchNavigation = {
   submitLabelKey: 'navigation.searchSubmit',
 } as const;
 
+// A header utility beside Search, not an eighth top-level item.
+export const assistantNavigation = {
+  href: '/assistant',
+  labelKey: 'navigation.assistant',
+} as const;
+
 export function getSearchHref(query: string) {
   const normalizedQuery = query.trim();
   return normalizedQuery
@@ -547,6 +553,7 @@ export const footerNavigation = {
     {
       title: 'Public Information',
       links: [
+        { label: 'Ask a Question', href: '/assistant' },
         { label: 'City Offices', href: '/government/offices' },
         // Keeps the project listing one hop from every page now that the
         // mobile drawer's links are no longer server-rendered.

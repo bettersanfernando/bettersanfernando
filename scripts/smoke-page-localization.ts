@@ -13,6 +13,10 @@ const STATISTICS = 'src/app/[locale]/statistics/';
 const PAGES: Record<string, string[]> = {
   about: ['src/app/[locale]/about/page.tsx'],
   accessibility: ['src/app/[locale]/accessibility/page.tsx'],
+  assistant: [
+    'src/app/[locale]/assistant/page.tsx',
+    'src/app/[locale]/assistant/Assistant.tsx',
+  ],
   barangays: [
     'src/app/[locale]/barangays/page.tsx',
     'src/app/[locale]/barangays/Barangays.tsx',

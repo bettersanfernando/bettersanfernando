@@ -124,14 +124,14 @@ for (const family of [
 }
 const proxy = JSON.parse(
   readFileSync('.next/server/functions-config-manifest.json', 'utf8')
-) as { functions: Record<string, { matchers: { originalSource: string }[] }> };
+) as { functions: Record<string, { matchers?: { originalSource: string }[] }> };
 assert.deepEqual(
   Object.values(proxy.functions).flatMap(entry =>
-    entry.matchers.map(matcher => matcher.originalSource)
+    (entry.matchers ?? []).map(matcher => matcher.originalSource)
   ),
   ['/fil/:path*']
 );
-assert.equal(paths.length, 554);
+assert.equal(paths.length, 555);
 console.log(
   `Static locale smoke passed: ${paths.length * 2} public HTML paths prerendered; ${queryRoutes.length + serviceCategoryPaths.length} query-dependent families retained.`
 );

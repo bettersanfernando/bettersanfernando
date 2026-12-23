@@ -113,7 +113,7 @@ export default function BarangayDistributionTable({
   }
 
   return (
-    <div>
+    <div data-launcher-avoid>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <input
           type="search"

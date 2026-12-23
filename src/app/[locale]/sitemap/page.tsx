@@ -381,6 +381,11 @@ const GROUPS = (t: PageT): readonly SiteGroup[] => [
         ),
       },
       {
+        href: '/assistant',
+        label: t('Ask BetterSanFernando'),
+        description: t('AI answers from published records, with sources.'),
+      },
+      {
         href: '/accessibility',
         label: t('Accessibility'),
         description: t('Commitment to accessible digital civic information.'),
@@ -553,6 +558,9 @@ export default async function SiteIndex() {
                       <li key={link.href}>
                         <Link
                           href={link.href}
+                          prefetch={
+                            link.href === '/assistant' ? false : undefined
+                          }
                           className="group -mx-2.5 block rounded-sm p-2.5 transition-colors hover:bg-[#F3F6FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0066EB]"
                         >
                           <div className="flex items-center gap-1.5 text-sm font-bold text-[#0066EB] group-hover:text-[#0052BC]">

@@ -7,6 +7,8 @@ import type { LanguageType } from '../types';
 // (src/i18n/server.ts) so both read the same resources.
 export function getI18nOptions(language: LanguageType): InitOptions {
   return {
+    // Some labels are blank on purpose; i18next 27 shows the key for those.
+    returnEmptyString: true,
     fallbackLng: 'en',
     lng: language,
     supportedLngs: ['en', 'fil'],

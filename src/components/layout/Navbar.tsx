@@ -25,6 +25,7 @@ import {
   LibraryBig,
   ListChecks,
   MapPinned,
+  MessageCircle,
   Network,
   Phone,
   Receipt,
@@ -43,6 +44,7 @@ import Link from 'next/link';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { useTranslation } from 'react-i18next';
 import {
+  assistantNavigation,
   getActiveNavigationId,
   mainNavigation,
   searchNavigation,
@@ -239,6 +241,8 @@ export default function Navbar() {
   const activeNavigationId = getActiveNavigationId(
     withoutLocalePrefix(pathname)
   );
+  const isAssistantPage =
+    withoutLocalePrefix(pathname) === assistantNavigation.href;
 
   const cancelDesktopClose = () => {
     if (closeTimerRef.current) {
@@ -455,6 +459,16 @@ export default function Navbar() {
             >
               <Search className="h-5 w-5" aria-hidden="true" />
             </Link>
+            <Link
+              href={withLocalePrefix(assistantNavigation.href, currentLanguage)}
+              prefetch={false}
+              onClick={closeNavigation}
+              aria-label={t(assistantNavigation.labelKey)}
+              aria-current={isAssistantPage ? 'page' : undefined}
+              className={`flex h-10 w-10 items-center justify-center rounded-lg transition-colors duration-200 hover:bg-primary-50 hover:text-primary-700 ${isAssistantPage ? 'bg-primary-50 text-primary-800' : 'text-gray-700'} ${focusStyles}`}
+            >
+              <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            </Link>
           </div>
 
           <button
@@ -586,7 +600,7 @@ export default function Navbar() {
                     currentLanguage
                   )}
                   onClick={closeNavigation}
-                  className={`group mb-4 flex min-h-[48px] items-center justify-between rounded-md border border-gray-200/90 bg-gray-50/60 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition-colors duration-200 hover:border-primary-300 hover:bg-primary-50/50 hover:text-primary-800 ${focusStyles}`}
+                  className={`group mb-2 flex min-h-[48px] items-center justify-between rounded-md border border-gray-200/90 bg-gray-50/60 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition-colors duration-200 hover:border-primary-300 hover:bg-primary-50/50 hover:text-primary-800 ${focusStyles}`}
                 >
                   <span className="flex items-center gap-2.5">
                     <Search
@@ -594,6 +608,28 @@ export default function Navbar() {
                       aria-hidden="true"
                     />
                     <span>{t(searchNavigation.labelKey)}</span>
+                  </span>
+                  <ChevronRight
+                    className="h-4 w-4 text-slate-400 transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-primary-700"
+                    aria-hidden="true"
+                  />
+                </Link>
+                <Link
+                  href={withLocalePrefix(
+                    assistantNavigation.href,
+                    currentLanguage
+                  )}
+                  prefetch={false}
+                  onClick={closeNavigation}
+                  aria-current={isAssistantPage ? 'page' : undefined}
+                  className={`group mb-4 flex min-h-[48px] items-center justify-between rounded-md border border-gray-200/90 bg-gray-50/60 px-3.5 py-2.5 text-sm font-medium text-slate-700 transition-colors duration-200 hover:border-primary-300 hover:bg-primary-50/50 hover:text-primary-800 ${focusStyles}`}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <MessageCircle
+                      className="h-4 w-4 text-slate-500 transition-colors group-hover:text-primary-700"
+                      aria-hidden="true"
+                    />
+                    <span>{t(assistantNavigation.labelKey)}</span>
                   </span>
                   <ChevronRight
                     className="h-4 w-4 text-slate-400 transition-[transform,color] duration-200 group-hover:translate-x-0.5 group-hover:text-primary-700"

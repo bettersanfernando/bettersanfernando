@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import {
+  assistantNavigation,
   mainNavigation,
   getActiveNavigationId,
   getSearchHref,
   searchNavigation,
 } from '../src/data/navigation.ts';
+import { launcherLift } from '../src/components/layout/launcherLift.ts';
 import { plannedPages } from '../src/data/plannedPages.ts';
 import { assertNextRedirect, readNextRoute } from './smoke-next-route.ts';
 
@@ -54,6 +56,35 @@ assert.equal(
   'navigation.searchPlaceholder',
   'Search must remain a permanent header utility'
 );
+assert.equal(assistantNavigation.href, '/assistant');
+readNextRoute(assistantNavigation.href);
+for (const locale of ['en', 'fil']) {
+  const { navigation } = JSON.parse(
+    readFileSync(`public/locales/${locale}/common.json`, 'utf8')
+  );
+  assert.ok(navigation.assistant, `${locale} must label the assistant link`);
+}
+assert.match(
+  readFileSync('src/components/layout/AssistantLauncher.tsx', 'utf8'),
+  /prefetch=\{false\}/,
+  'the site-wide assistant button must not prefetch the assistant'
+);
+const launcher = { top: 736, right: 1249, bottom: 784, left: 1110 };
+const control = (top: number, bottom: number, right = 1180) => ({
+  top,
+  bottom,
+  left: 965,
+  right,
+});
+assert.equal(launcherLift(launcher, []), 0);
+assert.equal(launcherLift(launcher, [control(716, 754, 1049)]), 0);
+assert.equal(launcherLift(launcher, [control(716, 754)]), 76);
+assert.equal(
+  launcherLift(launcher, [control(716, 754), control(640, 700)]),
+  152,
+  'the assistant button must also clear controls it would be lifted onto'
+);
+assert.equal(launcherLift(launcher, [control(100, 790)]), null);
 assert.equal(getSearchHref('  city projects  '), '/search?q=city%20projects');
 assert.equal(getSearchHref('   '), '/search');
 

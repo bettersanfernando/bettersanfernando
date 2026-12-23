@@ -12,6 +12,7 @@ decisions for the public BetterSanFernando repository.
 | [SITE-ARCHITECTURE.md](SITE-ARCHITECTURE.md)           | Current routes, information architecture, and section ownership |
 | [PAGE-DATA-MATRIX.md](PAGE-DATA-MATRIX.md)             | Current page readiness and data coverage                        |
 | [FRONTEND-DESIGN-SYSTEM.md](FRONTEND-DESIGN-SYSTEM.md) | UI and frontend design conventions                              |
+| [CIVIC-ASSISTANT.md](CIVIC-ASSISTANT.md)               | How the AI assistant works, its limits, cost, and deployment    |
 
 ## Contributor resources
 

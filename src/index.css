@@ -154,6 +154,21 @@
   @apply text-base text-gray-700 leading-relaxed relative flex items-start gap-3 font-sans rounded-md mb-5 transition-all duration-200 border border-transparent cursor-pointer items-center;
 }
 
+/* Keeps keyboard-focused controls clear of the floating assistant button. */
+html:has([data-assistant-launcher]) {
+  scroll-padding-bottom: 5rem;
+}
+
+/* The assistant's question box sticks to the bottom of its page. */
+html:has(#assistant-question) {
+  scroll-padding-bottom: 7rem;
+}
+
+/* Search suggestions sit in lower stacking contexts, so the button gives way. */
+body:has([role='combobox'][aria-expanded='true']) [data-assistant-launcher] {
+  visibility: hidden;
+}
+
 /* Sticky table styling */
 .sticky-table {
   min-width: max-content;

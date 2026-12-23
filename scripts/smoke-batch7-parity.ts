@@ -76,15 +76,15 @@ const dynamicPaths = [
 ];
 const canonicalPaths = [...staticPaths, ...dynamicPaths];
 // 42 = 39 (pre-Batch-9) + /sitemap + /accessibility (both added in Batch 9)
-// + /transparency/2027-budget.
+// + /transparency/2027-budget. /assistant makes 43.
 // This filesystem scan counts every literal page.tsx, including /search —
 // unlike sitemap.ts's STATIC_ROUTES, which deliberately excludes /search
-// (noindex; see src/app/[locale]/search/page.tsx) — so it stays at 42 even though
+// (noindex; see src/app/[locale]/search/page.tsx) — so it stays at 43 even though
 // the sitemap itself lists one fewer static route.
-assert.equal(staticPaths.length, 42);
+assert.equal(staticPaths.length, 43);
 assert.equal(dynamicPaths.length, 540);
-assert.equal(canonicalPaths.length, 582);
-assert.equal(new Set(canonicalPaths).size, 582);
+assert.equal(canonicalPaths.length, 583);
+assert.equal(new Set(canonicalPaths).size, 583);
 
 const queryRoutes = [
   '/search',
@@ -141,5 +141,5 @@ assert.match(serviceCategorySource, /categoryServices\.filter/);
 assert.match(serviceCategorySource, /aria-live="polite"/);
 
 console.log(
-  'Batch 7 parity smoke passed: protected data and 581 routes, 11 justified force-dynamic pages, breadcrumb JSON-LD, navbar/mobile/keyboard/language behavior, and service filtering.'
+  'Batch 7 parity smoke passed: protected data and 583 routes, 11 justified force-dynamic pages, breadcrumb JSON-LD, navbar/mobile/keyboard/language behavior, and service filtering.'
 );

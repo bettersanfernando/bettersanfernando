@@ -100,7 +100,7 @@ export default function ProjectMapView({
   }
 
   return (
-    <div className="mt-6">
+    <div data-launcher-avoid className="mt-6">
       {/* Toolbar */}
       <div className="flex flex-col gap-3 rounded-sm border border-gray-200 bg-[#F3F6FB] p-3 sm:flex-row sm:flex-wrap sm:items-center">
         <label className="flex-1 sm:min-w-[14rem]">

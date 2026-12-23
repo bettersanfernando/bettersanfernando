@@ -45,7 +45,8 @@
       "Contact the City": "Contact the City",
       "Emergency Hotlines": "Emergency Hotlines",
       "Official Government Links": "Official Government Links",
-      "Barangays": "Barangays"
+      "Barangays": "Barangays",
+      "Ask a Question": "Ask a Question"
     },
     "betterGovProject": "A BetterGov.ph Project",
     "betterGovDescription": "Part of the BetterGov.ph community of independent civic-information projects.",
@@ -217,6 +218,7 @@
       "publicRecordsStatistics": "Understand the coverage of published public records.",
       "legislationStatistics": "Explore verified Executive Order, Ordinance, and Resolution coverage."
     },
+    "assistant": "Ask a Question",
     "search": "Search",
     "searchPlaceholder": "Search BetterSanFernando",
     "searchSubmit": "Submit search",
