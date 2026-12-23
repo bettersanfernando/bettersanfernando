@@ -212,6 +212,8 @@ test('a requirement for everyone is not described as occasional', () => {
   const text = getAssistantRecord('solo-parent-new')?.text ?? '';
   assert.match(text, /Submit one accepted identification document/);
   assert.doesNotMatch(text, /only in some cases/);
+  const pwd = retrieve('pwd id requirements').records[0]?.text ?? '';
+  assert.match(pwd, /^- Original colored 1x1 picture.*Extra: If the client/m);
 });
 
 test('project lists report the published count', () => {

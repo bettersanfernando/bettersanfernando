@@ -80,8 +80,16 @@ type ServiceContact = Readonly<{
 
 function serviceRecord(service: Service): AssistantRecord {
   const contact: ServiceContact = service.office_contact ?? {};
-  const always = service.requirements.filter(item => !item.condition);
-  const conditional = service.requirements.filter(item => item.condition);
+  // "A 3R picture must also be attached" adds to the item; the item itself is
+  // still required from everyone.
+  const isAddition = (condition: string | null | undefined) =>
+    /\bmust also be\b/i.test(condition ?? '');
+  const always = service.requirements.filter(
+    item => !item.condition || isAddition(item.condition)
+  );
+  const conditional = service.requirements.filter(
+    item => item.condition && !isAddition(item.condition)
+  );
   const title = serviceTitle(service);
   const fee = !service.fee.text
     ? 'Not stated in the published record'
@@ -111,7 +119,11 @@ function serviceRecord(service: Service): AssistantRecord {
       `Fee: ${clip(fee, 400)}`,
       `Processing time: ${clip(time, 200)}`,
       `Requirements:`,
-      ...always.map(item => `- ${clip(item.text, 200)}`),
+      ...always.map(item =>
+        item.condition
+          ? `- ${clip(item.text, 200)}. Extra: ${clip(item.condition, 120)}`
+          : `- ${clip(item.text, 200)}`
+      ),
       conditional.length > 0 &&
         conditional.length <= 5 &&
         `More requirements, each with its condition or instruction first:\n${conditional
