@@ -101,6 +101,22 @@ Procurement is cross-linked from Projects and Transparency, but it is not a
 top-level navigation section. Legislation is owned by Government, even though
 legislative records can also be referenced from Transparency.
 
+The mega menu and mobile drawer render only once opened, so the footer
+(`footerNavigation`) carries the priority service categories as plain links in
+every page's HTML. Keep that list short. Service and office records also link to
+a few neighbouring records, so none is reachable only from a `?page=N` list.
+
+## Page titles and language alternates
+
+Record titles are built in `src/lib/detailTitles.ts`: the published name first,
+then the city, never an internal ID or office code. Long Citizen's Charter names
+get an everyday short form in the title only; the H1 keeps the official name.
+
+`languageAlternates()` in `src/lib/metadata.ts` supplies the `hreflang` values
+for pages and the XML sitemap: `en`, `tl`, and `x-default` (English). Google
+accepts only two-letter ISO 639-1 codes there, so Filipino is `tl`, while
+`<html lang="fil">` and the `/fil` routes stay as they are.
+
 ## Canonical route hierarchy
 
 The hierarchy below defines route ownership. Child routes may be added only

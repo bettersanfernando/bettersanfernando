@@ -11,6 +11,9 @@ import {
   Siren,
 } from 'lucide-react';
 import Breadcrumbs from '../../../../../components/ui/Breadcrumbs';
+import RelatedLinks, {
+  nextEntries,
+} from '../../../../../components/ui/RelatedLinks';
 import {
   getChildOffices,
   getCityOfficeById,
@@ -61,7 +64,7 @@ export async function generateMetadata({
   if (!office) return {};
 
   const { t, locale } = await getPageT('government-offices-detail');
-  const seoTitle = officeSeoTitle(office);
+  const seoTitle = officeSeoTitle(office, t);
   const metadata = buildPageMetadata({
     title: seoTitle,
     description: t(
@@ -388,6 +391,16 @@ export default async function GovernmentOfficeDetailPage({
             ))}
           </ul>
         </aside>
+
+        <RelatedLinks
+          // The footer's card overlaps the last 4rem of every page.
+          className="pb-20"
+          title={t('Other City offices')}
+          links={nextEntries(getCityOffices(), office).map(entry => ({
+            href: `/government/offices/${entry.office_id}`,
+            label: entry.office_name,
+          }))}
+        />
       </div>
     </main>
   );

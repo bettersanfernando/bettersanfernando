@@ -69,6 +69,9 @@ const nextConfig: NextConfig = {
     return {
       // Public files and discovery routes resolve before this English rewrite.
       afterFiles: [
+        // `/` needs its own rule: the empty `:path` below resolves to `/en/`,
+        // which Vercel answers with HTML even for in-app navigation requests.
+        { source: '/', destination: '/en' },
         {
           source: '/:path((?!fil(?:/|$)|en(?:/|$)).*)',
           destination: '/en/:path',

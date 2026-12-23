@@ -11,6 +11,7 @@ import { PageMessages } from '../../../../components/i18n/PageMessages';
 import { localizeHref } from '../../../../i18n/locale';
 import { getLocale, getPageT } from '../../../../i18n/server';
 import { buildPageMetadata } from '../../../../lib/metadata';
+import { inCity } from '../../../../lib/detailTitles';
 import {
   cleanPaginationPage,
   type PageSearchParams,
@@ -70,10 +71,13 @@ export async function generateMetadata({
     )
   );
   return buildPageMetadata({
-    title: display.name,
-    description: t('Browse {{description}} published by BetterSanFernando.', {
-      description: description.charAt(0).toLowerCase() + description.slice(1),
-    }),
+    title: inCity(display.name, t),
+    description: t(
+      'Browse {{description}} in San Fernando, Pampanga, published by BetterSanFernando.',
+      {
+        description: description.charAt(0).toLowerCase() + description.slice(1),
+      }
+    ),
     path: `/services/${segment}`,
     page,
     locale,

@@ -13,6 +13,9 @@ import {
   UserRound,
 } from 'lucide-react';
 import Breadcrumbs from '../../../../../components/ui/Breadcrumbs';
+import RelatedLinks, {
+  nextEntries,
+} from '../../../../../components/ui/RelatedLinks';
 import EligibilityText from '../../../../../components/ui/EligibilityText';
 import { PageMessages } from '../../../../../components/i18n/PageMessages';
 import {
@@ -29,6 +32,7 @@ import type { PageT } from '../../../../../i18n/page-t';
 import { buildPageMetadata } from '../../../../../lib/metadata';
 import {
   finalDetailTitle,
+  serviceDisplayName,
   serviceSeoTitle,
 } from '../../../../../lib/detailTitles';
 
@@ -222,35 +226,17 @@ export async function generateMetadata({
   if (!service || getServiceCategory(service) !== category) {
     return {};
   }
-  const title = getServices().some(
-    candidate =>
-      candidate.id !== service.id && candidate.title === service.title
-  )
-    ? `${service.title} (${service.id})`
-    : service.title;
 
   const { t, locale } = await getPageT('services-detail');
-  const seoTitle = serviceSeoTitle(
-    service,
-    getServices(),
-    getCategoryDisplay(category, t).name,
-    (office, categoryName, n) =>
-      t('{{office}} — {{category}} service {{n}}', {
-        office,
-        category: categoryName,
-        n,
-      })
-  );
+  const seoTitle = serviceSeoTitle(service, getServices(), t);
   const metadata = buildPageMetadata({
     title: seoTitle,
-    // Leads with the page's own (guaranteed-unique) title: several distinct
-    // service records share identical `description` text (e.g. multiple
-    // Solo Parent ID circumstances issued by the same office under the same
-    // explanation), so the raw description alone is not always unique
-    // across pages — every page's meta description must be. Both `title`
-    // and `service.description` are canonical/source-derived and are never
-    // translated, on either locale.
-    description: `${title} — ${service.description}`,
+    // Built from the unique title, not `service.description`: several records
+    // share one description, and that text is English-only.
+    description: t(
+      '{{title}}: requirements, steps, and processing time, from the official Citizen’s Charter.',
+      { title: seoTitle }
+    ),
     path: getServiceHref(service),
     locale,
   });
@@ -284,6 +270,11 @@ export default async function ServiceDetailPage({
     service.online_channels.length > 0 ||
     Boolean(service.appointment);
   const hasNotes = service.public_notes.length > 0;
+  const services = getServices();
+  const related = nextEntries(
+    services.filter(candidate => getServiceCategory(candidate) === category),
+    service
+  );
 
   return (
     <PageMessages messages={messages}>
@@ -800,6 +791,15 @@ export default async function ServiceDetailPage({
               </div>
             </div>
           </section>
+
+          <RelatedLinks
+            className="mt-12"
+            title={t('Related services')}
+            links={related.map(entry => ({
+              href: getServiceHref(entry),
+              label: serviceDisplayName(entry, services),
+            }))}
+          />
         </div>
       </main>
     </PageMessages>

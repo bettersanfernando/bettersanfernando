@@ -1,6 +1,7 @@
 import ProjectsView from './Projects';
 
 import { buildPageMetadata } from '../../../../lib/metadata';
+import { inCity } from '../../../../lib/detailTitles';
 import { PageMessages } from '../../../../components/i18n/PageMessages';
 import { getPageT } from '../../../../i18n/server';
 import { getProjects } from '../../../../data/civic/projects';
@@ -22,7 +23,7 @@ export async function generateMetadata({
     Math.ceil(getProjects().length / PAGE_SIZE)
   );
   return buildPageMetadata({
-    title: t('City Projects'),
+    title: inCity(t('City Projects'), t),
     description: t(
       'Browse the full list of infrastructure and procurement projects of the City of San Fernando, Pampanga, with sourced evidence for every fact.'
     ),

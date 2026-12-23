@@ -370,6 +370,11 @@ assert.match(
   'the Organization/WebSite nodes must set alternateName'
 );
 assert.match(
+  jsonLdSource,
+  /sameAs:\s*SOCIAL_PROFILES/,
+  'sameAs must come from the same profile list the footer renders'
+);
+assert.match(
   metadataLibSource,
   /SITE_ALTERNATE_NAME = 'Better San Fernando'/,
   "the alternate site name must be exactly 'Better San Fernando'"

@@ -28,6 +28,7 @@ import Breadcrumbs from '../../../components/ui/Breadcrumbs';
 import { PageMessages } from '../../../components/i18n/PageMessages';
 import { getServiceCategory, getServices } from '../../../data/civic/services';
 import { buildPageMetadata } from '../../../lib/metadata';
+import { inCity } from '../../../lib/detailTitles';
 import { getPageT } from '../../../i18n/server';
 import type { PageT } from '../../../i18n/page-t';
 import { categories, getCategoryDisplay } from './categories';
@@ -41,9 +42,9 @@ export const dynamicParams = false;
 export async function generateMetadata() {
   const { t, locale } = await getPageT('services');
   return buildPageMetadata({
-    title: t('Services'),
+    title: inCity(t('City Services'), t),
     description: t(
-      "Browse BetterSanFernando's progressively published City service guidance by need."
+      'Find requirements, steps, and offices for City services in San Fernando, Pampanga: civil registry, health, PWD, senior citizen, business, and property tax.'
     ),
     path: '/services',
     locale,

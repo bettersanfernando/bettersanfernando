@@ -38,21 +38,7 @@ export async function generateMetadata({
   if (!project) return {};
   const { t, locale } = await getPageT('projects-detail');
 
-  const title = getProjects().some(
-    candidate =>
-      candidate.id !== project.id &&
-      candidate.project_name === project.project_name
-  )
-    ? `${project.project_name} (${project.id})`
-    : project.project_name;
-  const seoTitle = projectSeoTitle(
-    project,
-    getProjects(),
-    enumLabel(t, project.project_type),
-    t,
-    (type, place, year) =>
-      t('{{type}} in {{place}} ({{year}})', { type, place, year })
-  );
+  const seoTitle = projectSeoTitle(project, getProjects(), t);
 
   const status = enumLabel(t, project.lifecycle_status);
   // Leads with the page's own (guaranteed-unique) title: type/barangay/
@@ -66,7 +52,7 @@ export async function generateMetadata({
     description: t(
       '{{title}} — a {{type}} project in {{barangay}}, currently {{status}}.',
       {
-        title,
+        title: seoTitle,
         type: enumLabel(t, project.project_type),
         barangay: project.barangay ?? t('the City of San Fernando, Pampanga'),
         status: `${status.charAt(0).toLowerCase()}${status.slice(1)}`,

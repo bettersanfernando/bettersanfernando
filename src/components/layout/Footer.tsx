@@ -20,27 +20,11 @@ const externalLinkProps = {
   rel: 'noopener noreferrer',
 } as const;
 
-const socialLinks: readonly {
-  label: string;
-  href?: string;
-  icon: LucideIcon;
-}[] = [
-  {
-    label: 'Facebook',
-    href: 'https://www.facebook.com/BetterSanFernandoOrg',
-    icon: Facebook,
-  },
-  {
-    label: 'LinkedIn',
-    href: 'https://www.linkedin.com/company/bettersanfernando',
-    icon: Linkedin,
-  },
-  {
-    label: 'GitHub',
-    href: 'https://github.com/bettersanfernando',
-    icon: Github,
-  },
-];
+const socialIcons: Record<string, LucideIcon> = {
+  Facebook,
+  LinkedIn: Linkedin,
+  GitHub: Github,
+};
 
 export default function Footer() {
   const locale = localeFromPathname(usePathname() ?? '/');
@@ -102,7 +86,7 @@ export default function Footer() {
         </section>
 
         <div className="pb-10 lg:pb-14">
-          <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-2 lg:grid-cols-[1.35fr_1fr_1fr_1fr] lg:gap-12">
+          <div className="grid gap-10 border-b border-white/10 pb-10 md:grid-cols-2 lg:grid-cols-[1.35fr_0.8fr_1fr_1fr_1fr] lg:gap-8 xl:gap-12">
             <div>
               <img
                 src="/assets/brand/logos/horizontal/better-san-fernando-horizontal-white-transparent-cropped.png"
@@ -116,8 +100,9 @@ export default function Footer() {
                 </span>
               </p>
               <div className="mt-5 flex items-center gap-2">
-                {socialLinks.map(({ label, href, icon: Icon }) =>
-                  href ? (
+                {footerNavigation.socialLinks.map(({ label, href }) => {
+                  const Icon = socialIcons[label];
+                  return (
                     <a
                       key={label}
                       href={href}
@@ -127,18 +112,8 @@ export default function Footer() {
                     >
                       <Icon className="h-4 w-4" aria-hidden="true" />
                     </a>
-                  ) : (
-                    <span
-                      key={label}
-                      aria-label={t('footerCopy.linkUnavailable', { label })}
-                      aria-disabled="true"
-                      title={t('footerCopy.linkNotConfigured', { label })}
-                      className="inline-flex h-9 w-9 cursor-not-allowed items-center justify-center rounded-sm border border-white/10 text-slate-500"
-                    >
-                      <Icon className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                  )
-                )}
+                  );
+                })}
               </div>
             </div>
 

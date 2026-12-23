@@ -72,6 +72,11 @@ export default async function About() {
                 </p>
                 <p className="text-sm leading-relaxed text-gray-600 sm:text-base">
                   {t(
+                    'Better San Fernando, written as one word in our web address, covers San Fernando in Pampanga, not the city of the same name in La Union.'
+                  )}
+                </p>
+                <p className="text-sm leading-relaxed text-gray-600 sm:text-base">
+                  {t(
                     'An independent civic portal organizing public services, projects, government information, records, and official-source data in one place.'
                   )}
                 </p>

@@ -1,4 +1,5 @@
 import { buildPageMetadata } from '../../../../lib/metadata';
+import { inCity } from '../../../../lib/detailTitles';
 import { PageMessages } from '../../../../components/i18n/PageMessages';
 import { getPageT } from '../../../../i18n/server';
 import { getCityOffices } from '../../../../data/civic/government';
@@ -21,7 +22,7 @@ export async function generateMetadata({
     Math.ceil(getCityOffices().length / PAGE_SIZE)
   );
   return buildPageMetadata({
-    title: t('City Offices'),
+    title: inCity(t('City Offices'), t),
     description: t(
       'Browse verified City Government office locations and available institutional contact information in San Fernando, Pampanga.'
     ),

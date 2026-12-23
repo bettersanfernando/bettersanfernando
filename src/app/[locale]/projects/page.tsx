@@ -17,6 +17,7 @@ import {
 import { localizeHref } from '../../../i18n/locale';
 import { getLocale } from '../../../i18n/server';
 import { buildPageMetadata } from '../../../lib/metadata';
+import { inCity } from '../../../lib/detailTitles';
 import ProjectSearchInput, {
   MobileProjectSearchResults,
   ProjectSearchProvider,
@@ -26,7 +27,7 @@ import { getPageT, type PageT } from '../../../i18n/server';
 export async function generateMetadata() {
   const { t, locale } = await getPageT('projects');
   return buildPageMetadata({
-    title: t('Projects'),
+    title: inCity(t('Projects'), t),
     description: t(
       "Explore BetterSanFernando's Projects hub: browse verified City projects, the project map, spending, procurement records, and the evidence and methodology behind them."
     ),
