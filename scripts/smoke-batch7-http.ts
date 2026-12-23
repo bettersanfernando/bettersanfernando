@@ -309,7 +309,7 @@ for (const [path, filipino, filipinoTitle] of [
     'Subukan ang isa sa mga ito',
     'Magtanong sa BetterSanFernando',
   ],
-  ['/sitemap', 'Mga Pangunahing Destinasyon', 'Site Index'],
+  ['/sitemap', 'Mga Pangunahing Destinasyon', 'Mapa ng Site'],
   ['/government', 'Unawain ang inyong Pamahalaang Lungsod.', 'Pamahalaan'],
   [
     '/government/contact',
