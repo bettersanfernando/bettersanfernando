@@ -19,6 +19,7 @@ const PAGES: Record<string, string[]> = {
   ],
   barangays: [
     'src/app/[locale]/barangays/page.tsx',
+    'src/lib/detailTitles.ts',
     'src/app/[locale]/barangays/Barangays.tsx',
     'src/app/[locale]/barangays/BarangayDirectorySections.tsx',
   ],
@@ -26,7 +27,7 @@ const PAGES: Record<string, string[]> = {
   'not-found': ['src/app/[locale]/not-found.tsx'],
   government: ['src/app/[locale]/government/page.tsx'],
   'government-contact': ['src/app/[locale]/government/contact/page.tsx'],
-  projects: ['src/app/[locale]/projects/page.tsx'],
+  projects: ['src/app/[locale]/projects/page.tsx', 'src/lib/detailTitles.ts'],
   statistics: [`${STATISTICS}page.tsx`],
   transparency: [
     'src/app/[locale]/transparency/page.tsx',
@@ -110,6 +111,7 @@ const PAGES: Record<string, string[]> = {
   'projects-city-projects': [
     'src/app/[locale]/projects/city-projects/Projects.tsx',
     'src/app/[locale]/projects/city-projects/page.tsx',
+    'src/lib/detailTitles.ts',
     `${STATISTICS}enum-labels.ts`,
   ],
   'projects-map': [
@@ -133,6 +135,7 @@ const PAGES: Record<string, string[]> = {
   'projects-detail': [
     'src/app/[locale]/projects/[projectId]/ProjectDetailView.tsx',
     'src/app/[locale]/projects/[projectId]/page.tsx',
+    'src/lib/detailTitles.ts',
     `${STATISTICS}enum-labels.ts`,
   ],
   procurement: ['src/app/[locale]/procurement/page.tsx'],
@@ -144,17 +147,23 @@ const PAGES: Record<string, string[]> = {
     'src/app/[locale]/procurement/contracts/Contracts.tsx',
     'src/app/[locale]/procurement/contracts/page.tsx',
   ],
-  'government-hotlines': ['src/app/[locale]/government/hotlines/page.tsx'],
+  'government-hotlines': [
+    'src/app/[locale]/government/hotlines/page.tsx',
+    'src/lib/detailTitles.ts',
+  ],
   'government-offices': [
     'src/app/[locale]/government/offices/GovernmentOffices.tsx',
     'src/app/[locale]/government/offices/page.tsx',
+    'src/lib/detailTitles.ts',
   ],
   'government-offices-detail': [
     'src/app/[locale]/government/offices/[officeId]/page.tsx',
+    'src/lib/detailTitles.ts',
   ],
   'government-barangay-contacts': [
     'src/app/[locale]/government/barangay-contacts/GovernmentBarangayContacts.tsx',
     'src/app/[locale]/government/barangay-contacts/page.tsx',
+    'src/lib/detailTitles.ts',
   ],
   'government-links': [
     'src/app/[locale]/government/links/GovernmentOfficialLinks.tsx',
@@ -173,16 +182,19 @@ const PAGES: Record<string, string[]> = {
   ],
   services: [
     'src/app/[locale]/services/page.tsx',
+    'src/lib/detailTitles.ts',
     'src/app/[locale]/services/service-search.tsx',
     'src/app/[locale]/services/categories.ts',
   ],
   'services-category': [
     'src/app/[locale]/services/[category]/page.tsx',
+    'src/lib/detailTitles.ts',
     'src/app/[locale]/services/service-category-view.tsx',
     'src/app/[locale]/services/categories.ts',
   ],
   'services-detail': [
     'src/app/[locale]/services/[category]/[serviceSlug]/page.tsx',
+    'src/lib/detailTitles.ts',
     'src/components/ui/EligibilityText.tsx',
     'src/app/[locale]/services/categories.ts',
   ],

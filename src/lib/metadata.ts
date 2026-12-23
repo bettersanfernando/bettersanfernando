@@ -42,6 +42,17 @@ const absoluteOgImage = () => ({
   url: absoluteUrl(DEFAULT_OG_IMAGE_PATH),
 });
 
+// Google reads two-letter ISO 639-1 codes only, so Filipino is announced as
+// `tl`; `fil` stays the page's own <html lang>, where it is the right tag.
+export function languageAlternates(path: string) {
+  const english = absoluteUrl(path);
+  return {
+    en: english,
+    tl: absoluteUrl(withLocalePrefix(path, 'fil')),
+    'x-default': english,
+  };
+}
+
 export function getRootMetadata(locale: LanguageType = 'en'): Metadata {
   const path = withLocalePrefix('/', locale);
   const metadataBase = new URL(
@@ -81,10 +92,7 @@ export function getRootMetadata(locale: LanguageType = 'en'): Metadata {
     },
     alternates: {
       canonical: absoluteUrl(path),
-      languages: {
-        en: absoluteUrl('/'),
-        'fil-PH': absoluteUrl('/fil'),
-      },
+      languages: languageAlternates('/'),
     },
   };
 }
@@ -131,14 +139,12 @@ export function buildPageMetadata({
   const paginatedPath = page && page > 1 ? `${path}?page=${page}` : path;
   const canonical =
     paginatedPath === '/' ? './' : paginatedPath.replace(/^\//, '');
-  const english = absoluteUrl(paginatedPath);
-  const filipino = absoluteUrl(withLocalePrefix(paginatedPath, 'fil'));
   return {
     title,
     description,
     alternates: {
       canonical,
-      languages: { en: english, 'fil-PH': filipino },
+      languages: languageAlternates(paginatedPath),
     },
     openGraph: {
       title,

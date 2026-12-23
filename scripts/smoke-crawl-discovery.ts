@@ -9,13 +9,14 @@ import {
 } from '../src/data/civic/services.ts';
 import { localizeHref } from '../src/i18n/locale.ts';
 import { createPageT } from '../src/i18n/page-t.ts';
-import { getCategoryDisplay } from '../src/app/[locale]/services/categories.ts';
 import {
   finalDetailTitle,
   officeSeoTitle,
   projectSeoTitle,
   serviceSeoTitle,
+  unshout,
 } from '../src/lib/detailTitles.ts';
+import { footerNavigation } from '../src/data/navigation.ts';
 
 // Run against `pnpm start` after a production build. Only real HTML anchors
 // advance the listing crawl; knowing a record exists is not discovery evidence.
@@ -67,7 +68,8 @@ function assertMetadata(html: string, path: string, expectedPath = path) {
   const filipino = localizeHref(expectedPath, 'fil');
   for (const [language, href] of [
     ['en', english],
-    ['fil-PH', filipino],
+    ['tl', filipino],
+    ['x-default', english],
   ]) {
     assert.ok(
       decode(html).includes(
@@ -130,13 +132,7 @@ for (const locale of ['en', 'fil'] as const) {
           )
         : {}
     );
-  const projectT = messages(['shared', 'projects-shared', 'projects-detail']);
   const serviceT = messages(['shared', 'services-shared', 'services-detail']);
-  const projectType = projectT(
-    projects[0].project_type
-      .toLowerCase()
-      .replace(/(^|_)\w/g, match => match.replace('_', ' ').toUpperCase())
-  );
   const homePath = localizeHref('/', locale);
   const home = await request(homePath);
   assertLocaleLinks(home, homePath);
@@ -237,34 +233,17 @@ for (const locale of ['en', 'fil'] as const) {
     [
       `/government/offices/${offices[0].office_id}`,
       offices[0].office_name,
-      officeSeoTitle(offices[0]),
+      officeSeoTitle(offices[0], serviceT),
     ],
     [
       getServiceHref(services[0]),
-      services[0].title,
-      serviceSeoTitle(
-        services[0],
-        services,
-        getCategoryDisplay(getServiceCategory(services[0]), serviceT).name,
-        (office, categoryName, n) =>
-          serviceT('{{office}} — {{category}} service {{n}}', {
-            office,
-            category: categoryName,
-            n,
-          })
-      ),
+      unshout(services[0].title),
+      serviceSeoTitle(services[0], services, serviceT),
     ],
     [
       `/projects/${projects[0].id}`,
       projects[0].project_name,
-      projectSeoTitle(
-        projects[0],
-        projects,
-        projectType,
-        projectT,
-        (type, place, year) =>
-          projectT('{{type}} in {{place}} ({{year}})', { type, place, year })
-      ),
+      projectSeoTitle(projects[0], projects, serviceT),
     ],
   ] as const) {
     const localized = localizeHref(path, locale);
@@ -281,6 +260,23 @@ for (const locale of ['en', 'fil'] as const) {
         finalDetailTitle(expectedTitle!)
       );
     }
+  }
+
+  // Records on later listing pages must also be one hop from a sibling record.
+  for (const [path, sibling] of [
+    [getServiceHref(services[0]), 'h2 id="related-links-heading"'],
+    [`/government/offices/${offices[0].office_id}`, offices[1].office_id],
+  ]) {
+    assert.ok(
+      main(await request(localizeHref(path, locale))).includes(sibling),
+      `${path} must link related records`
+    );
+  }
+  for (const link of footerNavigation.mainSections.flatMap(s => s.links)) {
+    assert.ok(
+      homeLinks.has(localizeHref(link.href, locale)),
+      `${link.href} must be a plain link in the ${locale} footer`
+    );
   }
 
   const project = projects.find(

@@ -1,4 +1,6 @@
 {
+  "{{title}}: requirements, steps, and processing time, from the official Citizen’s Charter.": "{{title}}: mga kinakailangan, hakbang, at tagal ng pagproseso, mula sa opisyal na Citizen’s Charter.",
+  "Related services": "Mga kaugnay na serbisyo",
   "; Extension Office {{extension}}": "; Extension Office {{extension}}",
   "Applies only: {{condition}}": "Naaangkop lamang: {{condition}}",
   "Appointment coverage not confirmed": "Hindi kumpirmado ang saklaw ng appointment",
@@ -37,7 +39,6 @@
   "Steps": "Mga Hakbang",
   "Streetlights / Public Lighting": "Streetlight / Pampublikong Ilaw",
   "Subtypes and variants": "Mga subtype at variant",
-  "{{office}} — {{category}} service {{n}}": "{{office}} — serbisyo {{n}} ng {{category}}",
   "This service record was reviewed on {{lastVerified}} from {{sourceLabel}}. BetterSanFernando is independent and is not the official City Government website. Confirm current requirements with the official source or office before applying.": "Sinuri ang talaan ng serbisyong ito noong {{lastVerified}} mula sa {{sourceLabel}}. Ang BetterSanFernando ay malaya at hindi ito ang opisyal na website ng Pamahalaang Lungsod. Kumpirmahin ang kasalukuyang mga kinakailangan sa opisyal na source o tanggapan bago mag-apply.",
   "Variants": "Mga Variant",
   "Where to secure: {{whereToSecure}}": "Saan kukunin: {{whereToSecure}}",

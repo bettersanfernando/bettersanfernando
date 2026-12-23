@@ -1,13 +1,14 @@
 import BarangaysView from './Barangays';
 
 import { buildPageMetadata } from '../../../lib/metadata';
+import { inCity } from '../../../lib/detailTitles';
 import { PageMessages } from '../../../components/i18n/PageMessages';
 import { getPageT } from '../../../i18n/server';
 
 export async function generateMetadata() {
   const { t, locale } = await getPageT('barangays');
   return buildPageMetadata({
-    title: t('Barangay Directory'),
+    title: inCity(t('Barangays'), t),
     description: t(
       'Browse all 35 barangays in San Fernando, Pampanga with verified PSGC identity, PSA 2024 POPCEN population, and urban or rural classification.'
     ),

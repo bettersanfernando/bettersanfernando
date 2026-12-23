@@ -68,6 +68,11 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       // Public files and discovery routes resolve before this English rewrite.
+      // `/` must be rewritten before files are checked. Vercel marks in-app
+      // requests with an `.rsc` suffix after this step, and drops that suffix
+      // from the index route alone before `afterFiles`, which made every click
+      // on Home reload the page.
+      beforeFiles: [{ source: '/', destination: '/en' }],
       afterFiles: [
         {
           source: '/:path((?!fil(?:/|$)|en(?:/|$)).*)',
@@ -116,6 +121,8 @@ const nextConfig: NextConfig = {
     );
     const aliases = [...legacy, ...projectIdMerges];
     return [
+      // An empty `:path*` would send `/en` an empty Location header.
+      { source: '/en', destination: '/', permanent: true },
       { source: '/en/:path*', destination: '/:path*', permanent: true },
       ...aliases,
       ...aliases.map(alias => ({

@@ -18,6 +18,7 @@ import {
   type HotlineGroup,
 } from '../../../../data/civic/governmentHotlines';
 import { buildPageMetadata } from '../../../../lib/metadata';
+import { inCity } from '../../../../lib/detailTitles';
 import type { PageT } from '../../../../i18n/page-t';
 import { getPageT } from '../../../../i18n/server';
 import { INTL_LOCALES } from '../../../../i18n/locale';
@@ -28,7 +29,7 @@ export const dynamicParams = false;
 export async function generateMetadata() {
   const { t, locale } = await getPageT('government-hotlines');
   return buildPageMetadata({
-    title: t('Emergency Hotlines'),
+    title: inCity(t('Emergency Hotlines'), t),
     description: t(
       'Review published emergency, disaster-response, public-safety, and related institutional contact numbers for the City of San Fernando, Pampanga.'
     ),

@@ -28,10 +28,11 @@
     "helpDescription": "BetterSanFernando organizes public information from official sources. If you find an outdated record, incorrect detail, missing source, or broken link, send it to us for review.",
     "reportDataIssue": "Report a data issue",
     "contribute": "Contribute on GitHub",
-    "description": "BetterSanFernando makes public information about the City of San Fernando easier to find, understand, and verify. Independent and community-run, it is",
+    "description": "Better San Fernando makes public information about the City of San Fernando, Pampanga easier to find, understand, and verify. Independent and community-run, it is",
     "notOfficial": "not an official City Government website.",
     "sections": {
       "Explore": "Explore",
+      "Popular Services": "Popular Services",
       "Public Information": "Public Information"
     },
     "links": {
@@ -46,7 +47,14 @@
       "Emergency Hotlines": "Emergency Hotlines",
       "Official Government Links": "Official Government Links",
       "Barangays": "Barangays",
-      "Ask a Question": "Ask a Question"
+      "Ask a Question": "Ask a Question",
+      "Civil Registry": "Civil Registry",
+      "PWD Services": "PWD Services",
+      "Health Services": "Health Services",
+      "Senior Citizens": "Senior Citizens",
+      "Business Services": "Business Services",
+      "Property & Taxes": "Property & Taxes",
+      "Social Welfare": "Social Welfare"
     },
     "betterGovProject": "A BetterGov.ph Project",
     "betterGovDescription": "Part of the BetterGov.ph community of independent civic-information projects.",
@@ -54,8 +62,6 @@
     "builtBy": "Built by Ian Macabulos",
     "sitemap": "Sitemap",
     "accessibility": "Accessibility",
-    "linkUnavailable": "{{label}} link unavailable",
-    "linkNotConfigured": "{{label}} link not configured",
     "builtFor": "Built for"
   },
   "languages": {

@@ -21,6 +21,7 @@ async function request(path: string) {
 
 function redirectLocation(response: Response) {
   const values = response.headers.get('location')!.split(', ');
+  assert.ok(values[0], 'a redirect must name its destination');
   assert.ok(values.every(value => value === values[0]));
   return new URL(values[0], baseUrl);
 }
@@ -60,7 +61,7 @@ assert.deepEqual(
 );
 assert.doesNotMatch(sitemapXml, /\/fil\/fil/);
 assert.equal(
-  (sitemapXml.match(/hreflang="fil-PH"/g) ?? []).length,
+  (sitemapXml.match(/hreflang="tl"/g) ?? []).length,
   sitemapUrls.length,
   'every sitemap entry must carry the EN/FIL alternates'
 );
@@ -308,14 +309,18 @@ for (const [path, filipino, filipinoTitle] of [
     'Subukan ang isa sa mga ito',
     'Magtanong sa BetterSanFernando',
   ],
-  ['/sitemap', 'Mga Pangunahing Destinasyon', 'Site Index'],
+  ['/sitemap', 'Mga Pangunahing Destinasyon', 'Mapa ng Site'],
   ['/government', 'Unawain ang inyong Pamahalaang Lungsod.', 'Pamahalaan'],
   [
     '/government/contact',
     'Hanapin ang tamang contact sa Pamahalaang Lungsod',
     'Contact ng Pamahalaan',
   ],
-  ['/projects', 'Impormasyon at Transparency ng mga Proyekto', 'Mga Proyekto'],
+  [
+    '/projects',
+    'Impormasyon at Transparency ng mga Proyekto',
+    'Mga Proyekto sa San Fernando, Pampanga',
+  ],
   ['/statistics', 'Tuklasin ang mga Estadistikang View', 'Estadistika'],
   ['/transparency', 'Pampublikong datos na matutuntunan mo.', 'Transparency'],
   ['/legislation', 'Limitadong pampublikong koleksyon', 'Lehislasyon'],
@@ -367,7 +372,7 @@ for (const [path, filipino, filipinoTitle] of [
   [
     '/projects/city-projects',
     'Tingnan ang mga beripikadong proyekto at talaan ng procurement ng Lungsod.',
-    'Mga Proyekto ng Lungsod',
+    'Mga Proyekto ng Lungsod sa San Fernando, Pampanga',
   ],
   [
     '/projects/map',
@@ -398,17 +403,17 @@ for (const [path, filipino, filipinoTitle] of [
   [
     '/government/hotlines',
     'Mga numero ng contact para sa emerhensiya at institusyon',
-    'Mga Hotline sa Emerhensiya',
+    'Mga Hotline sa Emerhensiya sa San Fernando, Pampanga',
   ],
   [
     '/government/offices',
     'Hanapin ang isang tanggapan',
-    'Mga Tanggapan ng Lungsod',
+    'Mga Tanggapan ng Lungsod sa San Fernando, Pampanga',
   ],
   [
     '/government/barangay-contacts',
     'Mga contact ng barangay sa buong San Fernando',
-    'Mga Contact ng Barangay',
+    'Mga Contact ng Barangay sa San Fernando, Pampanga',
   ],
   [
     '/government/links',
@@ -723,6 +728,23 @@ for (const [path, filipino, filipinoTitle] of [
   assert.deepEqual(unprefixed, [], '/fil links must keep /fil');
 }
 
+// Record names stay verbatim in both locales; only the city phrase around them
+// is translated.
+function assertLocalizedTitle(english: string, filipino: string, kind: string) {
+  const [englishTitle, filipinoTitle] = [english, filipino].map(
+    html => /<title>([^<]+)<\/title>/.exec(html)?.[1]
+  );
+  assert.ok(englishTitle && filipinoTitle, `${kind} title must be present`);
+  assert.equal(
+    filipinoTitle,
+    englishTitle.replace(
+      ' in San Fernando, Pampanga',
+      ' sa San Fernando, Pampanga'
+    ),
+    `${kind} title must keep the record name in both locales`
+  );
+}
+
 // Dynamic project detail: source-faithful title, localized chrome.
 for (const projectId of [
   'proj-2025-san-nicolas-school',
@@ -732,20 +754,7 @@ for (const projectId of [
   const filipino = await (await request(`/fil/projects/${projectId}`)).text();
   assert.ok(filipino.includes('Pangkalahatang-tanaw ng Pananalapi'));
   assert.ok(!english.includes('Pangkalahatang-tanaw ng Pananalapi'));
-  const titleMatch = /<title>([^<]*) \| BetterSanFernando<\/title>/.exec(
-    english
-  );
-  assert.ok(titleMatch);
-  const expectedFilipinoTitle =
-    projectId === 'proj-2025-san-nicolas-school'
-      ? 'Gusali sa San Nicolas (2025)'
-      : titleMatch[1];
-  assert.ok(
-    filipino.includes(
-      `<title>${expectedFilipinoTitle} | BetterSanFernando</title>`
-    ),
-    'project title must match its current locale-specific title'
-  );
+  assertLocalizedTitle(english, filipino, 'project');
 }
 
 // Dynamic office detail: record-faithful title, localized chrome.
@@ -758,16 +767,7 @@ for (const officeId of ['city-government-main', 'rhu-i-dolores']) {
   ).text();
   assert.ok(filipino.includes('Beripikadong talaan'));
   assert.ok(!english.includes('Beripikadong talaan'));
-  const officeTitleMatch = /<title>([^<]*) \| BetterSanFernando<\/title>/.exec(
-    english
-  );
-  assert.ok(officeTitleMatch);
-  assert.ok(
-    filipino.includes(
-      `<title>${officeTitleMatch[1]} | BetterSanFernando</title>`
-    ),
-    'office name in the title must stay verbatim across locales'
-  );
+  assertLocalizedTitle(english, filipino, 'office');
 }
 
 const filipinoNotFound = await request('/fil/definitely-not-a-route');

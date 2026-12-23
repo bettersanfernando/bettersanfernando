@@ -1,4 +1,5 @@
-import { absoluteUrl } from './site-url';
+import { absoluteUrl, getSiteUrl } from './site-url';
+import { footerNavigation } from '../data/navigation';
 import { withLocalePrefix } from '../i18n/locale';
 import type { LanguageType } from '../types';
 import {
@@ -7,6 +8,8 @@ import {
   DEFAULT_DESCRIPTION,
   DEFAULT_DESCRIPTION_FIL,
 } from './metadata';
+
+const SOCIAL_PROFILES = footerNavigation.socialLinks.map(({ href }) => href);
 
 // Safe JSON-LD serialization: JSON.stringify can legally produce a
 // `</script>` (or `<!--`) substring if a source field contains one, which
@@ -34,9 +37,7 @@ export function JsonLd({ data }: { data: object }) {
  * root layout as a single `@graph`. Organization is used deliberately —
  * never GovernmentOrganization — because BetterSanFernando is an
  * independent community project, not the City Government. `sameAs` lists
- * only verified BetterSanFernando profiles (currently just the GitHub
- * repository); the footer's Facebook/LinkedIn links have no href yet and
- * must not be guessed into this list.
+ * only BetterSanFernando's own profiles, the same ones the footer links to.
  */
 export function OrganizationWebSiteJsonLd({
   locale = 'en',
@@ -57,7 +58,7 @@ export function OrganizationWebSiteJsonLd({
             '@id': organizationId,
             name: SITE_NAME,
             alternateName: SITE_ALTERNATE_NAME,
-            url: rootUrl,
+            url: absoluteUrl('/'),
             logo: {
               '@type': 'ImageObject',
               url: absoluteUrl('/logo-512.png'),
@@ -65,13 +66,14 @@ export function OrganizationWebSiteJsonLd({
               height: 512,
             },
             description,
-            sameAs: ['https://github.com/bettersanfernando/bettersanfernando'],
+            sameAs: SOCIAL_PROFILES,
           },
           {
             '@type': 'WebSite',
             '@id': `${rootUrl}#website`,
             name: SITE_NAME,
-            alternateName: SITE_ALTERNATE_NAME,
+            // In order of preference; Google suggests the domain as a fallback.
+            alternateName: [SITE_ALTERNATE_NAME, new URL(getSiteUrl()).host],
             url: rootUrl,
             description,
             inLanguage: locale === 'fil' ? 'fil-PH' : 'en',

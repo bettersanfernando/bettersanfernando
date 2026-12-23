@@ -38,38 +38,18 @@ export async function generateMetadata({
   if (!project) return {};
   const { t, locale } = await getPageT('projects-detail');
 
-  const title = getProjects().some(
-    candidate =>
-      candidate.id !== project.id &&
-      candidate.project_name === project.project_name
-  )
-    ? `${project.project_name} (${project.id})`
-    : project.project_name;
-  const seoTitle = projectSeoTitle(
-    project,
-    getProjects(),
-    enumLabel(t, project.project_type),
-    t,
-    (type, place, year) =>
-      t('{{type}} in {{place}} ({{year}})', { type, place, year })
-  );
+  const seoTitle = projectSeoTitle(project, getProjects(), t);
 
-  const status = enumLabel(t, project.lifecycle_status);
-  // Leads with the page's own (guaranteed-unique) title: type/barangay/
-  // status alone collide constantly (243 of 324 projects share a
-  // type+barangay+status tuple with at least one other project), so every
-  // page's meta description must include something that actually
-  // distinguishes it — the project's own name does that naturally.
   const metadata = buildPageMetadata({
     title: seoTitle,
-    // Only the wrapper is authored; the title, barangay and labels come from the record.
+    // Short facts first, then the unique title, because results cut long text.
     description: t(
-      '{{title}} — a {{type}} project in {{barangay}}, currently {{status}}.',
+      '{{type}} in {{barangay}}. Recorded status: {{status}}. {{title}}',
       {
-        title,
+        title: seoTitle,
         type: enumLabel(t, project.project_type),
         barangay: project.barangay ?? t('the City of San Fernando, Pampanga'),
-        status: `${status.charAt(0).toLowerCase()}${status.slice(1)}`,
+        status: enumLabel(t, project.lifecycle_status),
       }
     ),
     path: `/projects/${project.id}`,

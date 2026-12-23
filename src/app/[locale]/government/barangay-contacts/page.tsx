@@ -1,13 +1,14 @@
 import GovernmentBarangayContactsView from './GovernmentBarangayContacts';
 
 import { buildPageMetadata } from '../../../../lib/metadata';
+import { inCity } from '../../../../lib/detailTitles';
 import { PageMessages } from '../../../../components/i18n/PageMessages';
 import { getPageT } from '../../../../i18n/server';
 
 export async function generateMetadata() {
   const { t, locale } = await getPageT('government-barangay-contacts');
   return buildPageMetadata({
-    title: t('Barangay Contacts'),
+    title: inCity(t('Barangay Contacts'), t),
     description: t(
       'Browse the published Barangay Secretary and BHERT (Barangay Health Emergency Response Team) contact directory for all 35 barangays in the City of San Fernando, Pampanga.'
     ),

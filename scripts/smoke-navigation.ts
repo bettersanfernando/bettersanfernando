@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import {
   assistantNavigation,
+  footerNavigation,
   mainNavigation,
   getActiveNavigationId,
   getSearchHref,
@@ -46,6 +47,34 @@ for (const menu of megaMenus) {
       destination.icon,
       `${destination.href} must define a semantic navigation icon`
     );
+  }
+}
+
+// The footer carries the priority services as plain links on every page. Keep it
+// short: a long list there helps nobody.
+const footerLinks = footerNavigation.mainSections.flatMap(
+  section => section.links
+);
+assert.equal(
+  new Set(footerLinks.map(link => link.href)).size,
+  footerLinks.length
+);
+assert.ok(footerLinks.length <= 20, 'the footer must stay uncluttered');
+assert.ok(
+  footerLinks.filter(link => link.href.startsWith('/services/')).length >= 6,
+  'the footer must link the priority service categories'
+);
+for (const locale of ['en', 'fil']) {
+  const { footerCopy } = JSON.parse(
+    readFileSync(`public/locales/${locale}/common.json`, 'utf8')
+  );
+  for (const section of footerNavigation.mainSections) {
+    assert.ok(
+      footerCopy.sections[section.title],
+      `${locale}: ${section.title}`
+    );
+    for (const { label } of section.links)
+      assert.ok(footerCopy.links[label], `${locale} footer label: ${label}`);
   }
 }
 

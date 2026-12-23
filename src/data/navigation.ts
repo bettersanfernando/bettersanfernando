@@ -551,6 +551,20 @@ export const footerNavigation = {
       ],
     },
     {
+      // Plain links to the services residents look for most, in every page's
+      // HTML: the mega menu and mobile drawer only render once opened.
+      title: 'Popular Services',
+      links: [
+        { label: 'Civil Registry', href: '/services/civil-registry' },
+        { label: 'PWD Services', href: '/services/pwd-services' },
+        { label: 'Health Services', href: '/services/health-services' },
+        { label: 'Senior Citizens', href: '/services/senior-citizens' },
+        { label: 'Business Services', href: '/services/business' },
+        { label: 'Property & Taxes', href: '/services/property-taxes' },
+        { label: 'Social Welfare', href: '/services/social-welfare' },
+      ],
+    },
+    {
       title: 'Public Information',
       links: [
         { label: 'Ask a Question', href: '/assistant' },
@@ -567,8 +581,13 @@ export const footerNavigation = {
   ],
   socialLinks: [
     {
-      label: 'GitHub',
-      href: 'https://github.com/bettersanfernando/bettersanfernando',
+      label: 'Facebook',
+      href: 'https://www.facebook.com/BetterSanFernandoOrg',
     },
+    {
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/company/bettersanfernando',
+    },
+    { label: 'GitHub', href: 'https://github.com/bettersanfernando' },
   ],
 };

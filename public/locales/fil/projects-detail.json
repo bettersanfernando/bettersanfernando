@@ -35,7 +35,6 @@
   "Official documents used to establish project facts.": "Mga opisyal na dokumentong ginamit para itatag ang mga katotohanan tungkol sa proyekto.",
   "No evidence records are available for this project yet.": "Wala pang available na talaan ng ebidensya para sa proyektong ito.",
   "← Back to City Projects": "← Bumalik sa mga Proyekto ng Lungsod",
-  "{{title}} — a {{type}} project in {{barangay}}, currently {{status}}.": "{{title}} — isang proyektong {{type}} sa {{barangay}}, kasalukuyang {{status}}.",
-  "{{type}} in {{place}} ({{year}})": "{{type}} sa {{place}} ({{year}})",
+  "{{type}} in {{barangay}}. Recorded status: {{status}}. {{title}}": "{{type}} sa {{barangay}}. Naitalang status: {{status}}. {{title}}",
   "the City of San Fernando, Pampanga": "Lungsod ng San Fernando, Pampanga"
 }

@@ -18,6 +18,7 @@ import {
   type Service,
 } from '../../../data/civic/services';
 import { getCategoryDisplay } from './categories';
+import { unshout } from '../../../lib/detailTitles';
 
 // Narrow client search feature for the /services hub, filtering and ranking
 // the existing published service dataset in memory and linking straight to
@@ -164,7 +165,7 @@ function ResultsPanelContent({
                 <span
                   className={`block font-semibold text-gray-900 ${wrapTitles ? 'line-clamp-2' : 'truncate'}`}
                 >
-                  {service.title}
+                  {unshout(service.title)}
                 </span>
                 <span className="block text-xs text-gray-500">
                   {getCategoryDisplay(getServiceCategory(service), t).name} ·{' '}

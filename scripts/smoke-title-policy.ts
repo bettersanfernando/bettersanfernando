@@ -1,19 +1,20 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { getProjects } from '../src/data/civic/projects.ts';
-import {
-  getServices,
-  getServiceCategory,
-  getServiceHref,
-} from '../src/data/civic/services.ts';
+import { getServices, getServiceHref } from '../src/data/civic/services.ts';
 import { getCityOffices } from '../src/data/civic/government.ts';
-import { getCategoryDisplay } from '../src/app/[locale]/services/categories.ts';
+import {
+  categories,
+  getCategoryDisplay,
+} from '../src/app/[locale]/services/categories.ts';
 import { createPageT } from '../src/i18n/page-t.ts';
 import {
-  TITLE_LIMIT,
+  NAME_LIMIT,
   HOME_TITLE,
   HOME_TITLE_FIL,
   finalDetailTitle,
+  inCity,
+  serviceDisplayName,
   projectSeoTitle,
   serviceSeoTitle,
   officeSeoTitle,
@@ -31,22 +32,27 @@ const translations = (names: string[]) =>
       )
     )
   );
+// Internal codes that must never stand in for a name: "CSWDO — Assistance
+// Programs service 03", "(proj-2024-…)", "(charter-2026-…)", "— 00335".
+const CODED =
+  /\b(?:service|serbisyo|record) \d|proj-\d|charter-\d|— \w*\d{3,}$/i;
+const words = (text: string) =>
+  text.toLowerCase().match(/[\p{L}\d]{4,}/gu) ?? [];
+
 let analyzed = 0;
 const summary: Record<string, { count: number; maxLength: number }> = {};
 for (const locale of ['en', 'fil'] as const) {
-  const projectT =
-    locale === 'fil'
-      ? translations(['shared', 'projects-shared', 'projects-detail'])
-      : createPageT({});
-  const serviceT =
+  const t =
     locale === 'fil'
       ? translations(['shared', 'services-shared', 'services-detail'])
       : createPageT({});
   const titles = new Map<string, string>();
   const check = (title: string, route: string, family: string) => {
     assert.ok(title.trim(), `Empty title: ${route}`);
+    assert.ok(!/\{\{/.test(title), `Unfilled title: ${route}: ${title}`);
+    assert.ok(!CODED.test(title), `Coded title: ${route}: ${title}`);
     assert.ok(
-      title.length <= TITLE_LIMIT,
+      title.length <= NAME_LIMIT + ' in San Fernando, Pampanga'.length,
       `Long title (${title.length}): ${route}: ${title}`
     );
     assert.ok(
@@ -62,22 +68,16 @@ for (const locale of ['en', 'fil'] as const) {
     summary[key] = result;
   };
   for (const project of projects) {
-    const typeLabel = projectT(
-      project.project_type
-        .toLowerCase()
-        .replace(/(^|_)\w/g, match => match.replace('_', ' ').toUpperCase())
+    const title = projectSeoTitle(project, projects, t);
+    assert.ok(
+      title.startsWith(project.project_name.slice(0, 100)),
+      `Project title must lead with the published name: ${title}`
     );
-    const title = projectSeoTitle(
-      project,
-      projects,
-      typeLabel,
-      projectT,
-      (type, place, year) =>
-        projectT('{{type}} in {{place}} ({{year}})', { type, place, year })
+    assert.match(
+      title,
+      /San Fernando/,
+      `Project title needs the city: ${title}`
     );
-    if (locale === 'fil' && title !== project.project_name) {
-      assert.ok(!title.includes(' in '), `English project fallback: ${title}`);
-    }
     check(
       finalDetailTitle(title),
       `${locale}/projects/${project.id}`,
@@ -85,22 +85,47 @@ for (const locale of ['en', 'fil'] as const) {
     );
   }
   for (const service of services) {
-    const category = getServiceCategory(service);
-    const title = serviceSeoTitle(
-      service,
-      services,
-      getCategoryDisplay(category, serviceT).name,
-      (office, categoryName, n) =>
-        serviceT('{{office}} — {{category}} service {{n}}', {
-          office,
-          category: categoryName,
-          n,
-        })
+    const name = serviceDisplayName(service, services);
+    const title = serviceSeoTitle(service, services, t);
+    assert.ok(
+      title.startsWith(name),
+      `Title must lead with the name: ${title}`
     );
-    if (locale === 'fil' && title !== service.title) {
+    assert.match(
+      title,
+      /San Fernando/,
+      `Service title needs the city: ${title}`
+    );
+    assert.doesNotMatch(name, /…$/, `Service name must not be cut: ${name}`);
+    assert.doesNotMatch(
+      name,
+      /\p{Lu}{4,} \p{Lu}{4,}|MAINTENANCE/u,
+      `Service title must not shout: ${name}`
+    );
+    // A shortened name may only reuse words the official record itself uses.
+    const official = new Set(
+      words(
+        [
+          service.title,
+          service.description,
+          service.office.name,
+          getServiceHref(service),
+          ...service.client_steps.map(step => step.instruction),
+          'replacement renewal payment reconnection second charter entry cedula individuals',
+        ].join(' ')
+      )
+    );
+    for (const word of words(name)) {
       assert.ok(
-        !title.includes(' service '),
-        `English service fallback: ${title}`
+        official.has(word),
+        `"${word}" is not in the official record of "${service.title}"`
+      );
+    }
+    if (locale === 'fil') {
+      assert.notEqual(
+        title,
+        serviceSeoTitle(service, services, createPageT({})),
+        `Filipino title must be localized: ${title}`
       );
     }
     check(
@@ -109,10 +134,18 @@ for (const locale of ['en', 'fil'] as const) {
       'services'
     );
   }
+  for (const [, slug] of categories) {
+    const title = inCity(getCategoryDisplay(slug, t).name, t);
+    assert.match(title, /San Fernando, Pampanga/);
+    check(finalDetailTitle(title), `${locale}/services/${slug}`, 'categories');
+  }
   for (const office of offices) {
-    const title = officeSeoTitle(office);
-    if (office.office_name.length > TITLE_LIMIT)
-      assert.ok(office.acronym, `Missing office acronym: ${office.office_id}`);
+    const title = officeSeoTitle(office, t);
+    assert.match(
+      title,
+      /San Fernando/,
+      `Office title needs the city: ${title}`
+    );
     check(
       finalDetailTitle(title),
       `${locale}/government/offices/${office.office_id}`,
@@ -122,6 +155,6 @@ for (const locale of ['en', 'fil'] as const) {
   check(locale === 'fil' ? HOME_TITLE_FIL : HOME_TITLE, `${locale}/`, 'home');
 }
 console.log(
-  `[smoke-title-policy] ${analyzed} titles are unique, nonempty, and <=${TITLE_LIMIT}`
+  `[smoke-title-policy] ${analyzed} titles are unique, descriptive, and free of internal codes`
 );
 console.log(summary);

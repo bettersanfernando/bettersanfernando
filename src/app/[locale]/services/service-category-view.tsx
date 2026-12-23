@@ -28,6 +28,7 @@ import {
 import { getUtilitiesWaterResources } from '../../../data/civic/utilitiesWaterResources';
 import { getCategoryDisplay } from './categories';
 import { pageQueryParser, paginationHref } from '../../../lib/pagination';
+import { unshout } from '../../../lib/detailTitles';
 
 // Client-side search/filter island for a single service category — the
 // genuinely interactive part of src/pages/Services.tsx's ServiceCategory
@@ -190,7 +191,7 @@ function ServiceRow({ service }: { service: (typeof services)[number] }) {
               prefetch={false}
               className="hover:text-[#0066EB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#0066EB]"
             >
-              {service.title}
+              {unshout(service.title)}
             </Link>
           </h3>
           <p className="mt-2 max-w-3xl text-sm leading-6 text-gray-600">

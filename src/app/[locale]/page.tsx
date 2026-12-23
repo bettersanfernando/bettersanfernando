@@ -165,7 +165,7 @@ export default async function Home() {
   ];
 
   const quickSearches = [
-    { label: t('Permits'), href: '/services?q=permits' },
+    { label: t('Permits'), href: '/services/business' },
     { label: t('Civil Registry'), href: '/services/civil-registry' },
     { label: t('Health'), href: '/services/health-services' },
     { label: t('Assistance'), href: '/services/assistance-programs' },
@@ -1691,7 +1691,7 @@ export default async function Home() {
               </h2>
               <p className="mt-2 text-xs leading-relaxed text-gray-600 sm:text-sm sm:leading-6">
                 {t(
-                  'BetterSanFernando is independent and community-run. It is not the official City Government website. It is part of the BetterGov.ph community of independent civic-information projects.'
+                  'Better San Fernando is an independent, community-run project for the City of San Fernando, Pampanga. It is not the official City Government website. It is part of the BetterGov.ph community of independent civic-information projects.'
                 )}
               </p>
             </div>
