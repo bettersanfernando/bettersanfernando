@@ -18,6 +18,7 @@ const STATIC_ROUTES: readonly string[] = [
   // Batch 3 (28)
   '/',
   '/about',
+  '/assistant',
   '/services',
   '/government',
   '/government/offices',

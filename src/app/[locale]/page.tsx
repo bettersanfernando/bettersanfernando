@@ -244,13 +244,20 @@ export default async function Home() {
           </p>
 
           {/* Large Central Search Box */}
-          <div className="animate-hero-search relative z-30 mt-6 sm:mt-7 xl:mt-8 2xl:mt-9">
+          <div
+            data-launcher-avoid
+            className="animate-hero-search relative z-30 mt-6 sm:mt-7 xl:mt-8 2xl:mt-9"
+          >
             <HomeSearchForm />
           </div>
 
           {/* Quick Action Shortcuts */}
-          <div className="animate-hero-actions relative z-10 mt-4 sm:mt-4.5 xl:mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 xl:gap-3">
+          <div
+            data-launcher-avoid
+            className="animate-hero-actions relative z-10 mt-4 sm:mt-4.5 xl:mt-5 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 xl:gap-3"
+          >
             {[
+              { label: t('Ask a Question'), href: '/assistant' },
               { label: t('Find a Service'), href: '/services' },
               { label: t('Explore Projects'), href: '/projects' },
               { label: t('Contact the City'), href: '/government/contact' },
@@ -259,6 +266,7 @@ export default async function Home() {
               <Link
                 key={action.href}
                 href={action.href}
+                prefetch={action.href === '/assistant' ? false : undefined}
                 className="inline-flex items-center gap-1.5 rounded-xs border border-white/20 bg-white/10 px-3 sm:px-3.5 xl:px-4 py-1.5 xl:py-2 text-xs xl:text-sm font-semibold text-white transition-colors hover:bg-white hover:text-[#002EAC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 <span>{action.label}</span>

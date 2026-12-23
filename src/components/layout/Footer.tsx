@@ -49,7 +49,7 @@ export default function Footer() {
     t(`footerCopy.links.${label}`, { defaultValue: label });
 
   return (
-    <footer className="bg-[#0B1730] text-white">
+    <footer data-site-footer className="bg-[#0B1730] text-white">
       <div className="container mx-auto px-4">
         <section className="relative z-10 -mt-16 mb-14 rounded-lg bg-[#0066EB] p-6 sm:p-8 lg:p-10">
           <div

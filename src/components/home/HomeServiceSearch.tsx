@@ -83,7 +83,11 @@ export default function HomeServiceSearch({
   }
 
   return (
-    <div ref={containerRef} className={`relative w-full ${className}`.trim()}>
+    <div
+      data-launcher-avoid
+      ref={containerRef}
+      className={`relative w-full ${className}`.trim()}
+    >
       <form onSubmit={handleSubmit} className="w-full">
         <div className="relative flex items-center">
           <Search

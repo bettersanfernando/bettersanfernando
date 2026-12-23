@@ -28,6 +28,7 @@ export async function getServerT() {
 export type PageNamespace =
   | 'about'
   | 'accessibility'
+  | 'assistant'
   | 'barangays'
   | 'sitemap'
   | 'not-found'

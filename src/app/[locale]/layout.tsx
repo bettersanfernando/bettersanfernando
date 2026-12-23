@@ -3,6 +3,7 @@ import '../../fonts.css';
 import '../../index.css';
 import Providers from './providers';
 import Navbar from '../../components/layout/Navbar';
+import AssistantLauncher from '../../components/layout/AssistantLauncher';
 import Footer from '../../components/layout/Footer';
 import ScrollToTop from '../../components/ui/ScrollToTop';
 import { getRootMetadata } from '../../lib/metadata';
@@ -30,6 +31,8 @@ export default async function RootLayout({
           <div className="min-h-screen flex flex-col">
             <Navbar />
             <ScrollToTop />
+            {/* Before the content: keyboard users reach it while it is visible. */}
+            <AssistantLauncher />
             {children}
             <Footer />
           </div>

@@ -92,6 +92,11 @@ Statistics is a real content area, but it is part of Transparency. It must not
 become an eighth top-level navigation item. Routes under `/statistics` and
 `/barangays` should activate the Transparency navigation state.
 
+Search and the civic assistant (`/assistant`) are header utilities, not
+top-level items. The assistant also has a floating button on every other page
+(`src/components/layout/AssistantLauncher.tsx`); it hides while the footer is
+in view and moves clear of controls inside `data-launcher-avoid` regions. None of these links prefetch the assistant.
+
 Procurement is cross-linked from Projects and Transparency, but it is not a
 top-level navigation section. Legislation is owned by Government, even though
 legislative records can also be referenced from Transparency.
@@ -162,6 +167,7 @@ support that purpose.
 ├── about
 ├── sitemap
 ├── accessibility
+├── assistant
 ├── search
 └── llms.txt
 ```

@@ -39,11 +39,11 @@ const englishSitemapUrls = sitemapUrls.filter(
 const filipinoSitemapUrls = sitemapUrls.filter(url =>
   isFilipino(new URL(url).pathname)
 );
-// Every dataset-backed route is listed: 41 static routes plus one per service
+// Every dataset-backed route is listed: 42 static routes plus one per service
 // category, service, project and office (kept in step with smoke-batch6-seo).
 assert.equal(
   englishSitemapUrls.length,
-  41 +
+  42 +
     new Set(getServices().map(getServiceCategory)).size +
     getServices().length +
     getProjects().length +
@@ -303,6 +303,11 @@ for (const [path, filipino, filipinoTitle] of [
     'Tungkol sa BetterSanFernando',
   ],
   ['/accessibility', 'Semantikong Estruktura', 'Accessibility'],
+  [
+    '/assistant',
+    'Subukan ang isa sa mga ito',
+    'Magtanong sa BetterSanFernando',
+  ],
   ['/sitemap', 'Mga Pangunahing Destinasyon', 'Site Index'],
   ['/government', 'Unawain ang inyong Pamahalaang Lungsod.', 'Pamahalaan'],
   [

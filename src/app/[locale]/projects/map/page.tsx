@@ -78,7 +78,10 @@ export default async function ProjectMapPage() {
           </p>
         </div>
 
-        <dl className="mt-8 grid grid-cols-1 gap-6 border-y border-gray-200 py-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-gray-200">
+        <dl
+          data-launcher-avoid
+          className="mt-8 grid grid-cols-1 gap-6 border-y border-gray-200 py-6 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-gray-200"
+        >
           <div className="sm:pr-6">
             <dt className="text-sm text-gray-600">
               {t('Published project records')}

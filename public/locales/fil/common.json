@@ -140,6 +140,7 @@
       "governmentStatisticsPage": "Alamin ang mga beripikadong bilang ng entidad, direktoryo, at ugnayan sa Pamahalaang Lungsod.",
       "barangayDirectory": "Tingnan ang lahat ng 35 barangay at ang kanilang mga beripikadong pampublikong impormasyon."
     },
+    "assistant": "Magtanong",
     "search": "Maghanap",
     "searchPlaceholder": "Maghanap sa BetterSanFernando",
     "searchSubmit": "Isumite ang paghahanap",
@@ -217,7 +218,8 @@
       "Contact the City": "Makipag-ugnayan sa Lungsod",
       "Emergency Hotlines": "Mga Hotline sa Emerhensiya",
       "Official Government Links": "Mga Opisyal na Link ng Pamahalaan",
-      "Barangays": "Mga Barangay"
+      "Barangays": "Mga Barangay",
+      "Ask a Question": "Magtanong"
     },
     "betterGovProject": "Isang Proyekto ng BetterGov.ph",
     "betterGovDescription": "Bahagi ng komunidad ng BetterGov.ph ng mga malayang proyektong may pampublikong impormasyong sibiko.",

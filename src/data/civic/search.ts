@@ -784,6 +784,23 @@ export function searchCivicRecords(
   return searchCivicRecordsDetailed(query, domain, limit).results;
 }
 
+/**
+ * Looser any-term matching over the same index, for whole questions typed to
+ * the assistant ("san aq magbabayad ng tubig"), where requiring every word to
+ * match would find nothing. Callers decide which candidates are relevant.
+ */
+export function searchCivicCandidates(
+  query: string,
+  limit = 8
+): readonly { id: string; score: number; terms: readonly string[] }[] {
+  const searchQuery = stripStopWords(query.trim());
+  if (searchQuery.length < 2) return [];
+  return searchIndex
+    .search(searchQuery, { fuzzy: fuzzyForTerm, combineWith: 'OR' })
+    .slice(0, limit)
+    .map(({ id, score, terms }) => ({ id: String(id), score, terms }));
+}
+
 /** Same matching as searchCivicRecords(), plus total/domain counts. */
 export function searchCivicRecordsDetailed(
   query: string,
