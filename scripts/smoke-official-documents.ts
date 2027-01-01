@@ -28,6 +28,18 @@ const expected = [
   ['official-document-blpd-renewal-r02', 'Business Permit Renewal Form'],
   ['official-document-blpd-request-form', 'Request Form'],
   [
+    'official-document-blpd-new-requirements-r26',
+    "List of Requirements for New Business (Mayor's Permit)",
+  ],
+  [
+    'official-document-blpd-renewal-requirements-r05',
+    "List of Requirements for Renewal of Business (Mayor's Permit)",
+  ],
+  [
+    'official-document-blpd-amendment-requirements-r00',
+    'List of Requirements for Business with Amendments',
+  ],
+  [
     'official-document-privacy-manual-2024',
     'The City Government of San Fernando, Pampanga Privacy Manual',
   ],
@@ -35,19 +47,19 @@ const expected = [
   ['official-document-data-privacy-notice', 'Data Privacy Notice'],
 ] as const;
 
-assert.equal(records.length, 9);
-assert.equal(metadata.recordCount, 9);
+assert.equal(records.length, 12);
+assert.equal(metadata.recordCount, 12);
 assert.deepEqual(
   records.map(record => [record.id, record.title]),
   expected
 );
-assert.equal(records.filter(record => record.status === 'CURRENT').length, 7);
+assert.equal(records.filter(record => record.status === 'CURRENT').length, 10);
 assert.equal(
   records.filter(record => record.status === 'SUPERSEDED').length,
   2
 );
-assert.equal(new Set(records.map(record => record.id)).size, 9);
-assert.equal(new Set(records.map(record => record.slug)).size, 9);
+assert.equal(new Set(records.map(record => record.id)).size, 12);
+assert.equal(new Set(records.map(record => record.slug)).size, 12);
 assert.deepEqual(
   Object.fromEntries(
     Object.entries(metadata.documentTypeBreakdown).sort(([a], [b]) =>
@@ -55,7 +67,7 @@ assert.deepEqual(
     )
   ),
   {
-    BUSINESS_FORM: 3,
+    BUSINESS_FORM: 6,
     CITIZENS_CHARTER: 3,
     PRIVACY_MANUAL: 1,
     PRIVACY_NOTICE: 1,
@@ -175,4 +187,4 @@ assert.equal(english.navigation.items.officialDocuments, 'Official Documents');
 await assertNextRedirect('/government/documents', '/transparency/documents');
 
 console.log('[smoke-official-documents] OK');
-console.log('  records: 9; current: 7; superseded: 2; groups: 3');
+console.log('  records: 12; current: 10; superseded: 2; groups: 3');

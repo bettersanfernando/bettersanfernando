@@ -47,10 +47,10 @@ assert.equal(getBarangayContactsMetadata().recordCount, 324);
 assert.equal(getExecutiveOrders().length, 13);
 assert.equal(getOrdinances().length, 11);
 assert.equal(getResolutions().length, 2);
-assert.equal(getFinanceReports().length, 53);
-assert.equal(getFinanceObservations().length, 121);
+assert.equal(getFinanceReports().length, 55);
+assert.equal(getFinanceObservations().length, 124);
 assert.equal(getDemographicProfileRecords().length, 136);
-assert.equal(getSearchDocuments().length, 1796);
+assert.equal(getSearchDocuments().length, 1803);
 assert.equal(plannedPages.length, 0);
 
 const staticPaths = (

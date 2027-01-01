@@ -22,14 +22,14 @@
       "sha256": "ba4bbcfbd274b16250f5c1fdf5f1b995cd3df3f3535878c809d07781c7d4f0cb"
     },
     "finance/finance-observations.json": {
-      "record_count": 121,
+      "record_count": 124,
       "schema_version": 1,
-      "sha256": "8fde33646ca0c59ebd382e12f3b0324505d952e683df2ed69bea55f8908b3abf"
+      "sha256": "2cf074f748b8cde2890d81af2f7d3d6604cd2ad904c20911ee5378f74c59c8d1"
     },
     "finance/finance-reports.json": {
-      "record_count": 53,
+      "record_count": 55,
       "schema_version": 1,
-      "sha256": "9a27dbabb8cf44766dbf0c15f11978f065c0332dcf4fa04ea37c04052785bf44"
+      "sha256": "7386d0c9b07a113ff03cd50dc240f20677be708ada2cfec27665391bb179a98b"
     },
     "geography/barangays.geojson": {
       "record_count": 35,
@@ -94,7 +94,7 @@
     "services/services.json": {
       "record_count": 177,
       "schema_version": 1,
-      "sha256": "81b96470b6f17169ee18d8214b53eb33bd4a945bbff01c9d1fd1ac7fe3c625f8"
+      "sha256": "74778a554d8007b9fe0ef375052df4833d3228f1232a3dbc24a22b7590f67950"
     },
     "services/utilities-water-resources.json": {
       "record_count": 2,
@@ -104,12 +104,12 @@
     "statistics/public-records-coverage.json": {
       "record_count": 8,
       "schema_version": 1,
-      "sha256": "9191cbebaa1ad708b533a034690c9ea6b6b7aa88f609cba8914b58cc6906337a"
+      "sha256": "c9ecc2462ffe55c8fc453987a04a067d79949ded5bb181e426ed94445416d56f"
     },
     "transparency/full-disclosure.json": {
-      "record_count": 10,
+      "record_count": 12,
       "schema_version": 1,
-      "sha256": "e3003ab526ace81a895317d41b61ae2d7aad29182f0f8a65adc8e7cc9c88b011"
+      "sha256": "9ec7351665870a35b4bb2358b67b6550c38aacf5a5fef1823b1aed6e0eb9ed69"
     },
     "transparency/national-budget-fy2027.json": {
       "record_count": 6,
@@ -117,9 +117,9 @@
       "sha256": "d1c705e5c0b2778f3918c0a3ab608f137e5f7fb644e2774ddda0eaf6a03cb8bd"
     },
     "transparency/official-documents.json": {
-      "record_count": 9,
+      "record_count": 12,
       "schema_version": 1,
-      "sha256": "6c88566858bc073b2873ccbe21b0673297667f48c0623dc665f36151012562cc"
+      "sha256": "643a820e06f26faded0f7b04cd088f16a30163dc2fc414c07d49e7fee6fcf57b"
     }
   },
   "export_version": "v0.1.0",
@@ -221,7 +221,7 @@
     "xlsx/**"
   ],
   "source_data_version": "v0.1.1",
-  "source_revision_sha256": "18f2a5e7e3efc78c920ecf6adfc1856f83033079ca14770920904cf472f57e20",
+  "source_revision_sha256": "b024bb4677ba3a483e16e306ecf5e177644d2b094e671acde8ae575ebdee1a15",
   "sources": [
     {
       "applies_to": [

@@ -436,8 +436,8 @@ assert.equal(
 assert.equal(getServices().length, 177, 'services must remain exactly 177');
 assert.equal(
   getFullDisclosureRecords().length,
-  10,
-  'Full Disclosure must remain exactly 10'
+  12,
+  'Full Disclosure must remain exactly 12'
 );
 assert.equal(
   getUtilitiesWaterResources().length,

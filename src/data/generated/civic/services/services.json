@@ -520,6 +520,12 @@
       },
       "forms": [
         {
+          "label": "New Business List of Requirements",
+          "scope": "new_business_requirements",
+          "url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/11/FM-CSFP-QMS-25-R.26_11.16.2026-BLACK.pdf",
+          "version": "FM-CSFP-QMS-25; Revision No. 26"
+        },
+        {
           "label": "Application Form for Business",
           "scope": "new_business",
           "url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/01/REVISED-APPLICATION-FORM-DEC.-2025.pdf",
@@ -779,6 +785,12 @@
         "text": "Refer to Annex BLPD-1 of the Citizen's Charter."
       },
       "forms": [
+        {
+          "label": "Renewal List of Requirements",
+          "scope": "business_renewal_requirements",
+          "url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/11/FM-CSFP-QMS-14_R.05_11.16.2026.pdf",
+          "version": "FM-CSFP-QMS-14; Revision No. 05"
+        },
         {
           "label": "Business Permit Renewal Form",
           "scope": "business_renewal",

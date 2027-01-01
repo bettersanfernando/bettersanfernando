@@ -199,7 +199,7 @@
     {
       "availability_status": "available",
       "canonical_route": "/transparency/full-disclosure",
-      "count": 10,
+      "count": 12,
       "count_basis": "published_item_level",
       "coverage_note": "A bounded verified subset of Full Disclosure documents; archive headings and duplicate-looking cards are not counted.",
       "metadata_granularity": "document_level",
@@ -223,7 +223,7 @@
     {
       "availability_status": "available",
       "canonical_route": "/transparency/documents",
-      "count": 9,
+      "count": 12,
       "count_basis": "published_item_level",
       "coverage_note": "General official documents not already counted in a specialized canonical source-document dataset.",
       "metadata_granularity": "document_level",
@@ -320,7 +320,7 @@
   "related_collections": [
     {
       "canonical_route": "/transparency/finance",
-      "count": 53,
+      "count": 55,
       "count_basis": "specialized_collection_with_source_overlap",
       "coverage_note": "Specialized City Finances reports may reference artifacts already represented in Full Disclosure. This related collection is not a core holding count and must not be added to other metrics.",
       "record_class": "specialized_source_document_collection",

@@ -208,11 +208,11 @@ if (services?.services?.length !== 177) {
 }
 
 if (
-  officialDocuments?.record_count !== 9 ||
-  officialDocuments?.records?.length !== 9
+  officialDocuments?.record_count !== 12 ||
+  officialDocuments?.records?.length !== 12
 ) {
   fail(
-    `Expected 9 official documents, got record_count=${officialDocuments?.record_count}, array length=${officialDocuments?.records?.length}`
+    `Expected 12 official documents, got record_count=${officialDocuments?.record_count}, array length=${officialDocuments?.records?.length}`
   );
 }
 

@@ -38,9 +38,9 @@ const expectedRecordCounts = {
   'executive-orders': 13,
   ordinances: 11,
   resolutions: 2,
-  finance: 53,
-  'full-disclosure': 10,
-  'official-documents': 9,
+  finance: 55,
+  'full-disclosure': 12,
+  'official-documents': 12,
   'national-budget-fy2027': 6,
 };
 for (const domain of inventory.publishedDomains) {
