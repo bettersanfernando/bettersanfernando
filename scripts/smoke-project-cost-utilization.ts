@@ -433,7 +433,7 @@ assert.equal(
 
 // 11. Existing regressions: services, Full Disclosure, and Utilities & Water
 // datasets unchanged by this sync.
-assert.equal(getServices().length, 177, 'services must remain exactly 177');
+assert.equal(getServices().length, 188, 'services must remain exactly 188');
 assert.equal(
   getFullDisclosureRecords().length,
   12,

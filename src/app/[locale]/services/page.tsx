@@ -20,6 +20,7 @@ import {
   ShieldAlert,
   Sprout,
   UserRoundCheck,
+  UsersRound,
   Wallet,
   type LucideIcon,
 } from 'lucide-react';
@@ -68,6 +69,7 @@ const categoryIcons: Record<string, LucideIcon> = {
   'social-welfare': HeartHandshake,
   'senior-citizens': UserRoundCheck,
   'pwd-services': Accessibility,
+  'youth-services': UsersRound,
   'civil-registry': FileBadge,
   'infrastructure-public-works': Construction,
   'housing-land-use': House,

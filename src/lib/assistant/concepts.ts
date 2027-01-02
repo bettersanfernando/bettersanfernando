@@ -130,13 +130,19 @@ export const CONCEPTS: readonly Concept[] = [
     ],
   },
   {
+    id: 'pwd-cinema',
+    terms: ['cinema pwd', 'movie pwd', 'sine pwd', 'cinema booklet'],
+    records: ['service:issuance-of-pwd-cinema-booklet'],
+  },
+  {
     id: 'pwd-transfer',
     terms: ['transfer pwd', 'lipat pwd', 'ilipat pwd'],
     records: [
       'service:issuance-of-certificate-of-transfer-pwd-id-records',
+      'service:issuance-of-pwd-identification-card-for-transferred-registrants-pwd-id-records',
       'service:acceptance-of-certificate-of-transfer-pwd-id-records',
     ],
-    note: 'One service is for moving out of the City and the other is for moving in.',
+    note: 'Issuance of Certificate of Transfer is for moving out of the City. The Issuance of PWD Identification Card for Transferred Registrants is the current Charter procedure for moving in. Acceptance of Certificate of Transfer comes from the older 2nd Edition only.',
   },
   {
     id: 'pwd-lost',
@@ -318,6 +324,30 @@ export const CONCEPTS: readonly Concept[] = [
     note: 'City certificates of indigency are issued by purpose, each with its own requirements.',
   },
   {
+    id: 'radiology',
+    terms: ['xray', 'x-ray', 'x ray', 'ultrasound', 'radiology'],
+    records: ['service:availment-of-radiology-services'],
+  },
+  {
+    id: 'youth-facility',
+    terms: [
+      'cydo gym',
+      'cydo gymnasium',
+      'youth gym',
+      'reserve gym',
+      'reserve court',
+      'youth hub',
+      'gym kabataan',
+      'youth facility',
+    ],
+    records: ['service:approval-of-facility-reservation-request'],
+  },
+  {
+    id: 'out-of-school-youth',
+    terms: ['out of school youth', 'osy certificate', 'osy'],
+    records: ['service:issuance-of-out-of-school-youth-certificate'],
+  },
+  {
     id: 'medicines',
     terms: [
       'free medicine',
@@ -326,7 +356,11 @@ export const CONCEPTS: readonly Concept[] = [
       'gamot',
       'medicines',
     ],
-    records: ['service:availment-of-medicines', 'office:city-health-office'],
+    records: [
+      'service:availment-of-medicines',
+      'service:availment-of-medicines-philhealth-gamot-medicines',
+      'office:city-health-office',
+    ],
   },
   {
     id: 'checkup',
@@ -617,6 +651,12 @@ export const CONCEPTS: readonly Concept[] = [
       'service:skills-training',
       'service:community-based-skills-training',
     ],
+  },
+  {
+    id: 'water-operator',
+    terms: ['primewater', 'prime water'],
+    records: ['water-resources', 'service:various-maintenance-services'],
+    note: 'Who operates the water service today is not confirmed in these records. Say that, do not name a current operator, and point to CSFWD and the dated notes on the water service pages.',
   },
   {
     id: 'water-bill',

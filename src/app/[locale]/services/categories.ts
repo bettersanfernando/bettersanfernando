@@ -54,6 +54,12 @@ export const categories = [
     'published',
   ],
   [
+    'Youth Services',
+    'youth-services',
+    'Certificates, SK documents, and facility requests handled by the City Youth Development Office.',
+    'published',
+  ],
+  [
     'Civil Registry',
     'civil-registry',
     'Reviewed local civil-registration and certification procedures.',
@@ -162,6 +168,13 @@ export function getCategoryDisplay(
       return {
         name: t('PWD Services'),
         description: t('Services and support for persons with disabilities.'),
+      };
+    case 'youth-services':
+      return {
+        name: t('Youth Services'),
+        description: t(
+          'Certificates, SK documents, and facility requests handled by the City Youth Development Office.'
+        ),
       };
     case 'civil-registry':
       return {

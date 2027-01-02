@@ -46,7 +46,7 @@ const FACETS = new Set(
 );
 
 const PROJECT_WORDS =
-  /\b(projects?|proyekto|proyekt|infrastructure|ginagawa|pinapagawa|ipinapagawa|construction|kontrata|contracts?|contractor|bidding|bid|flood control)\b/;
+  /\b(projects?|proyekto|proyekt|infrastructure|ginagawa|pinapagawa|ipinapagawa|construction|kontrata|contracts?|contractor|bidding|bid|flood control|lined canal)\b/;
 const PROJECT_TYPES: readonly [RegExp, string][] = [
   [/\b(roads?|kalsada|kalye|daan|concreting)\b/, 'ROAD'],
   [/\b(drainage|kanal|imburnal)\b/, 'DRAINAGE'],

@@ -203,8 +203,8 @@ if (utilization) {
     fail(`Expected 105 repeated-observation projects, got ${repeated}`);
 }
 
-if (services?.services?.length !== 177) {
-  fail(`Expected 177 services, got ${services?.services?.length}`);
+if (services?.services?.length !== 188) {
+  fail(`Expected 188 services, got ${services?.services?.length}`);
 }
 
 if (

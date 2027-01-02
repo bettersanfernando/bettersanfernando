@@ -177,7 +177,7 @@
     {
       "availability_status": "available",
       "canonical_route": "/services",
-      "count": 177,
+      "count": 188,
       "count_basis": "derived_records",
       "coverage_note": "Resident-facing service records are derived from Citizen's Charter documents; they are not documents themselves.",
       "metadata_granularity": "derived_record_level",

@@ -12,7 +12,35 @@ import {
 } from '../src/data/civic/services.ts';
 import { readNextRoute } from './smoke-next-route.ts';
 
-const services = getServices();
+const allServices = getServices();
+// The eleven services new in the Charter's 3rd Edition are checked on their own;
+// everything below them still pins the original 177 records.
+const new3eServices = allServices.filter(service =>
+  service.id.startsWith('charter-2026-3e-')
+);
+const services = allServices.filter(
+  service => !new3eServices.includes(service)
+);
+assert.equal(allServices.length, 188);
+assert.equal(new Set(allServices.map(service => service.slug)).size, 188);
+assert.deepEqual(new3eServices.map(getServiceHref), [
+  '/services/health-services/availment-of-medicines-philhealth-gamot-medicines',
+  '/services/health-services/availment-of-radiology-services',
+  '/services/health-services/request-regarding-research-studies',
+  '/services/pwd-services/issuance-of-pwd-identification-card-for-transferred-registrants-pwd-id-records',
+  '/services/pwd-services/issuance-of-pwd-cinema-booklet',
+  '/services/youth-services/issuance-of-out-of-school-youth-certificate',
+  '/services/youth-services/issuance-of-sangguniang-kabataan-sk-budget-certification',
+  '/services/youth-services/issuance-of-sangguniang-kabataan-mandatory-training-skmt-certificate',
+  '/services/youth-services/issuance-of-lydo-certification-for-youth-organization-registration-yorp',
+  '/services/youth-services/approval-of-facility-reservation-request',
+  '/services/youth-services/approval-of-vendors-permit-for-city-youth-facilities',
+]);
+for (const service of new3eServices) {
+  assert.equal(getServiceBySlug(service.slug), service);
+  assert.equal(service.canonical_source.edition, '2026 (3rd Edition)');
+  assert.ok(service.requirements.length > 0 && service.client_steps.length > 0);
+}
 const blpd = services.filter(service => service.office.acronym === 'BLPD');
 const cdrrmo = services.filter(service => service.office.acronym === 'CDRRMO');
 const cswdo = services.filter(service => service.office.acronym === 'CSWDO');
@@ -32,7 +60,7 @@ const detailPageSource = readNextRoute('/services/[category]/[serviceSlug]');
 
 // Order matches the balanced Business & Opportunity / Health & Community
 // Support / People & Civic Services / Infrastructure & Environment mega-menu
-// groups in src/data/navigation.ts (4/4/4/4), not the earlier 2/2/4/8 layout.
+// groups in src/data/navigation.ts (4/4/5/4), not the earlier 2/2/4/8 layout.
 const canonicalCategories = [
   'business',
   'employment',
@@ -44,6 +72,7 @@ const canonicalCategories = [
   'disaster-preparedness',
   'senior-citizens',
   'pwd-services',
+  'youth-services',
   'civil-registry',
   'property-taxes',
   'infrastructure-public-works',
@@ -1569,7 +1598,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  'c704dca065b166f11161837f52c92f5b48e5cf3fcb49ac18a85da027d87d5672',
+  'a11bebe73384ff92056e67ae9075f08c8f62002fcc4273540270b7e225947ffa',
   'the previous 166 published service records must remain semantically unchanged'
 );
 
@@ -1902,5 +1931,5 @@ assert.equal(getServiceBySlug('missing-service'), undefined);
 
 console.log('Services civic data smoke checks passed.');
 console.log(
-  '  routes: 177/177; BLPD: 8; CDRRMO: 7; CSWDO: 39 (Assistance Programs: 19, PWD Services: 6, Social Welfare: 14); CHO: 59 (Health Services: 59); CIPPESO: 7 (Employment: 7); CAVO: 7 (Agriculture & Fisheries: 7); CCSFP: 9 (Education: 9); CENRO: 1 (Environment: 1); CCRO: 15 (Civil Registry: 15); OSCA: 2 (Senior Citizens: 2); CAdminO: 1 (Infrastructure & Public Works: 1); OCBO: 2 (Housing & Land Use: 2); CSFWD: 9 (Utilities & Water: 9); CASSO: 8, CTO: 3 (Property & Taxes: 11); External: 177; published categories: 16/16; planned categories: 0/16'
+  '  routes: 177/177; BLPD: 8; CDRRMO: 7; CSWDO: 39 (Assistance Programs: 19, PWD Services: 6, Social Welfare: 14); CHO: 59 (Health Services: 59); CIPPESO: 7 (Employment: 7); CAVO: 7 (Agriculture & Fisheries: 7); CCSFP: 9 (Education: 9); CENRO: 1 (Environment: 1); CCRO: 15 (Civil Registry: 15); OSCA: 2 (Senior Citizens: 2); CAdminO: 1 (Infrastructure & Public Works: 1); OCBO: 2 (Housing & Land Use: 2); CSFWD: 9 (Utilities & Water: 9); CASSO: 8, CTO: 3 (Property & Taxes: 11); External: 177; new 3rd Edition services: 11; published categories: 17/17; planned categories: 0/17'
 );

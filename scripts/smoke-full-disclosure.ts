@@ -121,7 +121,7 @@ assert.match(metadata.overallPublicLimitation, /not a complete/i);
 assert.equal(metadata.route, '/transparency/full-disclosure');
 
 // 8. Existing published services must remain unchanged.
-assert.equal(getServices().length, 177);
+assert.equal(getServices().length, 188);
 
 // 9. Route and navigation: real, unique, planned-page entry removed.
 assert.ok(

@@ -39,8 +39,8 @@ assert.equal(getProjects().length, 425);
 assert.equal(getAllProjectEvidence().length, 824);
 assert.equal(getProjectCostUtilizationObservations().length, 298);
 assert.equal(getCoveredProjectIds().length, 106);
-assert.equal(getServices().length, 177);
-assert.equal(new Set(getServices().map(getServiceCategory)).size, 16);
+assert.equal(getServices().length, 188);
+assert.equal(new Set(getServices().map(getServiceCategory)).size, 17);
 assert.equal(getCityOffices().length, 44);
 assert.equal(getBarangays().length, 35);
 assert.equal(getBarangayContactsMetadata().recordCount, 324);
@@ -50,7 +50,7 @@ assert.equal(getResolutions().length, 2);
 assert.equal(getFinanceReports().length, 55);
 assert.equal(getFinanceObservations().length, 124);
 assert.equal(getDemographicProfileRecords().length, 136);
-assert.equal(getSearchDocuments().length, 2239);
+assert.equal(getSearchDocuments().length, 2250);
 assert.equal(plannedPages.length, 0);
 
 const staticPaths = (
@@ -82,9 +82,9 @@ const canonicalPaths = [...staticPaths, ...dynamicPaths];
 // (noindex; see src/app/[locale]/search/page.tsx) — so it stays at 43 even though
 // the sitemap itself lists one fewer static route.
 assert.equal(staticPaths.length, 43);
-assert.equal(dynamicPaths.length, 662);
-assert.equal(canonicalPaths.length, 705);
-assert.equal(new Set(canonicalPaths).size, 705);
+assert.equal(dynamicPaths.length, 674);
+assert.equal(canonicalPaths.length, 717);
+assert.equal(new Set(canonicalPaths).size, 717);
 
 const queryRoutes = [
   '/search',
@@ -141,5 +141,5 @@ assert.match(serviceCategorySource, /categoryServices\.filter/);
 assert.match(serviceCategorySource, /aria-live="polite"/);
 
 console.log(
-  'Batch 7 parity smoke passed: protected data and 705 routes, 11 justified force-dynamic pages, breadcrumb JSON-LD, navbar/mobile/keyboard/language behavior, and service filtering.'
+  'Batch 7 parity smoke passed: protected data and 717 routes, 11 justified force-dynamic pages, breadcrumb JSON-LD, navbar/mobile/keyboard/language behavior, and service filtering.'
 );

@@ -27,7 +27,7 @@ const evidenceMetric = metrics.find(
 );
 assert.equal(evidenceMetric?.count, 824);
 const servicesMetric = metrics.find(metric => metric.record_type === 'service');
-assert.equal(servicesMetric?.count, 177);
+assert.equal(servicesMetric?.count, 188);
 const fullDisclosureMetric = metrics.find(
   metric => metric.record_type === 'full_disclosure_document'
 );

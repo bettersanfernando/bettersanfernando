@@ -9,7 +9,7 @@ const PublicUrl = z.url().refine(url => /^https?:\/\//.test(url), {
 const ServiceId = z
   .string()
   .regex(
-    /^(?:charter-2026-2e-[a-z0-9]+(?:-[a-z0-9]+)*-external-\d{2}|csfwd-charter-2025-1e-external-\d{2})$/
+    /^(?:charter-2026-[23]e-[a-z0-9]+(?:-[a-z0-9]+)*-external-\d{2}|csfwd-charter-2025-1e-external-\d{2})$/
   );
 const Slug = z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
 
@@ -684,6 +684,43 @@ const CtoServiceSchema = z.strictObject({
   requirements: z.array(BlpdRequirementSchema).min(1),
 });
 
+// Services that first appear in the Charter's 3rd Edition, whatever the office.
+const New3eServiceSchema = z.strictObject({
+  ...SharedServiceShape,
+  appointment: z.null(),
+  classification: z.strictObject({
+    complexity: z.enum(['Simple', 'Complex']),
+    service_scope: z.literal('External'),
+    transaction_types: z.array(z.enum(['G2C', 'G2B', 'G2G'])).min(1),
+  }),
+  fee: z.strictObject({
+    status: z.enum(['as_stated_in_charter', 'refer_to_charter']),
+    text: NonEmptyString,
+  }),
+  id: z.string().regex(/^charter-2026-3e-/),
+  office: z.strictObject({
+    acronym: z.enum(['CHO', 'CPDAO', 'CYDO']),
+    division: z.null(),
+    name: NonEmptyString,
+  }),
+  office_contact: z.strictObject({
+    address: NonEmptyString,
+    emails: z.array(z.email()),
+    extensions: z.array(NonEmptyString).min(1).optional(),
+    phone: NonEmptyString.nullable(),
+  }),
+  office_hours: z
+    .strictObject({ schedule: NonEmptyString, scope: NonEmptyString })
+    .nullable(),
+  online_channels: z.tuple([]),
+  forms: z.tuple([]),
+  processing_time: z.strictObject({
+    status: z.literal('as_stated_in_charter'),
+    text: NonEmptyString,
+  }),
+  requirements: z.array(CdrrmoRequirementSchema).min(1),
+});
+
 const ServiceSchema = z.union([
   BlpdServiceSchema,
   CdrrmoServiceSchema,
@@ -700,6 +737,7 @@ const ServiceSchema = z.union([
   CsfwdServiceSchema,
   CassoServiceSchema,
   CtoServiceSchema,
+  New3eServiceSchema,
 ]);
 
 const ServicesFileSchema = z
@@ -725,15 +763,17 @@ const ServicesFileSchema = z
       z.literal('City of San Fernando Water District'),
       z.literal("City Assessor's Office"),
       z.literal("City Treasurer's Office"),
+      z.literal('City Persons With Disability Affairs Office'),
+      z.literal('City Youth Development Office'),
     ]),
     publication_status: z.literal('INITIAL_PILOT'),
-    record_count: z.literal(177),
+    record_count: z.literal(188),
     schema_version: z.literal(1),
-    services: z.array(ServiceSchema).length(177),
+    services: z.array(ServiceSchema).length(188),
   })
   .superRefine((file, context) => {
     for (const key of ['id', 'slug'] as const) {
-      if (new Set(file.services.map(service => service[key])).size !== 177) {
+      if (new Set(file.services.map(service => service[key])).size !== 188) {
         context.addIssue({
           code: 'custom',
           message: `Service ${key}s must be unique`,
@@ -787,11 +827,17 @@ const ServicesFileSchema = z
     const ctoCount = file.services.filter(
       service => service.office.acronym === 'CTO'
     ).length;
+    const cpdaoCount = file.services.filter(
+      service => service.office.acronym === 'CPDAO'
+    ).length;
+    const cydoCount = file.services.filter(
+      service => service.office.acronym === 'CYDO'
+    ).length;
     if (
       blpdCount !== 8 ||
       cdrrmoCount !== 7 ||
       cswdoCount !== 39 ||
-      choCount !== 59 ||
+      choCount !== 62 ||
       cippesoCount !== 7 ||
       cavoCount !== 7 ||
       ccsfpCount !== 9 ||
@@ -802,12 +848,14 @@ const ServicesFileSchema = z
       ocboCount !== 2 ||
       csfwdCount !== 9 ||
       cassoCount !== 8 ||
-      ctoCount !== 3
+      ctoCount !== 3 ||
+      cpdaoCount !== 2 ||
+      cydoCount !== 6
     ) {
       context.addIssue({
         code: 'custom',
         message:
-          'Services must contain exactly 8 BLPD, 7 CDRRMO, 39 CSWDO, 59 CHO, 7 CIPPESO, 7 CAVO, 9 CCSFP, 1 CENRO, 15 CCRO, 2 OSCA, 1 CAdminO, 2 OCBO, 9 CSFWD, 8 CASSO, and 3 CTO records',
+          'Services must contain exactly 8 BLPD, 7 CDRRMO, 39 CSWDO, 62 CHO, 7 CIPPESO, 7 CAVO, 9 CCSFP, 1 CENRO, 15 CCRO, 2 OSCA, 1 CAdminO, 2 OCBO, 9 CSFWD, 8 CASSO, 3 CTO, 2 CPDAO, and 6 CYDO records',
         path: ['services'],
       });
     }
@@ -830,7 +878,8 @@ export type PublishedServiceCategory =
   | 'infrastructure-public-works'
   | 'housing-land-use'
   | 'utilities-water'
-  | 'property-taxes';
+  | 'property-taxes'
+  | 'youth-services';
 
 const servicesFile = ServicesFileSchema.parse(servicesJson);
 const services: readonly Service[] = Object.freeze(servicesFile.services);
@@ -865,6 +914,8 @@ const categoryByAcronym: Record<
   CSFWD: 'utilities-water',
   CASSO: 'property-taxes',
   CTO: 'property-taxes',
+  CPDAO: 'pwd-services',
+  CYDO: 'youth-services',
 };
 
 // CSWDO covers three resident-facing purposes, not one category: reviewed
