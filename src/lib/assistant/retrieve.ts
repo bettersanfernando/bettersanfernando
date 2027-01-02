@@ -233,12 +233,22 @@ function matchesTerm(term: string, tokens: readonly string[]) {
 }
 
 function matchConcepts(tokens: readonly string[], among = tokens): Concept[] {
-  const matched = CONCEPTS.filter(concept =>
-    concept.terms.some(
-      term =>
-        matchesTerm(term, tokens) &&
-        term.split(' ').some(word => among.some(token => sameWord(token, word)))
-    )
+  const said = ` ${tokens.join(' ')} `;
+  const matched = CONCEPTS.filter(({ terms, phrases }) =>
+    phrases
+      ? terms.some(term => matchesTerm(term, tokens)) &&
+        phrases.some(
+          phrase =>
+            said.includes(` ${phrase} `) &&
+            phrase.split(' ').some(word => among.includes(word))
+        )
+      : terms.some(
+          term =>
+            matchesTerm(term, tokens) &&
+            term
+              .split(' ')
+              .some(word => among.some(token => sameWord(token, word)))
+        )
   );
   // "renew business permit" matches renewal and the general entry; when a more
   // specific entry's main record is already part of a later one, keep it only.

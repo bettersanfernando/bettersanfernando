@@ -78,6 +78,7 @@ type ServiceContact = Readonly<{
   address?: string | null;
   phone?: string | null;
   emails?: readonly string[];
+  email_use?: string;
 }>;
 
 function serviceRecord(service: Service): AssistantRecord {
@@ -93,6 +94,11 @@ function serviceRecord(service: Service): AssistantRecord {
     item => item.condition && !isAddition(item.condition)
   );
   const title = serviceTitle(service);
+  const source = (item: Service['requirements'][number]) =>
+    item.where_to_secure ? ` (from: ${item.where_to_secure})` : '';
+  const inquiriesOnly =
+    'email_use' in contact &&
+    contact.email_use === 'INQUIRIES_ONLY_NOT_AN_APPLICATION_CHANNEL';
   const variants = ('variants' in service && service.variants) || [];
   const fee = !service.fee.text
     ? 'Not stated in the published record'
@@ -117,8 +123,18 @@ function serviceRecord(service: Service): AssistantRecord {
       `Office: ${service.office.name} (${service.office.acronym})`,
       contact.address && `Address: ${contact.address}`,
       contact.phone && `Phone: ${contact.phone}`,
-      contact.emails?.[0] && `Email: ${contact.emails[0]}`,
+      contact.emails?.[0] &&
+        `Email${inquiriesOnly ? ' (inquiries only, not for applying)' : ''}: ${contact.emails[0]}`,
       schedule && /\d/.test(schedule) && `Office hours: ${schedule}`,
+      'availability' in service &&
+        service.availability &&
+        `Available: ${service.availability.status}. ${service.availability.scope}.`,
+      ...(
+        ('emergency_contacts' in service && service.emergency_contacts) ||
+        []
+      ).map(
+        line => `Emergency number (${line.scope}): ${line.label} ${line.phone}`
+      ),
       `Who may apply: ${service.who_may_avail}`,
       `Fee: ${fee}`,
       `Processing time: ${time}`,
@@ -133,12 +149,12 @@ function serviceRecord(service: Service): AssistantRecord {
       `Requirements:`,
       ...always.map(item =>
         item.condition
-          ? `- ${item.text}. Extra: ${item.condition}`
-          : `- ${item.text}`
+          ? `- ${item.text}${source(item)}. Extra: ${item.condition}`
+          : `- ${item.text}${source(item)}`
       ),
       conditional.length > 0 &&
         `More requirements, each with its condition or instruction first:\n${conditional
-          .map(item => `- ${item.condition}: ${item.text}`)
+          .map(item => `- ${item.condition}: ${item.text}${source(item)}`)
           .join('\n')}`,
       `Steps:`,
       ...service.client_steps.map(
@@ -146,6 +162,7 @@ function serviceRecord(service: Service): AssistantRecord {
       ),
       service.public_notes.length > 0 &&
         `Notes: ${service.public_notes.join(' ')}`,
+      'topic_limitation_note' in service && service.topic_limitation_note,
       service.freshness_status === 'verify_with_office' &&
         `Warning: this record must be confirmed with the office before applying.`
     ),
@@ -166,10 +183,10 @@ function soloParentRecord(): AssistantRecord {
     )
   );
   const base = serviceRecord({ ...first, requirements: shared } as Service);
-  const circumstances = variants
-    .map(variant => /circumstances:?\s*(.+?)\)?$/i.exec(variant.title)?.[1])
-    .filter(Boolean)
-    .join('; ');
+  const eligibility = variants.map(
+    variant =>
+      `- ${/circumstances:?\s*(.+?)\)?$/i.exec(variant.title)?.[1]}: ${variant.who_may_avail}`
+  );
   return {
     ...base,
     id: 'solo-parent-new',
@@ -181,7 +198,9 @@ function soloParentRecord(): AssistantRecord {
     ),
     text: lines(
       'Service: Solo Parent Identification Card for new applicants',
-      `The requirements below apply to every circumstance. Each circumstance adds its own proof (for example a death certificate or annulment papers). Circumstances: ${circumstances}.`,
+      'The requirements below apply to every circumstance. Each circumstance adds its own proof (for example a death certificate or annulment papers).',
+      'Who may apply, by circumstance:',
+      ...eligibility,
       ...base.text
         .split('\n')
         .filter(

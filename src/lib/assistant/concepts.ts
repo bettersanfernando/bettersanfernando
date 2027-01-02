@@ -10,6 +10,8 @@ export type Concept = Readonly<{
   id: string;
   terms: readonly string[];
   records: readonly string[];
+  /** When set, one must also appear word for word. */
+  phrases?: readonly string[];
   /** Context the records themselves do not carry. */
   note?: string;
 }>;
@@ -34,64 +36,54 @@ const PWD_TRANSFER_OUT =
   'service:issuance-of-certificate-of-transfer-pwd-id-records';
 
 // A named circumstance needs that application's own proofs, which the shared
-// solo parent record leaves out. A term needs all of its words.
+// solo parent record leaves out. Its phrases match exactly: one typo away from
+// "unmarried" is "married".
 const SOLO_CIRCUMSTANCES: readonly Concept[] = (
   [
     [
       'death-of-spouse',
-      [
-        'widow',
-        'widowed',
-        'widower',
-        'namatay asawa',
-        'death spouse',
-        'biyuda',
-        'balo',
-      ],
+      'widow|widowed|widower|biyuda|byuda|balo|namatay|namatayan|patay|died|passed away|death',
     ],
     [
       'unmarried-father-or-mother',
-      ['unmarried', 'not married', 'hindi kasal', 'di kasal'],
+      'unmarried|not married|never married|hindi kasal|di kasal|hindi kami kasal',
     ],
-    ['pregnant-woman', ['pregnant', 'buntis']],
-    ['overseas-filipino-worker-low-semi-skilled', ['ofw']],
-    ['legal-or-de-facto-separation', ['separated', 'separation', 'hiwalay']],
-    ['spouse-abandonment', ['abandoned', 'abandonment', 'iniwan']],
-    ['rape-victim', ['rape', 'ginahasa']],
+    ['pregnant-woman', 'pregnant|pregnancy|buntis|nagbubuntis'],
+    ['overseas-filipino-worker-low-semi-skilled', 'ofw'],
+    ['legal-or-de-facto-separation', 'separated|separation|hiwalay'],
+    ['spouse-abandonment', 'abandoned|abandonment|iniwan|left me'],
+    ['rape-victim', 'rape|raped|ginahasa'],
     [
       'person-deprived-of-liberty',
-      ['jail', 'prison', 'nakakulong', 'kulong', 'detained', 'liberty'],
+      'jail|prison|kulong|nakakulong|nakulong|bilanggo|nakabilanggo|detained|deprived of liberty',
     ],
     [
       'legal-guardian-adoptive-or-foster-parent',
-      ['guardian', 'adoptive', 'adopted', 'foster', 'ampon'],
+      'guardian|adoptive|adopted|adoption|foster|ampon',
     ],
-    ['nullity-or-annulment-of-marriage', ['annulled', 'annulment', 'nullity']],
+    [
+      'nullity-or-annulment-of-marriage',
+      'annulled|annulment|nullity|divorced|divorce',
+    ],
     [
       'relative-within-the-fourth-civil-degree',
-      ['relative', 'kamag anak', 'tita', 'tito', 'lola', 'lolo'],
+      'relative|kamag anak|tita|tito|lola|lolo|aunt|uncle|grandparent|grandmother',
     ],
     [
       'spouse-incapacitated-due-to-physical-or-mental-condition',
-      [
-        'incapacitated',
-        'disabled spouse',
-        'spouse disabled',
-        'asawa may sakit',
-      ],
+      'incapacitated|disabled spouse|spouse disabled|spouse is disabled|disabled husband|husband is disabled|disabled wife|wife is disabled|asawa may sakit|may sakit ang asawa|asawang may sakit',
     ],
   ] as const
-).map(([slug, circumstances]) => ({
+).map(([slug, phrases]) => ({
   id: `solo-${slug}`,
-  terms: circumstances.flatMap(word =>
-    [
-      'solo parent',
-      'single parent',
-      'single mom',
-      'single mother',
-      'soloparent',
-    ].map(parent => `${parent} ${word}`)
-  ),
+  terms: [
+    'solo parent',
+    'single parent',
+    'single mom',
+    'single mother',
+    'soloparent',
+  ],
+  phrases: phrases.split('|'),
   records: [`service:${SOLO_NEW}${slug}`],
 }));
 

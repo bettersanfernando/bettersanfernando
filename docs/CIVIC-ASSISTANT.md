@@ -35,13 +35,13 @@ from the last answer. It cannot send earlier answers, so those cannot be forged.
 
 ## Model and cost
 
-| Setting         | Value                                                  |
-| --------------- | ------------------------------------------------------ |
-| Model           | `@cf/google/gemma-4-26b-a4b-it`                        |
-| Free allowance  | 10,000 neurons a day, shared by the Cloudflare account |
-| Cost per answer | About 26 neurons, so roughly 380 written answers a day |
-| Past the limit  | Workers Free returns an error; it does not bill        |
-| Accepted models | Only those in `FREE_MODELS` (`provider.ts`)            |
+| Setting         | Value                                                     |
+| --------------- | --------------------------------------------------------- |
+| Model           | `@cf/google/gemma-4-26b-a4b-it`                           |
+| Free allowance  | 10,000 neurons a day, shared by the Cloudflare account    |
+| Cost per answer | About 27 neurons (estimate), so roughly 330 answers a day |
+| Past the limit  | Workers Free returns an error; it does not bill           |
+| Accepted models | Only those in `FREE_MODELS` (`provider.ts`)               |
 
 Keep the Cloudflare account on **Workers Free**. On Workers Paid, usage past the
 allowance is billed and the code cannot prevent that.

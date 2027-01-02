@@ -419,7 +419,17 @@ test('every service reaches the model with nothing cut off', () => {
       service.who_may_avail,
       service.fee.text,
       service.processing_time.text,
-      ...service.requirements.flatMap(item => [item.text, item.condition]),
+      ...service.requirements.flatMap(item => [
+        item.text,
+        item.condition,
+        item.where_to_secure,
+      ]),
+      ...(
+        ('emergency_contacts' in service && service.emergency_contacts) ||
+        []
+      ).flatMap(contact => [contact.phone, contact.scope]),
+      'availability' in service ? service.availability?.status : null,
+      'topic_limitation_note' in service ? service.topic_limitation_note : null,
       ...service.client_steps.map(step => step.instruction),
       ...service.public_notes,
       ...(('variants' in service && service.variants) || []).flatMap(option =>
@@ -451,6 +461,15 @@ test('a named solo parent circumstance brings its own requirements', () => {
     ['solo parent annulled marriage', 'annulment-of-marriage'],
     ['solo parent relative taking care of a child', 'fourth-civil-degree'],
     ['solo parent with a disabled spouse', 'spouse-incapacitated'],
+    [
+      'I am married but my husband left me, solo parent ID',
+      'spouse-abandonment',
+    ],
+    ['solo parent ako, namatayan ako ng asawa', 'death-of-spouse'],
+    ['my husband died, solo parent ID', 'death-of-spouse'],
+    ['solo parent, patay na asawa ko', 'death-of-spouse'],
+    ['solo parent asawa ko nakabilanggo', 'person-deprived-of-liberty'],
+    ['solo parent adoption requirements', 'legal-guardian'],
   ];
   for (const [question, circumstance] of cases) {
     const { records, primary } = retrieve(question);
@@ -461,10 +480,26 @@ test('a named solo parent circumstance brings its own requirements', () => {
     );
     assert.ok(!full.includes('solo-parent-new'), question);
   }
-  assert.equal(
-    retrieve('solo parent ID requirements').records[0]?.id,
-    'solo-parent-new'
-  );
+  // Words that only look like a circumstance must keep the shared record.
+  for (const question of [
+    'solo parent ID requirements',
+    'solo parent ID, married ako',
+    'solo parent ID separate from senior ID',
+    'is there a separate solo parent ID for fathers',
+    'solo parent preparation of documents',
+    'solo parent na nakatulong ang DSWD',
+    'solo parent retained ID',
+    'solo parent faster processing',
+    'hindi ko alam kung kailangan, kasal ako, solo parent',
+  ]) {
+    const { records } = retrieve(question);
+    assert.equal(records[0]?.id, 'solo-parent-new', question);
+  }
+  const shared = getAssistantRecord('solo-parent-new')?.text ?? '';
+  for (const service of getServices()) {
+    if (service.slug.includes('solo-parent-identification-card-for-new'))
+      assert.ok(shared.includes(service.who_may_avail), service.slug);
+  }
 });
 
 test('does not name a current water operator', () => {
