@@ -42,11 +42,11 @@ const SOLO_CIRCUMSTANCES: readonly Concept[] = (
   [
     [
       'death-of-spouse',
-      'widow|widowed|widower|biyuda|byuda|balo|namatay|namatayan|patay|died|passed away|death',
+      'widow|widows|widowed|widower|biyuda|byuda|balo|namatay|namatayan|patay|died|passed away|death',
     ],
     [
       'unmarried-father-or-mother',
-      'unmarried|not married|never married|hindi kasal|di kasal|hindi kami kasal',
+      'unmarried|unwed|not married|never married|hindi kasal|di kasal|hindi kami kasal|hindi po kami kasal|hindi pa kami kasal',
     ],
     ['pregnant-woman', 'pregnant|pregnancy|buntis|nagbubuntis'],
     ['overseas-filipino-worker-low-semi-skilled', 'ofw'],
