@@ -206,11 +206,15 @@ the project's ISR and Firewall pages, and local production builds.
 - Four full-sitemap checks were run against production that day, each right
   after a deployment had emptied the ISR cache. They account for about 5.6K of
   11.8K requests in 24 hours, and an estimated 80K of the 93K units.
-- **Unit basis (resolves the December question).** Project pages averaged
-  about 14 units a read. The HTML is 120 KB uncompressed (15 units of 8 KB)
-  and 17 KB gzipped (3 units), so reads are metered close to uncompressed
-  size. Vercel's documentation does not say which. Origin transfer follows the
-  same daily shape.
+- **Unit basis (reopens the claim retracted above).** The ISR page shows the
+  size range of reads by route: 13 to 25 units for services, up to 12 for
+  offices and up to 37 for the homepage. Uncompressed HTML is 14 to 17 units
+  for the service pages sampled, 12 for an office and 35 to 36 for the
+  homepage, while gzipped it is 2 to 5. Project pages averaged about 14 units
+  a read against 15 uncompressed. This suggests reads on these routes are
+  metered close to uncompressed size, which conflicts with the changelog
+  statement under "Unit basis". Vercel's current ISR pricing page does not
+  say.
 - Other large clients in 24 hours: Meta (1.2K requests, about 870 of them
   `meta-webindexer`), Microsoft (874, including bingbot and OAI-SearchBot) and
   Amazon (962).
@@ -228,10 +232,21 @@ Next.js ships the not-found boundary with each one. Its markup now lives in
 | Service detail | 114,853 → 107,613 | 44,686 → 38,114   |
 | Office detail  | 90,496 → 83,213   | 31,806 → 25,234   |
 
-Next.js now inlines the small `[locale]` layout segment into each page
-segment, so a prefetched route has two segment files instead of three. Each
-page loads one more script (about 1 KB gzipped). The effect on production
-reads is estimated at about 6% and has not been measured.
+Sizes come from local `pnpm build` output with
+`NEXT_PUBLIC_SITE_URL=https://bettersanfernando.example`: the homepage and the
+first English project, service and office page.
+
+Next.js also now inlines the small `[locale]` layout segment into each page
+segment. The 11.9 KB layout segment is gone, so the first prefetch in a visit
+needs one request and about 6 KB less. Each page segment is about 4.8 KB
+larger (project 34.6 → 39.4 KB, service 30.7 → 35.5 KB, home 115.8 →
+120.6 KB), which costs more once a browser would already have held the layout,
+and adds a read unit for the sampled service page and homepage. The net effect
+on segment reads is not known.
+
+Each page loads one more script (about 1 KB gzipped). Assuming the unit basis
+above, HTML reads should use about 6% fewer units. The effect on production
+has not been measured.
 
 ### Not changed
 
