@@ -19025,7 +19025,834 @@
       "source_authority": "PRIMARY_OFFICIAL",
       "source_identifier": "2022-12-02111",
       "stage": "NOTICE_OF_AWARD"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/12/ITB-2026-11-02006.pdf",
+      "document_date": "2026-12-02",
+      "facts": {
+        "approved_budget_for_contract": 3000000,
+        "bid_documents_available_from": "2026-12-03",
+        "bid_opening": "2026-12-29",
+        "completion_required_calendar_days": 110,
+        "control_number": "2026-11-02006",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-bulaon-resettlement-canal-2026-11-02006-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-construction-improvement-of-lined-canal-at-bulaon-resettlement-bulaon-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-bulaon-resettlement-canal",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-11-02006",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/12/ITB-2026-11-01998.pdf",
+      "document_date": "2026-12-02",
+      "facts": {
+        "approved_budget_for_contract": 3000000,
+        "bid_documents_available_from": "2026-12-03",
+        "bid_opening": "2026-12-29",
+        "completion_required_calendar_days": 80,
+        "control_number": "2026-11-01998",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-sitio-roseville-canal-2026-11-01998-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-construction-improvement-of-lined-canal-at-sitio-roseville-telabastagan-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-sitio-roseville-canal",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-11-01998",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/10/ITB-2026-09-01497.pdf",
+      "document_date": "2026-10-13",
+      "facts": {
+        "approved_budget_for_contract": 1066329.44,
+        "bid_documents_available_from": "2026-10-14",
+        "bid_opening": "2026-11-10",
+        "completion_required_calendar_days": 60,
+        "control_number": "2026-09-01497",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-malpitic-slope-protection-2026-09-01497-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-construction-improvement-of-slope-protection-at-malpitic-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-malpitic-slope-protection",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-09-01497",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/10/ITB-2026-10-01553.pdf",
+      "document_date": "2026-10-21",
+      "facts": {
+        "approved_budget_for_contract": 1500000,
+        "bid_documents_available_from": "2026-10-22",
+        "bid_opening": "2026-11-10",
+        "completion_required_calendar_days": 60,
+        "control_number": "2026-10-01553",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-heroes-hall-acu-catwalk-2026-10-01553-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-construction-of-acu-catwalk-at-executive-building-at-heroes-hall-comp-san-juan-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-heroes-hall-acu-catwalk",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-10-01553",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/11/ITB-2026-10-01907.pdf",
+      "document_date": "2026-11-16",
+      "facts": {
+        "approved_budget_for_contract": 63080000,
+        "bid_documents_available_from": "2026-11-17",
+        "bid_opening": "2026-12-22",
+        "completion_required_calendar_days": 300,
+        "control_number": "2026-10-01907",
+        "funding_source_per_itb": "Trust Fund"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-pampanga-high-school-20-classroom-building-2026-10-01907-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-construction-of-four-4-storey-twenty-20-classroomwith-bundled-school-furniture-at-pampanga-high-school-lourdes-city-of-san-fernando-pampang/",
+      "project_id": "proj-2026-pampanga-high-school-20-classroom-building",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-10-01907",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/11/ITB-2026-11-01896.pdf",
+      "document_date": "2026-11-24",
+      "facts": {
+        "approved_budget_for_contract": 20000000,
+        "bid_documents_available_from": "2026-11-25",
+        "bid_opening": "2026-12-22",
+        "completion_required_calendar_days": 150,
+        "control_number": "2026-11-01896",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-himlayang-fernandino-niches-building-3-2026-11-01896-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-construction-of-niches-building-3-at-himlayang-fernandino-in-barangay-lara-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-himlayang-fernandino-niches-building-3",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-11-01896",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/11/ITB-2026-11-01929.pdf",
+      "document_date": "2026-11-25",
+      "facts": {
+        "approved_budget_for_contract": 1500000,
+        "bid_documents_available_from": "2026-11-26",
+        "bid_opening": "2026-12-09",
+        "completion_required_calendar_days": 60,
+        "control_number": "2026-11-01929",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-infirmary-public-comfort-room-2026-11-01929-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-construction-of-public-comfort-room-for-the-infirmary-at-the-city-civic-center-san-isidro-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-infirmary-public-comfort-room",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-11-01929",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/10/ITB-2026-09-01437.pdf",
+      "document_date": "2026-10-05",
+      "facts": {
+        "approved_budget_for_contract": 1468540.06,
+        "bid_documents_available_from": "2026-10-06",
+        "bid_opening": "2026-10-27",
+        "completion_required_calendar_days": 60,
+        "control_number": "2026-09-01437",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-new-public-market-public-toilet-2026-09-01437-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-construction-of-public-toilet-at-the-new-public-market-del-pilar-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-new-public-market-public-toilet",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-09-01437",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/11/ITB-2026-11-01889.pdf",
+      "document_date": "2026-11-25",
+      "facts": {
+        "approved_budget_for_contract": 10000000,
+        "bid_documents_available_from": "2026-11-26",
+        "bid_opening": "2026-12-22",
+        "completion_required_calendar_days": 180,
+        "control_number": "2026-11-01889",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-rural-health-center-vi-2026-11-01889-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-construction-of-rural-health-center-facility-rhu-vi-at-san-isidro-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-rural-health-center-vi",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-11-01889",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/12/ITB-2026-11-01993.pdf",
+      "document_date": "2026-12-03",
+      "facts": {
+        "approved_budget_for_contract": 5000000,
+        "bid_documents_available_from": "2026-12-07",
+        "bid_opening": "2026-12-29",
+        "completion_required_calendar_days": 80,
+        "control_number": "2026-11-01993",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-dela-paz-norte-slope-protection-2026-11-01993-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-construction-of-slope-protection-at-dela-paz-norte-city-of-san-fernando-pampanga-2/",
+      "project_id": "proj-2026-dela-paz-norte-slope-protection",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-11-01993",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/12/ITB-2026-11-01996.pdf",
+      "document_date": "2026-12-02",
+      "facts": {
+        "approved_budget_for_contract": 3000000,
+        "bid_documents_available_from": "2026-12-03",
+        "bid_opening": "2026-12-29",
+        "completion_required_calendar_days": 60,
+        "control_number": "2026-11-01996",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-dela-paz-sur-slope-protection-2026-11-01996-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-construction-of-slope-protection-at-dela-paz-sur-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-dela-paz-sur-slope-protection",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-11-01996",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/12/ITB-2026-11-01903.pdf",
+      "document_date": "2026-12-02",
+      "facts": {
+        "approved_budget_for_contract": 55000000,
+        "bid_documents_available_from": "2026-12-03",
+        "bid_opening": "2026-12-29",
+        "completion_required_calendar_days": 300,
+        "control_number": "2026-11-01903",
+        "funding_source_per_itb": "Trust Fund"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-cinense-pagcor-school-building-2026-11-01903-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-construction-of-three-3-storey-pagcor-school-building-at-archbishop-emilio-cinense-memorial-integrated-school-san-felipe-city-of-san-fernando/",
+      "project_id": "proj-2026-cinense-pagcor-school-building",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-11-01903",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/11/ITB-2026-11-01902.pdf",
+      "document_date": "2026-11-24",
+      "facts": {
+        "approved_budget_for_contract": 5000000,
+        "bid_documents_available_from": "2026-11-25",
+        "bid_opening": "2026-12-22",
+        "completion_required_calendar_days": 90,
+        "control_number": "2026-11-01902",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-del-pilar-road-2026-11-01902-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-improvement-construction-of-road-at-del-pilar-city-of-san-fernando-pampanga-5/",
+      "project_id": "proj-2026-del-pilar-road",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-11-01902",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/11/ITB-2026-10-01650.pdf",
+      "document_date": "2026-11-05",
+      "facts": {
+        "approved_budget_for_contract": 1000000,
+        "bid_documents_available_from": "2026-11-09",
+        "bid_opening": "2026-12-15",
+        "completion_required_calendar_days": 40,
+        "control_number": "2026-10-01650",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-city-college-civic-center-renovation-2026-10-01650-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-improvement-renovation-of-the-city-college-city-civic-center-san-isidro-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-city-college-civic-center-renovation",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-10-01650",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/10/ITB-2026-09-01453.pdf",
+      "document_date": "2026-10-06",
+      "facts": {
+        "approved_budget_for_contract": 8800000,
+        "bid_documents_available_from": "2026-10-07",
+        "bid_opening": "2026-10-27",
+        "completion_required_calendar_days": 150,
+        "control_number": "2026-09-01453",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-northville-calulut-dolores-health-centers-2026-09-01453-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-rehabilitation-improvement-of-health-center-at-northville-calulut-and-dolores-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-northville-calulut-dolores-health-centers",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-09-01453",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/11/ITB-2026-11-01923.pdf",
+      "document_date": "2026-11-25",
+      "facts": {
+        "approved_budget_for_contract": 5000000,
+        "bid_documents_available_from": "2026-11-26",
+        "bid_opening": "2026-12-22",
+        "completion_required_calendar_days": 120,
+        "control_number": "2026-11-01923",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-various-barangay-health-centers-2026-11-01923-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-rehabilitation-improvement-of-health-center-at-various-barangays-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-various-barangay-health-centers",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-11-01923",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/12/ITB-2026-11-01974.pdf",
+      "document_date": "2026-12-03",
+      "facts": {
+        "approved_budget_for_contract": 1000000,
+        "bid_documents_available_from": "2026-12-07",
+        "bid_opening": "2026-12-15",
+        "completion_required_calendar_days": 40,
+        "control_number": "2026-11-01974",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-maimpis-pnp-building-2026-11-01974-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-repair-and-improvement-of-pnp-building-at-dmgc-maimpis-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-maimpis-pnp-building",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-11-01974",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/12/ITB-2026-11-02012.pdf",
+      "document_date": "2026-11-26",
+      "facts": {
+        "approved_budget_for_contract": 1500000,
+        "bid_documents_available_from": "2026-12-01",
+        "bid_opening": "2026-12-09",
+        "completion_required_calendar_days": 80,
+        "control_number": "2026-11-02012",
+        "funding_source_per_itb": "Special Education Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-san-felipe-day-care-center-2026-11-02012-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-repair-improvement-of-day-care-center-at-san-felipe-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-san-felipe-day-care-center",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-11-02012",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/12/ITB-2026-11-02011.pdf",
+      "document_date": "2026-11-26",
+      "facts": {
+        "approved_budget_for_contract": 1000000,
+        "bid_documents_available_from": "2026-12-01",
+        "bid_opening": "2026-12-09",
+        "completion_required_calendar_days": 45,
+        "control_number": "2026-11-02011",
+        "funding_source_per_itb": "Special Education Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-del-pilar-eccd-ii-2026-11-02011-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-repair-improvement-of-del-pilar-eccd-ii-at-del-pilar-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-del-pilar-eccd-ii",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-11-02011",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/10/ITB-2026-09-01494.pdf",
+      "document_date": "2026-10-13",
+      "facts": {
+        "approved_budget_for_contract": 2000000,
+        "bid_documents_available_from": "2026-10-14",
+        "bid_opening": "2026-11-10",
+        "completion_required_calendar_days": 60,
+        "control_number": "2026-09-01494",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-heroes-hall-repair-2026-09-01494-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-repair-improvement-of-heroes-hall-at-san-juan-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-heroes-hall-repair",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-09-01494",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/10/ITB-2026-09-01454.pdf",
+      "document_date": "2026-10-06",
+      "facts": {
+        "approved_budget_for_contract": 1000000,
+        "bid_documents_available_from": "2026-10-07",
+        "bid_opening": "2026-10-27",
+        "completion_required_calendar_days": 40,
+        "control_number": "2026-09-01454",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-northville-rainbow-house-2026-09-01454-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-repair-improvement-of-multi-purpose-rainbow-house-at-northville-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-northville-rainbow-house",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-09-01454",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/12/ITB-2026-11-02056.pdf",
+      "document_date": "2026-12-03",
+      "facts": {
+        "approved_budget_for_contract": 1130000,
+        "bid_documents_available_from": "2026-12-07",
+        "bid_opening": "2026-12-15",
+        "completion_required_calendar_days": 70,
+        "control_number": "2026-11-02056",
+        "funding_source_per_itb": "Special Education Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-san-juan-child-development-center-2026-11-02056-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-repair-rehabilitation-of-child-development-center-at-san-juan-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-san-juan-child-development-center",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-11-02056",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/09/ITB-2026-09-01388.pdf",
+      "document_date": "2026-09-16",
+      "facts": {
+        "approved_budget_for_contract": 1500000,
+        "bid_documents_available_from": "2026-09-17",
+        "bid_opening": "2026-10-13",
+        "completion_required_calendar_days": 80,
+        "control_number": "2026-09-01388",
+        "funding_source_per_itb": "General Fund 2026"
+      },
+      "fields_established": [
+        "project_name",
+        "location_text",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "funding_source",
+        "procurement_mode"
+      ],
+      "id": "ev-proj-2026-mcarthur-highway-overpass-2026-09-01388-itb",
+      "page_url": "https://cityofsanfernando.gov.ph/invitation-to-bid-for-the-labor-and-materials-for-the-repairs-and-improvement-of-overpass-along-mc-arthur-highway-city-of-san-fernando-pampanga/",
+      "project_id": "proj-2026-mcarthur-highway-overpass",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL",
+      "source_identifier": "2026-09-01388",
+      "stage": "ITB"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/02/2025-07-01263.pdf",
+      "document_date": "2025-09-15",
+      "facts": {
+        "approved_budget": 20000000,
+        "award_date": "2025-09-15",
+        "awardee": "Ann Reyrick Construction",
+        "contract_amount": 19981410.24,
+        "contract_effectivity_date": "2025-09-25",
+        "contract_end_date": "2026-02-28",
+        "contract_number": "2025-09-02426",
+        "control_number": "2025-07-01263",
+        "funding_source": "Government of the Philippines (GOP) / Budget for the Contract Approved by the Sanggunian",
+        "procurement_mode": "Public Bidding",
+        "reference_number": "12294893"
+      },
+      "fields_established": [
+        "philgeps_reference",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "contract_amount",
+        "procurement_mode",
+        "funding_source",
+        "award_date",
+        "contract_number",
+        "contract_effectivity_date",
+        "contract_end_date",
+        "contractor"
+      ],
+      "id": "ev-proj-2025-bldg-san-isidro-01263-award",
+      "page_url": null,
+      "project_id": "proj-2025-bldg-san-isidro-01263",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL_CSFP",
+      "source_identifier": "2025-07-01263",
+      "stage": "NOTICE_OF_AWARD"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/02/2025-08-01337.pdf",
+      "document_date": "2025-11-04",
+      "facts": {
+        "approved_budget": 1200000,
+        "award_date": "2025-11-04",
+        "awardee": "M.P.Z. Carreon Builders",
+        "contract_amount": 1191349.95,
+        "contract_effectivity_date": "2025-11-11",
+        "contract_end_date": "2025-12-09",
+        "contract_number": "2025-11-03025",
+        "control_number": "2025-08-01337",
+        "funding_source": "Government of the Philippines (GOP) / Budget for the Contract Approved by the Sanggunian",
+        "procurement_mode": "Public Bidding",
+        "reference_number": "12346411"
+      },
+      "fields_established": [
+        "philgeps_reference",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "contract_amount",
+        "procurement_mode",
+        "funding_source",
+        "award_date",
+        "contract_number",
+        "contract_effectivity_date",
+        "contract_end_date",
+        "contractor"
+      ],
+      "id": "ev-proj-2025-bldg-santo-rosario-01337-award",
+      "page_url": null,
+      "project_id": "proj-2025-bldg-santo-rosario-01337",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL_CSFP",
+      "source_identifier": "2025-08-01337",
+      "stage": "NOTICE_OF_AWARD"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/02/2025-08-01381.pdf",
+      "document_date": "2025-11-06",
+      "facts": {
+        "approved_budget": 2500000,
+        "award_date": "2025-11-06",
+        "awardee": "M.P.Z. Carreon Builders",
+        "contract_amount": 2491659.76,
+        "contract_effectivity_date": "2025-11-17",
+        "contract_end_date": "2026-02-23",
+        "contract_number": "2025-10-02968",
+        "control_number": "2025-08-01381",
+        "funding_source": "Government of the Philippines (GOP) / Budget for the Contract Approved by the Sanggunian",
+        "procurement_mode": "Public Bidding",
+        "reference_number": "12351401"
+      },
+      "fields_established": [
+        "philgeps_reference",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "contract_amount",
+        "procurement_mode",
+        "funding_source",
+        "award_date",
+        "contract_number",
+        "contract_effectivity_date",
+        "contract_end_date",
+        "contractor"
+      ],
+      "id": "ev-proj-2025-canal-pandaras-01381-award",
+      "page_url": null,
+      "project_id": "proj-2025-canal-pandaras-01381",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL_CSFP",
+      "source_identifier": "2025-08-01381",
+      "stage": "NOTICE_OF_AWARD"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/02/2025-08-01382.pdf",
+      "document_date": "2025-10-15",
+      "facts": {
+        "approved_budget": 3000000,
+        "award_date": "2025-10-15",
+        "awardee": "El Kapitan Construction Services",
+        "contract_amount": 2991248.62,
+        "contract_effectivity_date": "2025-10-22",
+        "contract_end_date": "2026-01-28",
+        "contract_number": "2025-10-02698",
+        "control_number": "2025-08-01382",
+        "funding_source": "Government of the Philippines (GOP) / Budget for the Contract Approved by the Sanggunian",
+        "procurement_mode": "Public Bidding",
+        "reference_number": "12346479"
+      },
+      "fields_established": [
+        "philgeps_reference",
+        "primary_procurement_id",
+        "approved_budget_abc",
+        "contract_amount",
+        "procurement_mode",
+        "funding_source",
+        "award_date",
+        "contract_number",
+        "contract_effectivity_date",
+        "contract_end_date",
+        "contractor"
+      ],
+      "id": "ev-proj-2025-canal-lara-01382-award",
+      "page_url": null,
+      "project_id": "proj-2025-canal-lara-01382",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL_CSFP",
+      "source_identifier": "2025-08-01382",
+      "stage": "NOTICE_OF_AWARD"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/06/BID-RESULT-1st-QTR-2026-Civil-Works.pdf",
+      "document_date": "2026-02-19",
+      "facts": {
+        "approved_budget_for_contract": 4000000,
+        "bid_amount": 3988769.71,
+        "bidding_date_normalized": "2026-02-19",
+        "bidding_date_raw": "Feb. 19, 2026",
+        "contract_duration_raw": "100 C.D.",
+        "location_raw": "Del Pilar, City of San Fernando, Pampanga",
+        "project_name_raw": "Labor and Materials for the Improvement/Construction of Road at New Public Market, Del Pilar, City of San Fernando, Pampanga",
+        "reference_number": "2026-01-00019",
+        "report_quarter": 1,
+        "report_year": 2026,
+        "winning_bidder": "El Kapitan Construction Services"
+      },
+      "fields_established": [
+        "approved_budget_abc",
+        "contractor",
+        "winning_bid_amount"
+      ],
+      "id": "ev-proj-2026-new-public-market-road-bidresults",
+      "page_url": "https://cityofsanfernando.gov.ph/bid-result-1st-qtr-2026-civil-works/",
+      "project_id": "proj-2026-new-public-market-road",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL_CSFP",
+      "source_identifier": "2026-01-00019",
+      "stage": "BID_RESULTS"
+    },
+    {
+      "attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/06/BID-RESULT-1st-QTR-2026-Civil-Works.pdf",
+      "document_date": "2026-02-19",
+      "facts": {
+        "approved_budget_for_contract": 3000000,
+        "bid_amount": 2987474.31,
+        "bidding_date_normalized": "2026-02-19",
+        "bidding_date_raw": "Feb. 19, 2026",
+        "contract_duration_raw": "60 C.D.",
+        "location_raw": "Panipuan, City of San Fernando, Pampanga",
+        "project_name_raw": "Labor and Materials for the Construction of Lined Canal at Purok 6, Panipuan, City of San Fernando, Pampanga",
+        "reference_number": "2026-01-00025",
+        "report_quarter": 1,
+        "report_year": 2026,
+        "winning_bidder": "El Kapitan Construction Services"
+      },
+      "fields_established": [
+        "approved_budget_abc",
+        "contractor",
+        "winning_bid_amount"
+      ],
+      "id": "ev-proj-2026-panipuan-canal-bidresults",
+      "page_url": "https://cityofsanfernando.gov.ph/bid-result-1st-qtr-2026-civil-works/",
+      "project_id": "proj-2026-panipuan-canal",
+      "retrieval_status": "INSPECTED",
+      "source_authority": "PRIMARY_OFFICIAL_CSFP",
+      "source_identifier": "2026-01-00025",
+      "stage": "BID_RESULTS"
     }
   ],
-  "record_count": 617
+  "record_count": 646
 }

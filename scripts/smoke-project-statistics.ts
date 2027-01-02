@@ -8,9 +8,9 @@ const projects = getProjects();
 const statistics = aggregateProjectStatistics(projects);
 
 // 1. Project counts & denominations
-assert.equal(statistics.totalProjects, 303);
-assert.equal(statistics.barangayAttribution.attributed, 278);
-assert.equal(statistics.barangayAttribution.unattributed, 25);
+assert.equal(statistics.totalProjects, 326);
+assert.equal(statistics.barangayAttribution.attributed, 297);
+assert.equal(statistics.barangayAttribution.unattributed, 29);
 assert.equal(statistics.barangayAttribution.representedBarangays, 34);
 assert.equal(
   statistics.barangayAttribution.attributed +
@@ -24,9 +24,9 @@ assert.deepEqual(
   Object.fromEntries(statistics.lifecycle.map(item => [item.key, item.count])),
   {
     PLANNED: 2,
-    PROCUREMENT: 3,
-    AWARDED: 228,
-    CONTRACTED: 29,
+    PROCUREMENT: 24,
+    AWARDED: 226,
+    CONTRACTED: 33,
     IMPLEMENTATION_REPORTED: 41,
   }
 );
@@ -56,14 +56,14 @@ assert.deepEqual(
   'project years must be chronological'
 );
 
-// 5. Project category totals reconcile with 303
+// 5. Project category totals reconcile with 326
 assert.deepEqual(
   Object.fromEntries(
     statistics.projectCategories.map(item => [item.key, item.count])
   ),
   {
-    INFRASTRUCTURE_CAPITAL: 248,
-    INFRASTRUCTURE_MAINTENANCE: 55,
+    INFRASTRUCTURE_CAPITAL: 262,
+    INFRASTRUCTURE_MAINTENANCE: 64,
   }
 );
 assert.equal(
@@ -80,9 +80,9 @@ assert.deepEqual(
     item.unavailableCount,
   ]),
   [
-    ['approved_budget_abc', 263, 40],
-    ['winning_bid_amount', 248, 55],
-    ['contract_amount', 33, 270],
+    ['approved_budget_abc', 286, 40],
+    ['winning_bid_amount', 250, 76],
+    ['contract_amount', 37, 289],
   ]
 );
 

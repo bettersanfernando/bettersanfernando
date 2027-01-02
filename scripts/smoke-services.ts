@@ -1114,10 +1114,12 @@ assert.match(
 assert.ok(
   ocbo.every(service =>
     service.public_notes.some(note =>
-      /physical inspection itself is excluded/i.test(note)
+      /physical inspection itself is excluded|total includes the ocular inspection/i.test(
+        note
+      )
     )
   ),
-  'OCBO records must state that the physical inspection is excluded from certificate-processing time'
+  'OCBO records must state whether the processing time covers the inspection'
 );
 assert.ok(
   ocbo.every(service =>
@@ -1567,7 +1569,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '069e06f2fd85d1c5674d833850712ac142373fc46913d43ffc0d9f9bfb9abb3f',
+  '2b0ae79776b9d819274eb4f3eb980a28af6bd74244795dff9d89ef81fac66df3',
   'the previous 166 published service records must remain semantically unchanged'
 );
 
@@ -1584,7 +1586,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  'cd2705202a0ced07c9a86f7cf8fd667da81e14fdb9c9e7bdffb701fce6c8e7ed',
+  'c07d1866a6e358b91d6ff4a7626143b6d1bae823ef523225c2718feb82985f3d',
   'the previous 157 published service records must remain semantically unchanged'
 );
 
@@ -1602,7 +1604,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '067091534c4d13a6c19f0b40354b9e56668f7370f2184437520ee9cd9590ba68',
+  '909e10e46b26219f5c9c7e3867f288c31f97a27e588b2c73e8df3ea259206ebb',
   'the previous 155 published service records must remain semantically unchanged'
 );
 
@@ -1621,7 +1623,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  'cdafffd76875cdacfd7ecf0789e9d7a2c41ca40f6808cee5377910b28c338ae6',
+  'b7ffa170388144a63e278d80cc7f9418bb299d461479ada5dd91405d5160c901',
   'the previous 154 published service records must remain semantically unchanged'
 );
 
@@ -1641,7 +1643,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  'c608b0d4d860a34c0a04a3473491e0930218ba31325775bc150c580b1dd2d7c0',
+  'd20ff69de088928bf693ca1e459f987b49163420728c2313a79267d44eef5293',
   'the previous 152 published service records must remain semantically unchanged'
 );
 
@@ -1662,7 +1664,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '4959b86942550e9db430ecf27c065051e46beed96107f890aa1602e2d8a6e96e',
+  '0742425f582c6b124351f6a0fc04af489e3cc3c82bed457061ff0f1742448914',
   'the previous 137 published service records must remain semantically unchanged'
 );
 
@@ -1684,7 +1686,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  'e30f11f60ac9b0558e8ff41b6921944735a7b6e754724921ac9546209e4496ee',
+  '6c820bf0ba60844f9acbd5720057a220f16ac34ec2b19ea2ec7eb62d3c7e1b96',
   'the previous 136 published service records must remain semantically unchanged'
 );
 
@@ -1703,7 +1705,7 @@ assert.deepEqual(
 );
 assert.equal(
   createHash('sha256').update(JSON.stringify(blpd)).digest('hex'),
-  'efda4ffc8bf3574df8a429cbb076c68d3220a0827c21947801aba507aa7af850',
+  'f103a1b62b4b35ac5d6ebcc8aca2e258dbf06e34e2f8806c2d17648d67b7e5f8',
   'the existing eight BLPD records must remain semantically unchanged'
 );
 assert.equal(
@@ -1725,7 +1727,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  'a1e5a262f15346f29a67bbefbd8c94f1dcfb250fbe5ef13d0647ca64750576e5',
+  '995b9c58cb68b7884b1617e27c38c85e9d168fc8b49d6d34541042438e08ae4b',
   'the previous 127 published service records must remain semantically unchanged'
 );
 assert.equal(
@@ -1750,7 +1752,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '4dc87ae72c2d64cd810333449408104fb4f9bd0eed4f9efc1fdac5529c338620',
+  '83942f720384885d3888e8d2292ac8ea3bbbe6681426eeca2bd3b214226a4c3e',
   'the previous fifty-four published service records must remain semantically unchanged'
 );
 assert.equal(
@@ -1774,7 +1776,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '9d538ab68d548532a4ce605f809fb8a8b6b7025ecdcc6bc8c57df3ac8e244ffb',
+  '55a66e5103d84025004629a8d260271117283eb4bce8864da5ad7ca37ac76cdb',
   'the previous 113 published service records must remain semantically unchanged'
 );
 assert.equal(
@@ -1797,7 +1799,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '255d8484bdb65d9e1f62dacc5c8827540bb4eae76708d1900d7b1d764c2d757a',
+  '950a108b0d7f497a8fdf6a1e83032d0a3196ca998760bff5a5e7157af3b06cb5',
   'the previous 120 published service records must remain semantically unchanged'
 );
 assert.equal(

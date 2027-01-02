@@ -29,8 +29,8 @@ assert.deepEqual(
 );
 
 const expectedRecordCounts = {
-  projects: 303,
-  'project-evidence': 617,
+  projects: 326,
+  'project-evidence': 646,
   'project-cost-utilization': 298,
   population: 35,
   geography: 36,
@@ -40,7 +40,7 @@ const expectedRecordCounts = {
   resolutions: 2,
   finance: 55,
   'full-disclosure': 12,
-  'official-documents': 12,
+  'official-documents': 13,
   'national-budget-fy2027': 6,
 };
 for (const domain of inventory.publishedDomains) {

@@ -207,7 +207,12 @@ const ChoServiceSchema = z.strictObject({
   ...SharedServiceShape,
   appointment: z.null(),
   classification: z.strictObject({
-    complexity: z.union([z.literal('Simple'), z.literal(''), z.null()]),
+    complexity: z.union([
+      z.literal('Simple'),
+      z.literal('Highly Technical'),
+      z.literal(''),
+      z.null(),
+    ]),
     service_scope: z.literal('External'),
     transaction_types: z.tuple([z.literal('G2C')]),
   }),

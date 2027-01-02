@@ -13,6 +13,10 @@ const records = getOfficialDocuments();
 const metadata = getOfficialDocumentsMetadata();
 const expected = [
   [
+    'official-document-charter-2026-3e',
+    "City Government of San Fernando, Pampanga Citizen's Charter 2026, 3rd Edition",
+  ],
+  [
     'official-document-charter-2026-2e',
     "City Government of San Fernando, Pampanga Citizen's Charter 2026, 2nd Edition",
   ],
@@ -47,8 +51,8 @@ const expected = [
   ['official-document-data-privacy-notice', 'Data Privacy Notice'],
 ] as const;
 
-assert.equal(records.length, 12);
-assert.equal(metadata.recordCount, 12);
+assert.equal(records.length, 13);
+assert.equal(metadata.recordCount, 13);
 assert.deepEqual(
   records.map(record => [record.id, record.title]),
   expected
@@ -56,10 +60,10 @@ assert.deepEqual(
 assert.equal(records.filter(record => record.status === 'CURRENT').length, 10);
 assert.equal(
   records.filter(record => record.status === 'SUPERSEDED').length,
-  2
+  3
 );
-assert.equal(new Set(records.map(record => record.id)).size, 12);
-assert.equal(new Set(records.map(record => record.slug)).size, 12);
+assert.equal(new Set(records.map(record => record.id)).size, 13);
+assert.equal(new Set(records.map(record => record.slug)).size, 13);
 assert.deepEqual(
   Object.fromEntries(
     Object.entries(metadata.documentTypeBreakdown).sort(([a], [b]) =>
@@ -68,7 +72,7 @@ assert.deepEqual(
   ),
   {
     BUSINESS_FORM: 6,
-    CITIZENS_CHARTER: 3,
+    CITIZENS_CHARTER: 4,
     PRIVACY_MANUAL: 1,
     PRIVACY_NOTICE: 1,
     PRIVACY_POLICY: 1,
@@ -79,8 +83,8 @@ const currentCharter = records.find(
   record =>
     record.document_type === 'CITIZENS_CHARTER' && record.status === 'CURRENT'
 );
-assert.equal(currentCharter?.id, 'official-document-charter-2026-2e');
-assert.equal(currentCharter?.edition, '2nd Edition');
+assert.equal(currentCharter?.id, 'official-document-charter-2026-3e');
+assert.equal(currentCharter?.edition, '3rd Edition');
 assert.ok(
   records
     .filter(

@@ -128,8 +128,8 @@ if (barangays) {
 let projectIds = new Set();
 if (projects) {
   const list = projects.projects ?? [];
-  if (list.length !== 303) {
-    fail(`Expected 303 projects, got ${list.length}`);
+  if (list.length !== 326) {
+    fail(`Expected 326 projects, got ${list.length}`);
   }
   for (const p of list) {
     if (projectIds.has(p.id)) {
@@ -141,8 +141,8 @@ if (projects) {
 
 if (evidence) {
   const list = evidence.evidence ?? [];
-  if (list.length !== 617) {
-    fail(`Expected 617 evidence records, got ${list.length}`);
+  if (list.length !== 646) {
+    fail(`Expected 646 evidence records, got ${list.length}`);
   }
   for (const e of list) {
     if (!projectIds.has(e.project_id)) {
@@ -208,11 +208,11 @@ if (services?.services?.length !== 177) {
 }
 
 if (
-  officialDocuments?.record_count !== 12 ||
-  officialDocuments?.records?.length !== 12
+  officialDocuments?.record_count !== 13 ||
+  officialDocuments?.records?.length !== 13
 ) {
   fail(
-    `Expected 12 official documents, got record_count=${officialDocuments?.record_count}, array length=${officialDocuments?.records?.length}`
+    `Expected 13 official documents, got record_count=${officialDocuments?.record_count}, array length=${officialDocuments?.records?.length}`
   );
 }
 

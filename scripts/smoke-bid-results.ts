@@ -13,14 +13,14 @@ const allEvidence = getAllProjectEvidence();
 const records = getBidResultEvidence();
 const summary = getBidResultsSummary(records);
 
-assert.equal(allEvidence.length, 617);
-assert.equal(records.length, 237);
+assert.equal(allEvidence.length, 646);
+assert.equal(records.length, 239);
 assert.equal(summary.totalRecords, records.length);
-assert.equal(summary.projectsRepresented, 237);
-assert.equal(summary.withApprovedBudget, 229);
-assert.equal(summary.withWinningBid, 236);
-assert.equal(summary.withWinningBidder, 236);
-assert.equal(summary.withAttachment, 237);
+assert.equal(summary.projectsRepresented, 239);
+assert.equal(summary.withApprovedBudget, 231);
+assert.equal(summary.withWinningBid, 238);
+assert.equal(summary.withWinningBidder, 238);
+assert.equal(summary.withAttachment, 239);
 assert.ok(records.every(record => record.evidence.stage === 'BID_RESULTS'));
 assert.ok(
   records.every(record => record.project.id === record.evidence.project_id)
@@ -79,7 +79,7 @@ assert.equal(
 
 assert.equal(
   filterAndSortBidResults(records, { approvedBudget: 'available' }).length,
-  229
+  231
 );
 assert.equal(
   filterAndSortBidResults(records, { approvedBudget: 'unavailable' }).length,

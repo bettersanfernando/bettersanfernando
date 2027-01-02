@@ -127,7 +127,7 @@
     {
       "availability_status": "available",
       "canonical_route": "/projects",
-      "count": 303,
+      "count": 326,
       "count_basis": "published_item_level",
       "coverage_note": "Published project records only; this is not every project undertaken by the City.",
       "metadata_granularity": "record_level",
@@ -152,7 +152,7 @@
     {
       "availability_status": "available",
       "canonical_route": "/projects/sources",
-      "count": 617,
+      "count": 646,
       "count_basis": "published_evidence_records",
       "coverage_note": "Evidence records support projects and are not additional projects or necessarily unique source documents.",
       "metadata_granularity": "evidence_record_level",
@@ -223,7 +223,7 @@
     {
       "availability_status": "available",
       "canonical_route": "/transparency/documents",
-      "count": 12,
+      "count": 13,
       "count_basis": "published_item_level",
       "coverage_note": "General official documents not already counted in a specialized canonical source-document dataset.",
       "metadata_granularity": "document_level",
