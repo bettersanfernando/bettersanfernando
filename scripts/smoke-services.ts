@@ -43,7 +43,10 @@ for (const service of new3eServices) {
 }
 const blpd = services.filter(service => service.office.acronym === 'BLPD');
 const cdrrmo = services.filter(service => service.office.acronym === 'CDRRMO');
-const cswdo = services.filter(service => service.office.acronym === 'CSWDO');
+// Selected by stable id: the 3rd Edition lists five of these under the CPDAO.
+const cswdo = services.filter(service =>
+  service.id.includes('city-social-welfare-and-development-office')
+);
 const cho = services.filter(service => service.office.acronym === 'CHO');
 const assistancePrograms = cswdo.filter(
   service => getServiceCategory(service) === 'assistance-programs'
@@ -1598,7 +1601,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  'a11bebe73384ff92056e67ae9075f08c8f62002fcc4273540270b7e225947ffa',
+  'a29f65019bf360cc75c24c3319deac9ea0a592b320074d0951a9aaf1cf0b9033',
   'the previous 166 published service records must remain semantically unchanged'
 );
 
@@ -1615,7 +1618,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '2d86aaf88a2f1464a1c6f3d310bfcd9aa633e5d5e9a6387988f8ceb5a5fdc907',
+  '1b3f2c5ef096fee45de41524f6a22358efbb15b668fc6dc47e99acdfbf3abe6b',
   'the previous 157 published service records must remain semantically unchanged'
 );
 
@@ -1633,7 +1636,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '9fa3cb559e11ad37e45f7a7ec7bc0b48203e57a9992896bd57fb5e351de6b0ce',
+  '00b1f296d6e59ae960e05ed2d942c562145e651b1447c2d6803cf65658f8d0c7',
   'the previous 155 published service records must remain semantically unchanged'
 );
 
@@ -1652,7 +1655,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  'a61137e27a6e7f3ee2a900fd73ea1863e5e0bb22b58e9dc63d6c194b71b9df84',
+  '148cc4e043da862929c7cb5fc1af368777066bcdb9ac6e300068a0309580c64b',
   'the previous 154 published service records must remain semantically unchanged'
 );
 
@@ -1672,7 +1675,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '02d41e2598253ff3a71bfe3c0d2e84eea635cdb8e0ddc281ce128df2656a2696',
+  '99090cb448584401709455df903682b586c94b79d484a4d7fcb190cbbc245895',
   'the previous 152 published service records must remain semantically unchanged'
 );
 
@@ -1693,7 +1696,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '114c0eed95cf84be1b66e3d879c9edb1ab48c9be164484d0d1dee0f85ef33a50',
+  '95d23ba4ee172a4e4ca96f110b7ed11c42c5ce1450f6c8260d2ffeed6378e13a',
   'the previous 137 published service records must remain semantically unchanged'
 );
 
@@ -1715,7 +1718,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '5606216be85cb7586c40af5ba8312551b8af221003fbe9c2ca656a6edef7e0d4',
+  '19cf78426af8716e90ba74b840a1730901b8629d6738a167df8928dace977d81',
   'the previous 136 published service records must remain semantically unchanged'
 );
 
@@ -1756,7 +1759,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '39f472f631e135913153ab46472ef1cfd5696f55da9167853748710afb085b97',
+  'dee5f2f2d92898052f24da436f00f63424921bfe0450fc66bb56e47f96d40faf',
   'the previous 127 published service records must remain semantically unchanged'
 );
 assert.equal(
@@ -1781,7 +1784,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '58830afa3dbba0d552c94a03c820da40d7076766c6561516f6e7bc9028b7824c',
+  '602267e8354b7629fa792e5be20b8ef132d5a237e77fe5dcfba3f00f91c9fbc5',
   'the previous fifty-four published service records must remain semantically unchanged'
 );
 assert.equal(
@@ -1805,7 +1808,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '0eec06aa57d6a2cd1773c8325c924e10298233b9715e0e44f001a306e6f97b45',
+  'dca01255478554f7b9af2974541c43d56e42b4dcb406f33f3b067f8f8d66a70f',
   'the previous 113 published service records must remain semantically unchanged'
 );
 assert.equal(
@@ -1828,7 +1831,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '6371bb66c915cafdb536d370cbf025a2bd9a9b8d9cc122c25afef691ea704aa2',
+  'b409f644326a81009e2ed197399d693e0ea728a8ed20adaaf6d3334c3f497625',
   'the previous 120 published service records must remain semantically unchanged'
 );
 assert.equal(
@@ -1877,11 +1880,27 @@ assert.ok(
   ),
   'reviewed CSWDO records must not promote unresolved forms, digital channels, or appointment coverage'
 );
+const CPDAO_IDS = /external-1[45679]$/;
 assert.ok(
-  cswdo.every(
-    service =>
-      service.office_hours.scope === 'Published CSWDO office hours only'
-  )
+  cswdo.every(service =>
+    CPDAO_IDS.test(service.id)
+      ? service.office.acronym === 'CPDAO' &&
+        service.office_hours === null &&
+        service.office_contact.emails.length === 0 &&
+        service.description.startsWith('The CPDAO ') &&
+        service.public_notes.some(note =>
+          note.includes(
+            'The 2nd Edition listed it under the City Social Welfare and Development Office (CSWDO)'
+          )
+        )
+      : service.office.acronym === 'CSWDO' &&
+        service.office_hours?.scope === 'Published CSWDO office hours only'
+  ),
+  'PWD services must name the 3rd Edition office and keep the earlier one in a note'
+);
+assert.equal(
+  cswdo.filter(service => service.office.acronym === 'CPDAO').length,
+  5
 );
 assert.ok(
   cswdo.every(service =>

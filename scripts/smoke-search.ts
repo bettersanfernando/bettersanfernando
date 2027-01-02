@@ -826,7 +826,12 @@ for (const query of ['building permit', 'occupancy permit']) {
 }
 assert.equal(
   searchCivicRecords('cswdo', 'services', getServices().length).length,
-  39
+  34
+);
+// Seven CPDAO services, plus the 2nd Edition transfer record that says "PDAO".
+assert.equal(
+  searchCivicRecords('cpdao', 'services', getServices().length).length,
+  8
 );
 assert.equal(
   searchCivicRecords('ccro', 'services', getServices().length).length,

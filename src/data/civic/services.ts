@@ -684,7 +684,8 @@ const CtoServiceSchema = z.strictObject({
   requirements: z.array(BlpdRequirementSchema).min(1),
 });
 
-// Services that first appear in the Charter's 3rd Edition, whatever the office.
+// Services that first appear in the Charter's 3rd Edition, and the five PWD
+// services it moved from the CSWDO to the CPDAO.
 const New3eServiceSchema = z.strictObject({
   ...SharedServiceShape,
   appointment: z.null(),
@@ -697,7 +698,6 @@ const New3eServiceSchema = z.strictObject({
     status: z.enum(['as_stated_in_charter', 'refer_to_charter']),
     text: NonEmptyString,
   }),
-  id: z.string().regex(/^charter-2026-3e-/),
   office: z.strictObject({
     acronym: z.enum(['CHO', 'CPDAO', 'CYDO']),
     division: z.null(),
@@ -836,7 +836,7 @@ const ServicesFileSchema = z
     if (
       blpdCount !== 8 ||
       cdrrmoCount !== 7 ||
-      cswdoCount !== 39 ||
+      cswdoCount !== 34 ||
       choCount !== 62 ||
       cippesoCount !== 7 ||
       cavoCount !== 7 ||
@@ -849,13 +849,13 @@ const ServicesFileSchema = z
       csfwdCount !== 9 ||
       cassoCount !== 8 ||
       ctoCount !== 3 ||
-      cpdaoCount !== 2 ||
+      cpdaoCount !== 7 ||
       cydoCount !== 6
     ) {
       context.addIssue({
         code: 'custom',
         message:
-          'Services must contain exactly 8 BLPD, 7 CDRRMO, 39 CSWDO, 62 CHO, 7 CIPPESO, 7 CAVO, 9 CCSFP, 1 CENRO, 15 CCRO, 2 OSCA, 1 CAdminO, 2 OCBO, 9 CSFWD, 8 CASSO, 3 CTO, 2 CPDAO, and 6 CYDO records',
+          'Services must contain exactly 8 BLPD, 7 CDRRMO, 34 CSWDO, 62 CHO, 7 CIPPESO, 7 CAVO, 9 CCSFP, 1 CENRO, 15 CCRO, 2 OSCA, 1 CAdminO, 2 OCBO, 9 CSFWD, 8 CASSO, 3 CTO, 7 CPDAO, and 6 CYDO records',
         path: ['services'],
       });
     }
@@ -918,16 +918,12 @@ const categoryByAcronym: Record<
   CYDO: 'youth-services',
 };
 
-// CSWDO covers three resident-facing purposes, not one category: reviewed
-// PWD ID/registration records and Solo Parent ID/registration records are
-// carved out of the general Assistance Programs bucket by stable service id.
+// CSWDO covers three resident-facing purposes, not one category: the PWD
+// transfer record that only the 2nd Edition lists and the Solo Parent
+// ID/registration records are carved out of the general Assistance Programs
+// bucket by stable service id.
 const pwdServiceIds = new Set([
-  'charter-2026-2e-city-social-welfare-and-development-office-external-14',
-  'charter-2026-2e-city-social-welfare-and-development-office-external-15',
-  'charter-2026-2e-city-social-welfare-and-development-office-external-16',
-  'charter-2026-2e-city-social-welfare-and-development-office-external-17',
   'charter-2026-2e-city-social-welfare-and-development-office-external-18',
-  'charter-2026-2e-city-social-welfare-and-development-office-external-19',
 ]);
 const soloParentServiceIds = new Set([
   'charter-2026-2e-city-social-welfare-and-development-office-external-27',

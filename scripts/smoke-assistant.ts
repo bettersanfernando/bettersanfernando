@@ -342,6 +342,27 @@ test('finds the services that are new in the 3rd Edition Charter', () => {
   );
 });
 
+test('PWD questions name the office in the 3rd Edition Charter', () => {
+  for (const question of [
+    'pano kumuha ng pwd id',
+    'renew PWD ID',
+    'nawala ko po pwd id ko',
+    'paano mag transfer ng PWD ID',
+    'PWD cinema booklet',
+    'PWD PhilHealth certification',
+  ]) {
+    const { records, primary } = retrieve(question);
+    for (const { text } of records.slice(0, primary)) {
+      assert.match(
+        text,
+        /^Office: City Persons With Disability Affairs Office \(CPDAO\)$/m,
+        question
+      );
+      assert.doesNotMatch(text, /cswdo?@/, question);
+    }
+  }
+});
+
 test('does not name a current water operator', () => {
   for (const question of [
     'who runs the water service PrimeWater',
