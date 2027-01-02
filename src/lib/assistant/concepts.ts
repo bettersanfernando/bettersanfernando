@@ -167,7 +167,6 @@ export const CONCEPTS: readonly Concept[] = [
     records: [
       'service:issuance-of-philhealth-certification-and-verification-to-prpwd-system',
     ],
-    note: 'The PhilHealth certification here is only for registered PWDs who already have a PWD ID.',
   },
   {
     id: 'pwd-transfer',
