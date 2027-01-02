@@ -494,7 +494,7 @@ export default function OfficialDocuments() {
                       {group.types[0] === 'CITIZENS_CHARTER' && (
                         <p className="mt-1.5 text-xs text-gray-600 sm:text-sm">
                           {t(
-                            'The 2026 2nd Edition is the current published Charter. Earlier editions are retained for reference and marked superseded.'
+                            'The 2026 3rd Edition is the current published Charter. Earlier editions are retained for reference and marked superseded.'
                           )}
                         </p>
                       )}

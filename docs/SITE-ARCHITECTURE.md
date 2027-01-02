@@ -352,7 +352,7 @@ City spending; the page is a curated partial list and is kept separate from
 local projects, procurement, and finance.
 
 `/transparency/finance` is published under the public title "City Finances":
-53 owner-approved official aggregate finance reports and 121 non-additive
+55 owner-approved official aggregate finance reports and 124 non-additive
 observations. It provides a coverage summary by report family/fund/year, a
 searchable and filterable report catalog, and comparisons limited to
 observations sharing the same report, fund, period, and accounting basis.
@@ -416,7 +416,7 @@ BetterSanFernando currently publishes, backed by the
 unit label (projects, evidence records, structured services, documents,
 executive order records, ordinance records, resolution records); different
 units must never be added together into one "total public records" figure.
-The 53 City Finances reports appear only as a separate related collection,
+The 55 City Finances reports appear only as a separate related collection,
 never folded into the core metrics.
 
 ### Barangays

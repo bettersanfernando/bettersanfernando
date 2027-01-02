@@ -21,21 +21,21 @@ const units = new Set(metrics.map(metric => metric.unit_label));
 assert.ok(units.size > 1, 'metrics must use more than one distinct unit');
 
 const projectMetric = metrics.find(metric => metric.record_type === 'project');
-assert.equal(projectMetric?.count, 303);
+assert.equal(projectMetric?.count, 326);
 const evidenceMetric = metrics.find(
   metric => metric.record_type === 'project_evidence'
 );
-assert.equal(evidenceMetric?.count, 617);
+assert.equal(evidenceMetric?.count, 646);
 const servicesMetric = metrics.find(metric => metric.record_type === 'service');
 assert.equal(servicesMetric?.count, 177);
 const fullDisclosureMetric = metrics.find(
   metric => metric.record_type === 'full_disclosure_document'
 );
-assert.equal(fullDisclosureMetric?.count, 10);
+assert.equal(fullDisclosureMetric?.count, 12);
 const officialDocMetric = metrics.find(
   metric => metric.record_type === 'official_document'
 );
-assert.equal(officialDocMetric?.count, 9);
+assert.equal(officialDocMetric?.count, 13);
 const eoMetric = metrics.find(
   metric => metric.record_type === 'executive_order'
 );
@@ -48,7 +48,7 @@ assert.equal(resMetric?.count, 2);
 const financeCollection = relatedCollections.find(
   collection => collection.record_type === 'finance_report'
 );
-assert.equal(financeCollection?.count, 53);
+assert.equal(financeCollection?.count, 55);
 
 assert.ok(
   !plannedPages.some(page => page.path === '/statistics/public-records'),

@@ -12,14 +12,14 @@ const reports = getFinanceReports();
 const observations = getFinanceObservations();
 const metadata = getFinanceMetadata();
 
-assert.equal(reports.length, 53, 'expected exactly 53 finance reports');
+assert.equal(reports.length, 55, 'expected exactly 55 finance reports');
 assert.equal(
   observations.length,
-  121,
-  'expected exactly 121 finance observations'
+  124,
+  'expected exactly 124 finance observations'
 );
-assert.equal(metadata.reportCount, 53);
-assert.equal(metadata.observationCount, 121);
+assert.equal(metadata.reportCount, 55);
+assert.equal(metadata.observationCount, 124);
 
 // Currency/unit is never verified in the source — every amount must render
 // as a plain number, never assumed to be PHP/pesos/thousands/millions.

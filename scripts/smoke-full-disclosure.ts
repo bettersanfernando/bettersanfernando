@@ -11,9 +11,9 @@ import { plannedPages } from '../src/data/plannedPages.ts';
 const records = getFullDisclosureRecords();
 const metadata = getFullDisclosureMetadata();
 
-// 1. Exact 10-record count and 4/2/2/2 report-type breakdown.
-assert.equal(records.length, 10, 'exactly 10 owner-approved report records');
-assert.equal(metadata.recordCount, 10);
+// 1. Exact 12-record count and 4/2/3/3 report-type breakdown.
+assert.equal(records.length, 12, 'exactly 12 owner-approved report records');
+assert.equal(metadata.recordCount, 12);
 const byType = records.reduce<Record<string, number>>((counts, record) => {
   counts[record.report_type] = (counts[record.report_type] ?? 0) + 1;
   return counts;
@@ -26,21 +26,21 @@ assert.equal(
 );
 assert.equal(
   byType['Trust Fund Utilization'],
-  2,
-  'exactly 2 Trust Fund Utilization reports'
+  3,
+  'exactly 3 Trust Fund Utilization reports'
 );
 assert.equal(
   byType['Special Education Fund Utilization'],
-  2,
-  'exactly 2 Special Education Fund Utilization reports'
+  3,
+  'exactly 3 Special Education Fund Utilization reports'
 );
 assert.deepEqual(
   metadata.reportTypeBreakdown,
   {
     'Annual Procurement Plan': 4,
     'Procurement Monitoring Report': 2,
-    'Trust Fund Utilization': 2,
-    'Special Education Fund Utilization': 2,
+    'Trust Fund Utilization': 3,
+    'Special Education Fund Utilization': 3,
   },
   'the exported report_type_breakdown must match the record-level counts'
 );
@@ -56,7 +56,7 @@ assert.deepEqual(
 // 3. Unique IDs.
 assert.equal(
   new Set(records.map(record => record.id)).size,
-  10,
+  12,
   'record ids must be unique'
 );
 

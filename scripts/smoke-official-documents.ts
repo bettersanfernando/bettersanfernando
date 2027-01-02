@@ -13,6 +13,10 @@ const records = getOfficialDocuments();
 const metadata = getOfficialDocumentsMetadata();
 const expected = [
   [
+    'official-document-charter-2026-3e',
+    "City Government of San Fernando, Pampanga Citizen's Charter 2026, 3rd Edition",
+  ],
+  [
     'official-document-charter-2026-2e',
     "City Government of San Fernando, Pampanga Citizen's Charter 2026, 2nd Edition",
   ],
@@ -28,6 +32,18 @@ const expected = [
   ['official-document-blpd-renewal-r02', 'Business Permit Renewal Form'],
   ['official-document-blpd-request-form', 'Request Form'],
   [
+    'official-document-blpd-new-requirements-r26',
+    "List of Requirements for New Business (Mayor's Permit)",
+  ],
+  [
+    'official-document-blpd-renewal-requirements-r05',
+    "List of Requirements for Renewal of Business (Mayor's Permit)",
+  ],
+  [
+    'official-document-blpd-amendment-requirements-r00',
+    'List of Requirements for Business with Amendments',
+  ],
+  [
     'official-document-privacy-manual-2024',
     'The City Government of San Fernando, Pampanga Privacy Manual',
   ],
@@ -35,19 +51,19 @@ const expected = [
   ['official-document-data-privacy-notice', 'Data Privacy Notice'],
 ] as const;
 
-assert.equal(records.length, 9);
-assert.equal(metadata.recordCount, 9);
+assert.equal(records.length, 13);
+assert.equal(metadata.recordCount, 13);
 assert.deepEqual(
   records.map(record => [record.id, record.title]),
   expected
 );
-assert.equal(records.filter(record => record.status === 'CURRENT').length, 7);
+assert.equal(records.filter(record => record.status === 'CURRENT').length, 10);
 assert.equal(
   records.filter(record => record.status === 'SUPERSEDED').length,
-  2
+  3
 );
-assert.equal(new Set(records.map(record => record.id)).size, 9);
-assert.equal(new Set(records.map(record => record.slug)).size, 9);
+assert.equal(new Set(records.map(record => record.id)).size, 13);
+assert.equal(new Set(records.map(record => record.slug)).size, 13);
 assert.deepEqual(
   Object.fromEntries(
     Object.entries(metadata.documentTypeBreakdown).sort(([a], [b]) =>
@@ -55,8 +71,8 @@ assert.deepEqual(
     )
   ),
   {
-    BUSINESS_FORM: 3,
-    CITIZENS_CHARTER: 3,
+    BUSINESS_FORM: 6,
+    CITIZENS_CHARTER: 4,
     PRIVACY_MANUAL: 1,
     PRIVACY_NOTICE: 1,
     PRIVACY_POLICY: 1,
@@ -67,8 +83,8 @@ const currentCharter = records.find(
   record =>
     record.document_type === 'CITIZENS_CHARTER' && record.status === 'CURRENT'
 );
-assert.equal(currentCharter?.id, 'official-document-charter-2026-2e');
-assert.equal(currentCharter?.edition, '2nd Edition');
+assert.equal(currentCharter?.id, 'official-document-charter-2026-3e');
+assert.equal(currentCharter?.edition, '3rd Edition');
 assert.ok(
   records
     .filter(
@@ -175,4 +191,4 @@ assert.equal(english.navigation.items.officialDocuments, 'Official Documents');
 await assertNextRedirect('/government/documents', '/transparency/documents');
 
 console.log('[smoke-official-documents] OK');
-console.log('  records: 9; current: 7; superseded: 2; groups: 3');
+console.log('  records: 12; current: 10; superseded: 2; groups: 3');

@@ -35,8 +35,8 @@ const manifest = JSON.parse(
 ) as { datasets: Record<string, { record_count: number }> };
 
 assert.equal(Object.keys(manifest.datasets).length, 24);
-assert.equal(getProjects().length, 303);
-assert.equal(getAllProjectEvidence().length, 617);
+assert.equal(getProjects().length, 326);
+assert.equal(getAllProjectEvidence().length, 646);
 assert.equal(getProjectCostUtilizationObservations().length, 298);
 assert.equal(getCoveredProjectIds().length, 106);
 assert.equal(getServices().length, 177);
@@ -47,10 +47,10 @@ assert.equal(getBarangayContactsMetadata().recordCount, 324);
 assert.equal(getExecutiveOrders().length, 13);
 assert.equal(getOrdinances().length, 11);
 assert.equal(getResolutions().length, 2);
-assert.equal(getFinanceReports().length, 53);
-assert.equal(getFinanceObservations().length, 121);
+assert.equal(getFinanceReports().length, 55);
+assert.equal(getFinanceObservations().length, 124);
 assert.equal(getDemographicProfileRecords().length, 136);
-assert.equal(getSearchDocuments().length, 1796);
+assert.equal(getSearchDocuments().length, 1860);
 assert.equal(plannedPages.length, 0);
 
 const staticPaths = (
@@ -82,9 +82,9 @@ const canonicalPaths = [...staticPaths, ...dynamicPaths];
 // (noindex; see src/app/[locale]/search/page.tsx) — so it stays at 43 even though
 // the sitemap itself lists one fewer static route.
 assert.equal(staticPaths.length, 43);
-assert.equal(dynamicPaths.length, 540);
-assert.equal(canonicalPaths.length, 583);
-assert.equal(new Set(canonicalPaths).size, 583);
+assert.equal(dynamicPaths.length, 563);
+assert.equal(canonicalPaths.length, 606);
+assert.equal(new Set(canonicalPaths).size, 606);
 
 const queryRoutes = [
   '/search',
@@ -141,5 +141,5 @@ assert.match(serviceCategorySource, /categoryServices\.filter/);
 assert.match(serviceCategorySource, /aria-live="polite"/);
 
 console.log(
-  'Batch 7 parity smoke passed: protected data and 583 routes, 11 justified force-dynamic pages, breadcrumb JSON-LD, navbar/mobile/keyboard/language behavior, and service filtering.'
+  'Batch 7 parity smoke passed: protected data and 606 routes, 11 justified force-dynamic pages, breadcrumb JSON-LD, navbar/mobile/keyboard/language behavior, and service filtering.'
 );

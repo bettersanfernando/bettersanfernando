@@ -1,11 +1,37 @@
 {
   "dataset": "transparency-full-disclosure",
   "jurisdiction_psgc": "0305416000",
-  "last_verified": "2026-09-11",
-  "overall_public_limitation": "This is a bounded metadata-only export of 10 Full Disclosure Policy report records (2023-2026) with complete, documented verification already present in this repository as of 2026-09-11. It is not a complete Full Disclosure archive: the canonical inventory separately tracks approximately 200 official source records across 2020-2026, of which only these 13 have individual record-level metadata, and only 10 of those 13 have a verified official URL. No report's financial contents (amounts, line items, disbursements) are extracted, summarized, or published anywhere in this repository.",
+  "last_verified": "2027-01-02",
+  "overall_public_limitation": "This is a bounded metadata-only export of 12 Full Disclosure Policy report records (2023-2026) with complete, documented verification already present in this repository as of 2027-01-02. It is not a complete Full Disclosure archive: the canonical inventory separately tracks approximately 200 official source records across 2020-2026, of which only these 15 have individual record-level metadata, and only 12 of those 15 have a verified official URL. No report's financial contents (amounts, line items, disbursements) are extracted, summarized, or published anywhere in this repository.",
   "publication_status": "PUBLICATION_REVIEW_COMPLETE",
-  "record_count": 10,
+  "record_count": 12,
   "records": [
+    {
+      "availability_status": "VERIFIED_ACCESSIBLE",
+      "file_type": "XLSX",
+      "id": "fdp-trust-2026-q3",
+      "official_attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/11/Trust-Fund-Utilization-3Q-2026.xlsx",
+      "official_page_url": "https://cityofsanfernando.gov.ph/trust-fund-utilization-3q-2026/",
+      "publishing_agency": "City Government of San Fernando, Pampanga",
+      "quarter": "Q3",
+      "report_type": "Trust Fund Utilization",
+      "reporting_year": 2026,
+      "title": "Trust Fund Utilization 3Q 2026",
+      "verification_date": "2027-01-02"
+    },
+    {
+      "availability_status": "VERIFIED_ACCESSIBLE",
+      "file_type": "XLSX",
+      "id": "fdp-sef-2026-q3",
+      "official_attachment_url": "https://cityofsanfernando.gov.ph/wp-content/uploads/2026/11/Report-of-Special-Education-Fund-Utilization-3Q-2026.xlsx",
+      "official_page_url": "https://cityofsanfernando.gov.ph/report-of-special-education-fund-utilization-3q-2026/",
+      "publishing_agency": "City Government of San Fernando, Pampanga",
+      "quarter": "Q3",
+      "report_type": "Special Education Fund Utilization",
+      "reporting_year": 2026,
+      "title": "Report of Special Education Fund Utilization 3Q 2026",
+      "verification_date": "2027-01-02"
+    },
     {
       "availability_status": "VERIFIED_ACCESSIBLE",
       "file_type": "XLSX",
@@ -140,8 +166,8 @@
   "report_type_breakdown": {
     "Annual Procurement Plan": 4,
     "Procurement Monitoring Report": 2,
-    "Special Education Fund Utilization": 2,
-    "Trust Fund Utilization": 2
+    "Special Education Fund Utilization": 3,
+    "Trust Fund Utilization": 3
   },
   "route": "/transparency/full-disclosure",
   "schema_version": 1,
@@ -157,7 +183,8 @@
     ],
     "2026": [
       "Q1",
-      "Q2"
+      "Q2",
+      "Q3"
     ]
   }
 }

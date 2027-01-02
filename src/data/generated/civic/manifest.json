@@ -22,14 +22,14 @@
       "sha256": "ba4bbcfbd274b16250f5c1fdf5f1b995cd3df3f3535878c809d07781c7d4f0cb"
     },
     "finance/finance-observations.json": {
-      "record_count": 121,
+      "record_count": 124,
       "schema_version": 1,
-      "sha256": "8fde33646ca0c59ebd382e12f3b0324505d952e683df2ed69bea55f8908b3abf"
+      "sha256": "2cf074f748b8cde2890d81af2f7d3d6604cd2ad904c20911ee5378f74c59c8d1"
     },
     "finance/finance-reports.json": {
-      "record_count": 53,
+      "record_count": 55,
       "schema_version": 1,
-      "sha256": "9a27dbabb8cf44766dbf0c15f11978f065c0332dcf4fa04ea37c04052785bf44"
+      "sha256": "7386d0c9b07a113ff03cd50dc240f20677be708ada2cfec27665391bb179a98b"
     },
     "geography/barangays.geojson": {
       "record_count": 35,
@@ -72,19 +72,19 @@
       "sha256": "6406acb11d81d458b41132717e6fde39cebb5daa7b49eee4f5e7aac468e62246"
     },
     "projects/city-projects.json": {
-      "record_count": 303,
+      "record_count": 326,
       "schema_version": 1,
-      "sha256": "3660f7c0720d6db625b19c76f58dfd467ab4a84c59a212d73f6c6d1ad9e1f698"
+      "sha256": "383955cef899a8b5e782d5b9141a4a29b2935609370d723988881fd4d81e6b96"
     },
     "projects/project-cost-utilization.json": {
       "record_count": 298,
       "schema_version": 1,
-      "sha256": "91c194e218457665d490f51aa15b23e9b8e05585206f85fbe7c5aec4bc0d7163"
+      "sha256": "648c549289262b9b639d30b3e1bd7029633a98ae757899bc702c5a71dd4c58e6"
     },
     "projects/project-evidence.json": {
-      "record_count": 617,
+      "record_count": 646,
       "schema_version": 1,
-      "sha256": "27df70f27a6756f45b8bbd5fbd840d8e577b6ebed0dd07d2c505b09783441fd6"
+      "sha256": "b0ab40cefa5abab1d72569e7e9b9934eb76f0180a82fffe8b2ba3b08fb4d6555"
     },
     "projects/project-id-redirects.json": {
       "record_count": 21,
@@ -94,7 +94,7 @@
     "services/services.json": {
       "record_count": 177,
       "schema_version": 1,
-      "sha256": "81b96470b6f17169ee18d8214b53eb33bd4a945bbff01c9d1fd1ac7fe3c625f8"
+      "sha256": "fb49d937d7d2793a7da3db4b496e2bc68b0c83d9e38c99377744d7dc4125e0bb"
     },
     "services/utilities-water-resources.json": {
       "record_count": 2,
@@ -104,12 +104,12 @@
     "statistics/public-records-coverage.json": {
       "record_count": 8,
       "schema_version": 1,
-      "sha256": "9191cbebaa1ad708b533a034690c9ea6b6b7aa88f609cba8914b58cc6906337a"
+      "sha256": "a9920c3f0e052fd42fbabcf83df54efe61264cc89e5fc70ac78b8446098ca616"
     },
     "transparency/full-disclosure.json": {
-      "record_count": 10,
+      "record_count": 12,
       "schema_version": 1,
-      "sha256": "e3003ab526ace81a895317d41b61ae2d7aad29182f0f8a65adc8e7cc9c88b011"
+      "sha256": "9ec7351665870a35b4bb2358b67b6550c38aacf5a5fef1823b1aed6e0eb9ed69"
     },
     "transparency/national-budget-fy2027.json": {
       "record_count": 6,
@@ -117,9 +117,9 @@
       "sha256": "d1c705e5c0b2778f3918c0a3ab608f137e5f7fb644e2774ddda0eaf6a03cb8bd"
     },
     "transparency/official-documents.json": {
-      "record_count": 9,
+      "record_count": 13,
       "schema_version": 1,
-      "sha256": "6c88566858bc073b2873ccbe21b0673297667f48c0623dc665f36151012562cc"
+      "sha256": "8d445446d1088c79f14775c2c93b9f100cf54190395395a9f8c4de4460b82d2e"
     }
   },
   "export_version": "v0.1.0",
@@ -173,6 +173,7 @@
     "data/services/city-assessor-property-publication-review.json",
     "data/services/city-treasurer-property-freshness-enrichment.json",
     "data/services/city-treasurer-property-publication-review.json",
+    "data/services/citizens-charter-3e-service-updates.json",
     "data/government/hotlines-publication-review.json",
     "data/government/barangay-contacts-publication-review.json",
     "data/government/official-links-publication-review.json",
@@ -221,7 +222,7 @@
     "xlsx/**"
   ],
   "source_data_version": "v0.1.1",
-  "source_revision_sha256": "18f2a5e7e3efc78c920ecf6adfc1856f83033079ca14770920904cf472f57e20",
+  "source_revision_sha256": "7d8219eea8c79abe9dc150af1c9b474de6babe06ea1cb3032b70ca2a7bd1554d",
   "sources": [
     {
       "applies_to": [
