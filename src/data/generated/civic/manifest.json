@@ -94,7 +94,7 @@
     "services/services.json": {
       "record_count": 188,
       "schema_version": 1,
-      "sha256": "01ecef9cfe7852c2c9506628a47e07d4dee576e8ac3df1fee8d20695ab8da599"
+      "sha256": "848791d4004786d8eefd79e70c9001fa2678ee087ea7dd55bbd6363de3da6b37"
     },
     "services/utilities-water-resources.json": {
       "record_count": 2,
@@ -223,7 +223,7 @@
     "xlsx/**"
   ],
   "source_data_version": "v0.1.1",
-  "source_revision_sha256": "51142870dbb2ce861e3e6bbc96bbf1a634292753bb8b605b6ac8213f5e9dc57f",
+  "source_revision_sha256": "f477c66e92248240f6630f0ce337685757207138a491c7110f6ef86bfb3cf331",
   "sources": [
     {
       "applies_to": [

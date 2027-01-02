@@ -70,7 +70,7 @@ function categoryIntro(
       );
     case 'pwd-services':
       return t(
-        'A reviewed subset of PWD identification, registration, and cinema-booklet services currently published from the City Social Welfare and Development Office and the City Persons With Disability Affairs Office.'
+        'A reviewed subset of PWD identification, registration, and cinema-booklet services from the City Persons With Disability Affairs Office (CPDAO), plus one older transfer procedure listed under the City Social Welfare and Development Office.'
       );
     case 'youth-services':
       return t(

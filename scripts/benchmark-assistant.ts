@@ -34,7 +34,7 @@ const SHORT: Case[] = [
   },
   {
     q: 'pano kumuha ng pwd id',
-    must: [/CSWDO|Social Welfare/i, /1x1|picture/i, /medical certificate/i],
+    must: [/CPDAO|Disability Affairs/i, /1x1|picture/i, /medical certificate/i],
     language: 'fil',
   },
   {
