@@ -10,9 +10,14 @@ export type Concept = Readonly<{
   id: string;
   terms: readonly string[];
   records: readonly string[];
+  /** When set, one must also appear word for word. */
+  phrases?: readonly string[];
   /** Context the records themselves do not carry. */
   note?: string;
 }>;
+
+export const SOLO_NEW =
+  'issuance-of-solo-parent-identification-card-for-new-applicants-circumstances-';
 
 const PWD =
   'service:issuance-of-person-with-disability-identification-card-and-purchase-booklets-';
@@ -29,6 +34,61 @@ const PWD_TRANSFER_TERMS = [
 ];
 const PWD_TRANSFER_OUT =
   'service:issuance-of-certificate-of-transfer-pwd-id-records';
+
+// A named circumstance needs that application's own proofs, which the shared
+// solo parent record leaves out. Its phrases match exactly: one typo away from
+// "unmarried" is "married".
+const SOLO_CIRCUMSTANCES: readonly Concept[] = (
+  [
+    [
+      'death-of-spouse',
+      'widow|widows|widowed|widower|biyuda|byuda|balo|namatay|namatayan|patay|died|passed away|death',
+    ],
+    [
+      'unmarried-father-or-mother',
+      'unmarried|unwed|not married|never married|hindi kasal|di kasal|hindi kami kasal|hindi po kami kasal|hindi pa kami kasal',
+    ],
+    ['pregnant-woman', 'pregnant|pregnancy|buntis|nagbubuntis'],
+    ['overseas-filipino-worker-low-semi-skilled', 'ofw|ofws'],
+    ['legal-or-de-facto-separation', 'separated|separation|hiwalay'],
+    [
+      'spouse-abandonment',
+      'abandoned|abandonment|iniwan|iniwanan|left me|left us',
+    ],
+    ['rape-victim', 'rape|raped|ginahasa'],
+    [
+      'person-deprived-of-liberty',
+      'jail|prison|kulong|nakakulong|nakulong|bilanggo|nakabilanggo|detained|deprived of liberty',
+    ],
+    [
+      'legal-guardian-adoptive-or-foster-parent',
+      'guardian|guardians|adoptive|adopted|adoption|foster|ampon',
+    ],
+    [
+      'nullity-or-annulment-of-marriage',
+      'annulled|annulment|nullity|divorced|divorce',
+    ],
+    [
+      'relative-within-the-fourth-civil-degree',
+      'relative|relatives|kamag anak|tita|tito|lola|lolo|aunt|uncle|grandparent|grandmother',
+    ],
+    [
+      'spouse-incapacitated-due-to-physical-or-mental-condition',
+      'incapacitated|disabled spouse|spouse disabled|spouse is disabled|disabled husband|husband is disabled|disabled wife|wife is disabled|asawa may sakit|may sakit ang asawa|asawang may sakit',
+    ],
+  ] as const
+).map(([slug, phrases]) => ({
+  id: `solo-${slug}`,
+  terms: [
+    'solo parent',
+    'single parent',
+    'single mom',
+    'single mother',
+    'soloparent',
+  ],
+  phrases: phrases.split('|'),
+  records: [`service:${SOLO_NEW}${slug}`],
+}));
 
 export const CONCEPTS: readonly Concept[] = [
   {
@@ -230,6 +290,7 @@ export const CONCEPTS: readonly Concept[] = [
       'service:issuance-of-solo-parent-identification-card-for-applicants-renewal',
     ],
   },
+  ...SOLO_CIRCUMSTANCES,
   {
     id: 'solo-parent',
     terms: [

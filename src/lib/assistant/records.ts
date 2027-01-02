@@ -33,6 +33,7 @@ import {
   getServices,
   type Service,
 } from '../../data/civic/services.ts';
+import { SOLO_NEW } from './concepts.ts';
 import { getUtilitiesWaterResources } from '../../data/civic/utilitiesWaterResources.ts';
 
 /** One published record, as shown to the model and cited to the resident. */
@@ -77,6 +78,7 @@ type ServiceContact = Readonly<{
   address?: string | null;
   phone?: string | null;
   emails?: readonly string[];
+  email_use?: string;
 }>;
 
 function serviceRecord(service: Service): AssistantRecord {
@@ -92,6 +94,12 @@ function serviceRecord(service: Service): AssistantRecord {
     item => item.condition && !isAddition(item.condition)
   );
   const title = serviceTitle(service);
+  const source = (item: Service['requirements'][number]) =>
+    item.where_to_secure ? ` (from: ${item.where_to_secure})` : '';
+  const inquiriesOnly =
+    'email_use' in contact &&
+    contact.email_use === 'INQUIRIES_ONLY_NOT_AN_APPLICATION_CHANNEL';
+  const variants = ('variants' in service && service.variants) || [];
   const fee = !service.fee.text
     ? 'Not stated in the published record'
     : /^refer to/i.test(service.fee.text)
@@ -107,50 +115,59 @@ function serviceRecord(service: Service): AssistantRecord {
     href: getServiceHref(service),
     officialUrl: service.canonical_source.landing_page_url,
     lastVerified: service.last_verified,
-    summary: `${title}. Office: ${service.office.name}. Fee: ${clip(fee, 120)}. Processing time: ${clip(time, 80)}.`,
+    summary: `${title}. Office: ${service.office.name}. Fee: ${clip(fee, 300)}. Processing time: ${clip(time, 260)}.`,
+    // Published fields go in whole: a cut list reads to the model as complete.
     text: lines(
       `Service: ${title}`,
-      `About: ${clip(service.description, 300)}`,
+      `About: ${service.description}`,
       `Office: ${service.office.name} (${service.office.acronym})`,
       contact.address && `Address: ${contact.address}`,
       contact.phone && `Phone: ${contact.phone}`,
-      contact.emails?.[0] && `Email: ${contact.emails[0]}`,
+      contact.emails?.[0] &&
+        `Email${inquiriesOnly ? ' (inquiries only, not for applying)' : ''}: ${contact.emails[0]}`,
       schedule && /\d/.test(schedule) && `Office hours: ${schedule}`,
-      `Who may apply: ${clip(service.who_may_avail, 200)}`,
-      `Fee: ${clip(fee, 400)}`,
-      `Processing time: ${clip(time, 200)}`,
+      'availability' in service &&
+        service.availability &&
+        `Available: ${service.availability.status}. ${service.availability.scope}.`,
+      ...(
+        ('emergency_contacts' in service && service.emergency_contacts) ||
+        []
+      ).map(
+        line => `Emergency number (${line.scope}): ${line.label} ${line.phone}`
+      ),
+      `Who may apply: ${service.who_may_avail}`,
+      `Fee: ${fee}`,
+      `Processing time: ${time}`,
+      variants.length > 0 &&
+        `Depends on the option:\n${variants
+          .map(option =>
+            'subtype' in option
+              ? `- ${option.subtype}: fee ${option.fee}; processing time ${option.processing_time}`
+              : `- ${option.label}: ${option.processing_time}${option.note ? `. ${option.note}` : ''}`
+          )
+          .join('\n')}`,
       `Requirements:`,
       ...always.map(item =>
         item.condition
-          ? `- ${clip(item.text, 200)}. Extra: ${clip(item.condition, 120)}`
-          : `- ${clip(item.text, 200)}`
+          ? `- ${item.text}${source(item)}. Extra: ${item.condition}`
+          : `- ${item.text}${source(item)}`
       ),
       conditional.length > 0 &&
-        conditional.length <= 5 &&
         `More requirements, each with its condition or instruction first:\n${conditional
-          .map(
-            item =>
-              `- ${clip(item.condition ?? '', 90)}: ${clip(item.text, 260)}`
-          )
+          .map(item => `- ${item.condition}: ${item.text}${source(item)}`)
           .join('\n')}`,
-      conditional.length > 5 &&
-        `Extra requirements depend on the case (full list on the page): ${conditional
-          .map(item => clip(item.condition ?? '', 70))
-          .join('; ')}`,
       `Steps:`,
       ...service.client_steps.map(
-        step => `${step.sequence}. ${clip(step.instruction, 200)}`
+        step => `${step.sequence}. ${step.instruction}`
       ),
       service.public_notes.length > 0 &&
-        `Notes: ${service.public_notes.map(note => clip(note, 260)).join(' ')}`,
+        `Notes: ${service.public_notes.join(' ')}`,
+      'topic_limitation_note' in service && service.topic_limitation_note,
       service.freshness_status === 'verify_with_office' &&
         `Warning: this record must be confirmed with the office before applying.`
     ),
   };
 }
-
-const SOLO_NEW =
-  'issuance-of-solo-parent-identification-card-for-new-applicants-circumstances-';
 
 // The Charter lists twelve near-identical solo parent applications, one per
 // circumstance. Residents ask about "the" solo parent ID, so this record holds
@@ -166,10 +183,10 @@ function soloParentRecord(): AssistantRecord {
     )
   );
   const base = serviceRecord({ ...first, requirements: shared } as Service);
-  const circumstances = variants
-    .map(variant => /circumstances:?\s*(.+?)\)?$/i.exec(variant.title)?.[1])
-    .filter(Boolean)
-    .join('; ');
+  const eligibility = variants.map(
+    variant =>
+      `- ${/circumstances:?\s*(.+?)\)?$/i.exec(variant.title)?.[1]}: ${variant.who_may_avail}`
+  );
   return {
     ...base,
     id: 'solo-parent-new',
@@ -181,7 +198,9 @@ function soloParentRecord(): AssistantRecord {
     ),
     text: lines(
       'Service: Solo Parent Identification Card for new applicants',
-      `The requirements below apply to every circumstance. Each circumstance adds its own proof (for example a death certificate or annulment papers). Circumstances: ${circumstances}.`,
+      'The requirements below apply to every circumstance. Each circumstance adds its own proof (for example a death certificate or annulment papers).',
+      'Who may apply, by circumstance:',
+      ...eligibility,
       ...base.text
         .split('\n')
         .filter(

@@ -5,7 +5,7 @@ import {
   type FinanceReport,
 } from '../../data/civic/finance.ts';
 import { searchCivicCandidates } from '../../data/civic/search.ts';
-import { CONCEPTS, type Concept } from './concepts.ts';
+import { CONCEPTS, SOLO_NEW, type Concept } from './concepts.ts';
 import {
   getAssistantRecord,
   projectListId,
@@ -233,12 +233,22 @@ function matchesTerm(term: string, tokens: readonly string[]) {
 }
 
 function matchConcepts(tokens: readonly string[], among = tokens): Concept[] {
-  const matched = CONCEPTS.filter(concept =>
-    concept.terms.some(
-      term =>
-        matchesTerm(term, tokens) &&
-        term.split(' ').some(word => among.some(token => sameWord(token, word)))
-    )
+  const said = ` ${tokens.join(' ')} `;
+  const matched = CONCEPTS.filter(({ terms, phrases }) =>
+    phrases
+      ? terms.some(term => matchesTerm(term, tokens)) &&
+        phrases.some(
+          phrase =>
+            said.includes(` ${phrase} `) &&
+            phrase.split(' ').some(word => among.includes(word))
+        )
+      : terms.some(
+          term =>
+            matchesTerm(term, tokens) &&
+            term
+              .split(' ')
+              .some(word => among.some(token => sameWord(token, word)))
+        )
   );
   // "renew business permit" matches renewal and the general entry; when a more
   // specific entry's main record is already part of a later one, keep it only.
@@ -309,6 +319,9 @@ export function retrieve(
     rest.forEach(id => related.add(id));
     if (concept.note) notes.push(concept.note);
   }
+  // The circumstance's own record holds everything the shared one does.
+  if ([...primary].some(id => id.startsWith(`service:${SOLO_NEW}`)))
+    primary.delete('solo-parent-new');
 
   const type = PROJECT_TYPES.find(([pattern]) =>
     pattern.test(projectText)
