@@ -77,7 +77,14 @@ export function detectLanguage(
 ): ReplyLanguage {
   let filipino = 0;
   let english = 0;
-  for (const word of words(text)) {
+  // "San" in a place name is not the Filipino "san" (where).
+  const typed = words(text)
+    .join(' ')
+    .replace(
+      /\bsan (?=(?:agustin|felipe|fernando|isidro|jose|juan|nicolas|pedro)\b)/g,
+      ''
+    );
+  for (const word of typed.split(' ')) {
     if (FILIPINO.has(word)) filipino += 1;
     else if (ENGLISH.has(word)) english += 1;
   }
