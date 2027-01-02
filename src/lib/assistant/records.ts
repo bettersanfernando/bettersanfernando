@@ -33,6 +33,7 @@ import {
   getServices,
   type Service,
 } from '../../data/civic/services.ts';
+import { SOLO_NEW } from './concepts.ts';
 import { getUtilitiesWaterResources } from '../../data/civic/utilitiesWaterResources.ts';
 
 /** One published record, as shown to the model and cited to the resident. */
@@ -92,6 +93,7 @@ function serviceRecord(service: Service): AssistantRecord {
     item => item.condition && !isAddition(item.condition)
   );
   const title = serviceTitle(service);
+  const variants = ('variants' in service && service.variants) || [];
   const fee = !service.fee.text
     ? 'Not stated in the published record'
     : /^refer to/i.test(service.fee.text)
@@ -107,50 +109,48 @@ function serviceRecord(service: Service): AssistantRecord {
     href: getServiceHref(service),
     officialUrl: service.canonical_source.landing_page_url,
     lastVerified: service.last_verified,
-    summary: `${title}. Office: ${service.office.name}. Fee: ${clip(fee, 120)}. Processing time: ${clip(time, 80)}.`,
+    summary: `${title}. Office: ${service.office.name}. Fee: ${clip(fee, 300)}. Processing time: ${clip(time, 260)}.`,
+    // Published fields go in whole: a cut list reads to the model as complete.
     text: lines(
       `Service: ${title}`,
-      `About: ${clip(service.description, 300)}`,
+      `About: ${service.description}`,
       `Office: ${service.office.name} (${service.office.acronym})`,
       contact.address && `Address: ${contact.address}`,
       contact.phone && `Phone: ${contact.phone}`,
       contact.emails?.[0] && `Email: ${contact.emails[0]}`,
       schedule && /\d/.test(schedule) && `Office hours: ${schedule}`,
-      `Who may apply: ${clip(service.who_may_avail, 200)}`,
-      `Fee: ${clip(fee, 400)}`,
-      `Processing time: ${clip(time, 200)}`,
+      `Who may apply: ${service.who_may_avail}`,
+      `Fee: ${fee}`,
+      `Processing time: ${time}`,
+      variants.length > 0 &&
+        `Depends on the option:\n${variants
+          .map(option =>
+            'subtype' in option
+              ? `- ${option.subtype}: fee ${option.fee}; processing time ${option.processing_time}`
+              : `- ${option.label}: ${option.processing_time}${option.note ? `. ${option.note}` : ''}`
+          )
+          .join('\n')}`,
       `Requirements:`,
       ...always.map(item =>
         item.condition
-          ? `- ${clip(item.text, 200)}. Extra: ${clip(item.condition, 120)}`
-          : `- ${clip(item.text, 200)}`
+          ? `- ${item.text}. Extra: ${item.condition}`
+          : `- ${item.text}`
       ),
       conditional.length > 0 &&
-        conditional.length <= 5 &&
         `More requirements, each with its condition or instruction first:\n${conditional
-          .map(
-            item =>
-              `- ${clip(item.condition ?? '', 90)}: ${clip(item.text, 260)}`
-          )
+          .map(item => `- ${item.condition}: ${item.text}`)
           .join('\n')}`,
-      conditional.length > 5 &&
-        `Extra requirements depend on the case (full list on the page): ${conditional
-          .map(item => clip(item.condition ?? '', 70))
-          .join('; ')}`,
       `Steps:`,
       ...service.client_steps.map(
-        step => `${step.sequence}. ${clip(step.instruction, 200)}`
+        step => `${step.sequence}. ${step.instruction}`
       ),
       service.public_notes.length > 0 &&
-        `Notes: ${service.public_notes.map(note => clip(note, 260)).join(' ')}`,
+        `Notes: ${service.public_notes.join(' ')}`,
       service.freshness_status === 'verify_with_office' &&
         `Warning: this record must be confirmed with the office before applying.`
     ),
   };
 }
-
-const SOLO_NEW =
-  'issuance-of-solo-parent-identification-card-for-new-applicants-circumstances-';
 
 // The Charter lists twelve near-identical solo parent applications, one per
 // circumstance. Residents ask about "the" solo parent ID, so this record holds

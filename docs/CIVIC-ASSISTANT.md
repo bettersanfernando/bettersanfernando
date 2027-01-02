@@ -39,7 +39,7 @@ from the last answer. It cannot send earlier answers, so those cannot be forged.
 | --------------- | ------------------------------------------------------ |
 | Model           | `@cf/google/gemma-4-26b-a4b-it`                        |
 | Free allowance  | 10,000 neurons a day, shared by the Cloudflare account |
-| Cost per answer | About 24 neurons, so roughly 400 written answers a day |
+| Cost per answer | About 26 neurons, so roughly 380 written answers a day |
 | Past the limit  | Workers Free returns an error; it does not bill        |
 | Accepted models | Only those in `FREE_MODELS` (`provider.ts`)            |
 

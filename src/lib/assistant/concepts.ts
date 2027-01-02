@@ -14,6 +14,9 @@ export type Concept = Readonly<{
   note?: string;
 }>;
 
+export const SOLO_NEW =
+  'issuance-of-solo-parent-identification-card-for-new-applicants-circumstances-';
+
 const PWD =
   'service:issuance-of-person-with-disability-identification-card-and-purchase-booklets-';
 
@@ -29,6 +32,68 @@ const PWD_TRANSFER_TERMS = [
 ];
 const PWD_TRANSFER_OUT =
   'service:issuance-of-certificate-of-transfer-pwd-id-records';
+
+// A named circumstance needs that application's own proofs, which the shared
+// solo parent record leaves out. A term needs all of its words.
+const SOLO_CIRCUMSTANCES: readonly Concept[] = (
+  [
+    [
+      'death-of-spouse',
+      [
+        'widow',
+        'widowed',
+        'widower',
+        'namatay asawa',
+        'death spouse',
+        'biyuda',
+        'balo',
+      ],
+    ],
+    [
+      'unmarried-father-or-mother',
+      ['unmarried', 'not married', 'hindi kasal', 'di kasal'],
+    ],
+    ['pregnant-woman', ['pregnant', 'buntis']],
+    ['overseas-filipino-worker-low-semi-skilled', ['ofw']],
+    ['legal-or-de-facto-separation', ['separated', 'separation', 'hiwalay']],
+    ['spouse-abandonment', ['abandoned', 'abandonment', 'iniwan']],
+    ['rape-victim', ['rape', 'ginahasa']],
+    [
+      'person-deprived-of-liberty',
+      ['jail', 'prison', 'nakakulong', 'kulong', 'detained', 'liberty'],
+    ],
+    [
+      'legal-guardian-adoptive-or-foster-parent',
+      ['guardian', 'adoptive', 'adopted', 'foster', 'ampon'],
+    ],
+    ['nullity-or-annulment-of-marriage', ['annulled', 'annulment', 'nullity']],
+    [
+      'relative-within-the-fourth-civil-degree',
+      ['relative', 'kamag anak', 'tita', 'tito', 'lola', 'lolo'],
+    ],
+    [
+      'spouse-incapacitated-due-to-physical-or-mental-condition',
+      [
+        'incapacitated',
+        'disabled spouse',
+        'spouse disabled',
+        'asawa may sakit',
+      ],
+    ],
+  ] as const
+).map(([slug, circumstances]) => ({
+  id: `solo-${slug}`,
+  terms: circumstances.flatMap(word =>
+    [
+      'solo parent',
+      'single parent',
+      'single mom',
+      'single mother',
+      'soloparent',
+    ].map(parent => `${parent} ${word}`)
+  ),
+  records: [`service:${SOLO_NEW}${slug}`],
+}));
 
 export const CONCEPTS: readonly Concept[] = [
   {
@@ -230,6 +295,7 @@ export const CONCEPTS: readonly Concept[] = [
       'service:issuance-of-solo-parent-identification-card-for-applicants-renewal',
     ],
   },
+  ...SOLO_CIRCUMSTANCES,
   {
     id: 'solo-parent',
     terms: [
