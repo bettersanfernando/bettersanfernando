@@ -508,6 +508,65 @@ test('a named solo parent circumstance brings its own requirements', () => {
   }
 });
 
+test('business closing, water leak and seed questions find their service', () => {
+  const cases: [string, string[]][] = [
+    [
+      'service:issuance-of-business-retirement-certificate',
+      [
+        'What extra requirements apply to a partnership retiring a business?',
+        'we closed our store, what now',
+        'magsasara na kami ng negosyo',
+        'isasarado ko na ang negosyo ko',
+        'sarado na negosyo namin ano gagawin',
+        'ititigil ko na negosyo ko',
+        'dissolve our partnership business',
+      ],
+    ],
+    [
+      'service:various-maintenance-services',
+      [
+        'How long does a water leak repair take and is there a fee?',
+        'leaking water pipe, who do I call',
+        'dirty water from the tap',
+        'water leek repair fee',
+        'tulo ng gripo',
+      ],
+    ],
+    [
+      'service:request-for-vegetable-seeds-and-request-for-vegetable-and-fruit-bearing-seedlings',
+      [
+        'gaano katagal kumuha ng vegetable seeds pag more than 2 packs?',
+        'free seeds for my garden',
+        'paano humingi ng binhi ng gulay',
+        'saan kukuha ng punla',
+        'pahingi ng seedlings',
+        'libreng buto ng gulay',
+      ],
+    ],
+  ];
+  for (const [id, questions] of cases) {
+    for (const question of questions) {
+      const { records, primary } = retrieve(question);
+      assert.equal(records[0]?.id, id, question);
+      assert.equal(primary, 1, question);
+    }
+  }
+  // Look-alike wordings must not reach them.
+  for (const question of [
+    'GSIS retirement',
+    'senior citizen retirement benefits',
+    'gas leak emergency',
+    'roof leaking please help',
+    'sunflower seeds',
+    'saan po punta para sa cedula',
+    'rice seeds for farmers',
+  ]) {
+    const { records, primary } = retrieve(question);
+    const main = records.slice(0, primary).map(record => record.id);
+    for (const [id] of cases) assert.ok(!main.includes(id), question);
+  }
+});
+
 test('does not name a current water operator', () => {
   for (const question of [
     'who runs the water service PrimeWater',

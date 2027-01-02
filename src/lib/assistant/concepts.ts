@@ -131,6 +131,17 @@ export const CONCEPTS: readonly Concept[] = [
       'isara negosyo',
       'isasara negosyo',
       'magsara negosyo',
+      'retiring business',
+      'close store',
+      'close shop',
+      'stop business',
+      'dissolve business',
+      'dissolve partnership',
+      'magsasara negosyo',
+      'isasarado negosyo',
+      'sarado negosyo',
+      'itigil negosyo',
+      'ititigil negosyo',
     ],
     records: ['service:issuance-of-business-retirement-certificate'],
   },
@@ -797,6 +808,19 @@ export const CONCEPTS: readonly Concept[] = [
     records: ['service:new-service-application'],
   },
   {
+    id: 'water-leak',
+    terms: [
+      'water leak',
+      'water leek',
+      'water leaking',
+      'leak pipe',
+      'leaking pipe',
+      'dirty water',
+      'tulo gripo',
+    ],
+    records: ['service:various-maintenance-services'],
+  },
+  {
     id: 'water-district',
     terms: ['water district', 'csfwd', 'walang tubig', 'no water', 'tubig'],
     records: [
@@ -910,9 +934,29 @@ export const CONCEPTS: readonly Concept[] = [
     ],
     records: ['service:admission', 'office:city-college-san-fernando-pampanga'],
   },
+  // Before 'farmers', which this replaces for seed requests.
+  {
+    id: 'seeds',
+    terms: [
+      'vegetable seeds',
+      'garden seeds',
+      'free seeds',
+      'binhi gulay',
+      'buto gulay',
+      'punla',
+      'seedlings',
+    ],
+    // Exact, because "punta" (go) is one letter from "punla".
+    phrases: ['seeds', 'seedlings', 'binhi', 'buto', 'punla'],
+    records: [
+      'service:request-for-vegetable-seeds-and-request-for-vegetable-and-fruit-bearing-seedlings',
+    ],
+  },
   {
     id: 'farmers',
-    terms: ['farmer', 'magsasaka', 'seedlings', 'binhi', 'fertilizer', 'abono'],
+    terms: ['farmer', 'magsasaka', 'binhi', 'fertilizer', 'abono'],
+    // Exact, because "magsasara" (will close) is one letter from "magsasaka".
+    phrases: ['farmer', 'farmers', 'magsasaka', 'binhi', 'fertilizer', 'abono'],
     records: [
       'service:issuance-of-certificate-for-bonafide-farmers',
       'service:request-for-vegetable-seeds-and-request-for-vegetable-and-fruit-bearing-seedlings',
