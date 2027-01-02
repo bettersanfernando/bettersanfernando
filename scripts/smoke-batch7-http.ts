@@ -688,8 +688,9 @@ for (const [path, filipino, filipinoTitle] of [
 {
   const english = await (await request('/')).text();
   const filipino = await (await request('/fil')).text();
-  assert.ok(filipino.includes('Mas Madaling Gamitin.'));
-  assert.ok(!english.includes('Mas Madaling Gamitin.'));
+  const filipinoHeadline = 'Pampublikong Impormasyon, Mas Madaling Hanapin.';
+  assert.ok(filipino.includes(filipinoHeadline));
+  assert.ok(!english.includes(filipinoHeadline));
   assert.ok(
     english.includes('Public Information for San Fernando, Made Easier to Use.')
   );

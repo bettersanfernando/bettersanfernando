@@ -129,6 +129,11 @@ const utilityBarSource = readFileSync(
 );
 assert.match(utilityBarSource, /<a[\s\S]*?href=\{languageHrefs\[language\]\}/);
 assert.match(utilityBarSource, /data-locale-link/);
+// Phones have no other language control, so the switch must not be hidden there.
+assert.match(
+  utilityBarSource,
+  /className="flex [^"]*"\s+aria-label=\{t\('navigation\.language'\)\}/
+);
 assert.match(
   readFileSync('src/components/i18n/LocaleNavigation.tsx', 'utf8'),
   /anchor\.hasAttribute\('data-locale-link'\)/
