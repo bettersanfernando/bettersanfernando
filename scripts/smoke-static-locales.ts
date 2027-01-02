@@ -74,6 +74,23 @@ for (const path of literalRoutes.filter(
   );
 }
 
+// The marker must still exist, or the check below passes without testing.
+assert.ok(
+  readFileSync('src/components/layout/NotFoundView.tsx', 'utf8').includes(
+    'lg:grid-cols-[6fr_4fr]'
+  ),
+  'update the 404 layout marker used below'
+);
+// Next ships the 404 screen inside every page's payload, so its markup stays in
+// a client component: server-rendered there, it costs ISR read units site-wide.
+assert.ok(
+  !readFileSync(
+    `.next/server/app/en/projects/${getProjects()[0].id}.rsc`,
+    'utf8'
+  ).includes('lg:grid-cols-[6fr_4fr]'),
+  'the 404 markup must not be serialized into other pages'
+);
+
 for (const locale of ['en', 'fil']) {
   for (const path of paths) {
     const internal = `/${locale}${path === '/' ? '' : path}`;

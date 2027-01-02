@@ -30,6 +30,14 @@ MiniSearch, generated public-safe civic data, and Vercel-oriented deployment.
 - Inspect the diff before committing.
 - Do not commit or push unless the user explicitly asks.
 
+## Production Usage
+
+- The site runs on Vercel Hobby. ISR reads and origin transfer are limited,
+  and every production deployment starts with an empty cache.
+- Do not crawl the production sitemap. Check all pages against a local
+  production build (`pnpm build`, then `next start`), and check only a few
+  representative URLs in production.
+
 ## Civic Data Boundary
 
 - This public repository must not contain private or canonical research

@@ -189,3 +189,67 @@ unmodified `main` (`a216d40`) — not regressions:
 
 Everything else passes, including `crawl-discovery` and the updated
 `static-locales`.
+
+## 2027-01-02 follow-up
+
+Read from the Hobby dashboard (rolling 30 days, 2026-12-03 to 2027-01-02),
+the project's ISR and Firewall pages, and local production builds.
+
+### Measured
+
+- This project used 627,750 ISR read units and 5.11 GB of Fast Origin
+  Transfer.
+- Most days used 9K to 37K read units. 2027-01-02 used about 92K.
+- In the 12 hours to 17:33 PHT on that day, 93K units were read. The project
+  and service routes show every page in both languages (850 and 376 unique
+  paths).
+- Four full-sitemap checks were run against production that day, each right
+  after a deployment had emptied the ISR cache. They account for about 5.6K of
+  11.8K requests in 24 hours, and an estimated 80K of the 93K units.
+- **Unit basis (reopens the claim retracted above).** The ISR page shows the
+  size range of reads by route: 13 to 25 units for services, up to 12 for
+  offices and up to 37 for the homepage. Uncompressed HTML is 14 to 17 units
+  for the service pages sampled, 12 for an office and 35 to 36 for the
+  homepage, while gzipped it is 2 to 5. Project pages averaged about 14 units
+  a read against 15 uncompressed. This suggests reads on these routes are
+  metered close to uncompressed size, which conflicts with the changelog
+  statement under "Unit basis". Vercel's current ISR pricing page does not
+  say.
+- Other large clients in 24 hours: Meta (1.2K requests, about 870 of them
+  `meta-webindexer`), Microsoft (874, including bingbot and OAI-SearchBot) and
+  Amazon (962).
+
+### Change
+
+The not-found screen was serialized into the payload of every page, because
+Next.js ships the not-found boundary with each one. Its markup now lives in
+`src/components/layout/NotFoundView.tsx`, a client component.
+
+| Page (EN)      | HTML bytes        | RSC bytes         |
+| -------------- | ----------------- | ----------------- |
+| Home           | 284,556 → 277,273 | 132,567 → 125,995 |
+| Project detail | 122,815 → 115,575 | 48,439 → 41,867   |
+| Service detail | 114,853 → 107,613 | 44,686 → 38,114   |
+| Office detail  | 90,496 → 83,213   | 31,806 → 25,234   |
+
+Sizes come from local `pnpm build` output with
+`NEXT_PUBLIC_SITE_URL=https://bettersanfernando.example`: the homepage and the
+first English project, service and office page.
+
+Next.js also now inlines the small `[locale]` layout segment into each page
+segment. The 11.9 KB layout segment is gone, so the first prefetch in a visit
+needs one request and about 6 KB less. Each page segment is about 4.8 KB
+larger (project 34.6 → 39.4 KB, service 30.7 → 35.5 KB, home 115.8 →
+120.6 KB), which costs more once a browser would already have held the layout,
+and adds a read unit for the sampled service page and homepage. The net effect
+on segment reads is not known.
+
+Each page loads one more script (about 1 KB gzipped). Assuming the unit basis
+above, HTML reads should use about 6% fewer units. The effect on production
+has not been measured.
+
+### Not changed
+
+- Crawler rules. Blocking `meta-webindexer` would reduce traffic but removes
+  the site from an AI answer index.
+- Homepage markup. Its size is ordinary section markup, not a stray data blob.
