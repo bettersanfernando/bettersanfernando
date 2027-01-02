@@ -148,6 +148,28 @@ export const CONCEPTS: readonly Concept[] = [
     records: ['service:issuance-of-pwd-cinema-booklet'],
   },
   {
+    id: 'pwd-philhealth',
+    terms: [
+      'philhealth pwd',
+      'philhealth disability',
+      'philhealth disabilities',
+      'philhealth disabled',
+      'philhealth kapansanan',
+      'phil health pwd',
+      'pil health pwd',
+      'philhealth certification',
+      'philhealth certificate',
+      'prpwd',
+      'verify pwd',
+      'verified pwd',
+      'verification pwd',
+    ],
+    records: [
+      'service:issuance-of-philhealth-certification-and-verification-to-prpwd-system',
+    ],
+    note: 'The PhilHealth certification here is only for registered PWDs who already have a PWD ID.',
+  },
+  {
     id: 'pwd-transfer',
     terms: PWD_TRANSFER_TERMS,
     records: [PWD_TRANSFER_OUT],

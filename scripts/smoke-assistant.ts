@@ -363,6 +363,52 @@ test('PWD questions name the office in the 3rd Edition Charter', () => {
   }
 });
 
+test('PWD PhilHealth questions reach the PhilHealth certification service', () => {
+  const CERT =
+    'service:issuance-of-philhealth-certification-and-verification-to-prpwd-system';
+  for (const question of [
+    'How do I get a PWD PhilHealth certification?',
+    'PhilHealth certificate for a person with disabilities',
+    'PhilHealth cert for disabled person',
+    'How do I get a PhilHealth certificate?',
+    'Where can I have my PWD ID verified in the PRPWD system?',
+    'Paano kumuha ng PhilHealth certification para sa PWD?',
+    'sertipiko ng philhealth para sa may kapansanan',
+    'pano po mag pa verify ng PWD ID',
+    'need ko po ng philhealth certification pwd ano requirements',
+    'pwd phil health certification',
+    'pwd philheath certfication',
+    'pwd filhealth cert',
+    'pwd pil health',
+  ]) {
+    const { records, primary } = retrieve(question);
+    assert.equal(records[0]?.id, CERT, question);
+    assert.ok(primary >= 1, question);
+  }
+  // The ID procedure stays in full for questions that are really about the ID.
+  const both = retrieve('Can I use my PhilHealth ID to apply for a PWD ID?');
+  assert.ok(
+    both.records
+      .slice(0, both.primary)
+      .some(record => record.id.endsWith('for-new-applicants'))
+  );
+  for (const question of [
+    'How do I apply for a new PWD ID?',
+    'renew PWD ID',
+    'nawala ko po pwd id ko',
+    'paano mag transfer ng PWD ID',
+    'PWD cinema booklet',
+    'medical certificate for PWD ID',
+    'libreng gamot philhealth',
+    'solo parent philhealth',
+  ]) {
+    assert.ok(
+      retrieve(question).records.every(record => record.id !== CERT),
+      question
+    );
+  }
+});
+
 test('does not name a current water operator', () => {
   for (const question of [
     'who runs the water service PrimeWater',
