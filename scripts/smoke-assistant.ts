@@ -199,6 +199,98 @@ test('finds the right record for how residents ask', () => {
   assert.deepEqual(wrong, []);
 });
 
+test('finance questions find the report for the period asked', () => {
+  const finance = (id: string) => `finance:finance-report-${id}`;
+  const cases: [string, ...string[]][] = [
+    [
+      'How much did the Special Education Fund spend in the third quarter of 2026?',
+      finance('sef-2026-q3'),
+    ],
+    ['magkano ang nagastos ng SEF nung Q2 2026', finance('sef-2026-q2')],
+    ['special education fund 2025', finance('sef-2025-q4')],
+    ['latest special education fund report', finance('sef-2026-q3')],
+    [
+      'compare SEF 3rd quarter 2025 and 2026',
+      finance('sef-2025-q3'),
+      finance('sef-2026-q3'),
+    ],
+    ['trust fund 3rd quarter 2026', finance('trust-2026-q3')],
+    ['city debt as of June 2026', finance('sipb-2026-q2')],
+    ['how much did the city spend in 2025', finance('sre-2025-q3')],
+    ['annual budget 2025', finance('annual-budget-2025')],
+  ];
+  const wrong = cases.flatMap(([question, ...expected]) => {
+    const { records, primary } = retrieve(question);
+    const found = records.slice(0, primary).map(record => record.id);
+    return found.join() === expected.join() ? [] : [`${question} -> ${found}`];
+  });
+  assert.deepEqual(wrong, []);
+});
+
+test('finance figures carry the period they cover', () => {
+  const text = (id: string) =>
+    getAssistantRecord(`finance:finance-report-${id}`)?.text ?? '';
+  assert.match(
+    text('sef-2026-q3'),
+    /TOTAL DISBURSEMENTS, January 1, 2026 to September 30, 2026: PHP 123,879,612\.93/
+  );
+  assert.match(text('sef-2026-q3'), /not the amount for the quarter alone/);
+  assert.match(text('sipb-2026-q2'), /, as of June 30, 2026: PHP/);
+  assert.match(text('trust-2026-q3'), /amounts are not published/);
+  assert.doesNotMatch(text('trust-2026-q3'), /PHP/);
+});
+
+test('a finance period that is not published is named as missing', () => {
+  for (const question of [
+    'special education fund fourth quarter 2026',
+    'city budget 2026',
+  ]) {
+    assert.match(
+      retrieve(question).notes.join(),
+      /No such report for (?:Q4 )?2026 is published/,
+      question
+    );
+  }
+  assert.equal(
+    retrieve('special education fund q3 2026').notes.join(),
+    '',
+    'no warning when the period is published'
+  );
+});
+
+test('finance follow-ups keep the report and change the period', () => {
+  const previous = {
+    question: 'special education fund q3 2026',
+    recordIds: ['finance:finance-report-sef-2026-q3'],
+  };
+  assert.equal(
+    retrieve('how about Q2?', previous).records[0]?.id,
+    'finance:finance-report-sef-2026-q2'
+  );
+  assert.equal(
+    retrieve('2025 naman?', previous).records[0]?.id,
+    'finance:finance-report-sef-2025-q3'
+  );
+  assert.notEqual(
+    retrieve('basketball 2025?', previous).records[0]?.id,
+    'finance:finance-report-sef-2025-q3'
+  );
+});
+
+test('a finance answer with the right figure and period is shown', async () => {
+  const result = await ask(
+    'How much did the Special Education Fund spend in the third quarter of 2026?',
+    says(
+      'From January 1 to September 30, 2026, disbursements were PHP 123,879,612.93. This is a year-to-date total. [1]\n',
+      'It spent PHP 24,867,829.55 in the third quarter alone. [1]'
+    )
+  );
+  assert.match(result.text, /123,879,612\.93/);
+  // Subtracting two reports is a calculation the records do not publish.
+  assert.doesNotMatch(result.text, /24,867,829/);
+  assert.match(result.sources[0]?.href ?? '', /finance/);
+});
+
 test('answers both halves of a two-part question', () => {
   const { records, primary } = retrieve(
     'I lost my senior citizen ID and need a birth certificate'

@@ -7,6 +7,7 @@ import {
 import {
   getFinanceReportById,
   getObservationsForReport,
+  type FinanceReport,
 } from '../../data/civic/finance.ts';
 import {
   getCityOfficeById,
@@ -460,22 +461,43 @@ function projectRecord(project: Project): AssistantRecord {
   };
 }
 
+const longDate = (iso: string) =>
+  new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-US', {
+    dateStyle: 'long',
+    timeZone: 'UTC',
+  });
+
+/** "Q3 2026", or "2025" for a whole-year report. */
+const financePeriod = (report: FinanceReport) =>
+  `${report.quarter ? `Q${report.quarter} ` : ''}${report.reporting_year}`;
+
 function financeRecord(reportId: string): AssistantRecord | null {
   const report = getFinanceReportById(reportId);
   if (!report) return null;
+  const isBalance = report.period_type === 'point_in_time';
+  const covers = isBalance
+    ? `as of ${longDate(report.as_of_date ?? report.period_end)}`
+    : `${longDate(report.period_start)} to ${longDate(report.period_end)}`;
+  const observations = getObservationsForReport(reportId);
   const text = lines(
-    `Finance report: ${report.report_title_exact}, ${report.reporting_year}${report.quarter ? ` Q${report.quarter}` : ''}. Fund: ${titleCase(report.fund_type)}.`,
-    ...getObservationsForReport(reportId)
+    `Finance report: ${report.report_title_exact}, ${financePeriod(report)}. Fund: ${titleCase(report.fund_type)}.`,
+    `Period: ${covers}.`,
+    report.period_type === 'cumulative_ytd' &&
+      report.quarter !== 1 &&
+      'Figures are running totals since January 1, not the amount for the quarter alone. Say so; the quarter alone is not published.',
+    ...observations
       .slice(0, 10)
       .map(
         item =>
-          `- ${item.metric_label_exact}: ${peso(item.amount)} (${titleCase(item.value_basis).toLowerCase()}, ${item.reporting_year})`
+          `- ${item.metric_label_exact}, ${covers}: ${peso(item.amount)} (${titleCase(item.value_basis).toLowerCase()})`
       ),
-    'These are figures from selected official reports, not audited statements or a complete history. Do not add them together.'
+    observations.length > 0
+      ? 'The report does not state its currency unit; pesos are assumed. These are figures from selected official reports, not audited statements or a complete history. Do not add or subtract them.'
+      : 'Its amounts are not published on BetterSanFernando. They are in the official report.'
   );
   return {
     id: `finance:${reportId}`,
-    title: `${report.report_title_exact} (${report.reporting_year})`,
+    title: `${report.report_title_exact} (${financePeriod(report)})`,
     href: '/transparency/finance',
     officialUrl: report.official_page_url ?? undefined,
     summary: clip(text, 300),

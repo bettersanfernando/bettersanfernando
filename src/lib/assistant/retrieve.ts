@@ -1,4 +1,9 @@
 import { getBarangays } from '../../data/civic/demographics.ts';
+import {
+  getFinanceReportById,
+  getFinanceReports,
+  type FinanceReport,
+} from '../../data/civic/finance.ts';
 import { searchCivicCandidates } from '../../data/civic/search.ts';
 import { CONCEPTS, type Concept } from './concepts.ts';
 import {
@@ -60,6 +65,90 @@ const GENERIC_PROJECT_WORDS = new Set(
 
 const LEGISLATION_WORDS =
   /\b(ordinances?|ordinansa|resolutions?|resolusyon|executive orders?|batas lungsod)\b/;
+
+// How residents name a fund or statement, by its fund or report type.
+const FINANCE_TYPES: readonly [
+  RegExp,
+  FinanceReport['fund_type'] | FinanceReport['report_type'],
+][] = [
+  [/\b(special education fund|sef)\b/, 'special_education_fund'],
+  [/\btrust funds?\b/, 'trust_fund'],
+  [
+    /\b(national tax allotment|nta|internal revenue allotment|20 (?:percent )?development fund)\b/,
+    '20_percent_nta_ira',
+  ],
+  [
+    /\b(ldrrmf|calamity fund|disaster (?:risk reduction (?:and )?(?:management )?)?fund)\b/,
+    'ldrrmf',
+  ],
+  [/\bcash flows?\b/, 'statement_of_cash_flows'],
+  [/\bcash advances?\b/, 'unliquidated_cash_advances'],
+  [
+    /\b(indebtedness|(?:city|government) (?:debts?|loans?)|(?:debts?|loans?|utang) (?:of|ng) (?:the )?(?:city|lungsod|siyudad))\b/,
+    'citywide_debt',
+  ],
+  [
+    /\b(receipts and expenditures?|(?:city|lungsod|siyudad)(?: government)? (?:spend|spent|spending|expenditures?|revenues?|income)|(?:gastos|ginastos|nagastos|kita|revenues?|expenditures?|spending) (?:of|ng) (?:the )?(?:city|lungsod|siyudad))\b/,
+    'statement_of_receipts_and_expenditures',
+  ],
+];
+const QUARTERS: readonly RegExp[] = [
+  /\b(?:q1|1q|(?:first|1st|unang) quarter)\b/,
+  /\b(?:q2|2q|(?:second|2nd|ikalawang) quarter)\b/,
+  /\b(?:q3|3q|(?:third|3rd|ikatlong) quarter)\b/,
+  /\b(?:q4|4q|(?:fourth|4th|ikaapat na) quarter)\b/,
+];
+
+const PERIOD_WORD =
+  /^(?:20[12]\d|q[1-4]|[1-4]q|quarter|[1-4](?:st|nd|rd|th)|second|third|fourth|unang|ikalawang|ikatlong|ikaapat)$/;
+
+/** The reports asked for, or the latest one when that period is missing. */
+function findFinanceReports(
+  text: string,
+  isBudget: boolean,
+  earlier?: FinanceReport
+): { ids: string[]; missing: string[] } {
+  const years = [...text.matchAll(/\b20[12]\d\b/g)].map(Number);
+  const quarters = QUARTERS.flatMap((pattern, index) =>
+    pattern.test(text) ? index + 1 : []
+  );
+  const named =
+    FINANCE_TYPES.find(([pattern]) => pattern.test(text))?.[1] ??
+    (isBudget ? 'annual_budget' : undefined);
+  // "how about Q2?" after a finance answer asks about the same kind of report.
+  const followed =
+    !named && years.length + quarters.length > 0 ? earlier : undefined;
+  const reports = getFinanceReports()
+    .filter(report =>
+      followed
+        ? report.report_type === followed.report_type
+        : report.fund_type === named || report.report_type === named
+    )
+    .sort((a, b) => b.period_end.localeCompare(a.period_end));
+  if (reports.length === 0) return { ids: [], missing: [] };
+
+  const ids = new Set<string>();
+  const missing: string[] = [];
+  const askedYears = years.length > 0 ? years : [followed?.reporting_year];
+  const askedQuarters =
+    quarters.length > 0 ? quarters : [followed?.quarter ?? undefined];
+  for (const year of askedYears) {
+    for (const quarter of askedQuarters) {
+      const match = reports.find(
+        report =>
+          (!year || report.reporting_year === year) &&
+          (!quarter || report.quarter === quarter)
+      );
+      if (!match) {
+        missing.push(
+          [quarter && `Q${quarter}`, year].filter(Boolean).join(' ')
+        );
+      }
+      ids.add(`finance:${(match ?? reports[0]).id}`);
+    }
+  }
+  return { ids: [...ids].slice(0, 4), missing };
+}
 
 const OTHER_SAN_FERNANDO =
   /\bsan fernando(?: city)?(?: in| sa| ng)? (la union|cebu|bukidnon|romblon|camarines sur|masbate|airport|valley|california|trinidad)\b/;
@@ -246,6 +335,28 @@ export function retrieve(
         `barangay:${barangay.psgc_code}`
       )
     );
+  }
+
+  const isBudget = concepts.some(concept => concept.id === 'city-budget');
+  if (!asksProjects && concepts.length === Number(isBudget)) {
+    const earlier = previous.recordIds?.[0]?.startsWith('finance:')
+      ? getFinanceReportById(previous.recordIds[0].slice('finance:'.length))
+      : undefined;
+    const finance = findFinanceReports(
+      text,
+      isBudget,
+      subject.every(token => PERIOD_WORD.test(token)) ? earlier : undefined
+    );
+    if (finance.ids.length > 0) {
+      primary.clear();
+      finance.ids.forEach(id => primary.add(id));
+      related.add('page:/transparency/finance');
+    }
+    if (finance.missing.length > 0) {
+      notes.push(
+        `No such report for ${finance.missing.join(' or ')} is published here. Say that first, then give the period that the record does cover.`
+      );
+    }
   }
 
   const unknown = barangays.length === 0 ? findUnknownBarangay(tokens) : null;
