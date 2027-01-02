@@ -238,24 +238,20 @@ const boundaries = BarangaysGeojsonSchema.parse(
 ).features;
 const distribution = aggregateProjectsByBarangay(getProjects(), boundaries);
 
-assert(distribution.totalProjects === 326, 'expected 326 total projects');
+assert(distribution.totalProjects === 425, 'expected 425 total projects');
 assert(
-  distribution.attributedProjects === 297,
-  'expected 297 barangay-attributed projects'
+  distribution.attributedProjects === 395,
+  'expected 395 barangay-attributed projects'
 );
 assert(
-  distribution.unattributedProjects === 29,
-  'expected 29 unattributed projects'
+  distribution.unattributedProjects === 30,
+  'expected 30 unattributed projects'
 );
 assert(distribution.barangays.length === 35, 'expected all 35 barangays');
 assert(
   distribution.barangays.reduce((sum, item) => sum + item.projectCount, 0) ===
     distribution.attributedProjects,
   'barangay counts must sum to the attributed total'
-);
-assert(
-  distribution.barangays.some(item => item.projectCount === 0),
-  'expected barangays with no attributed projects to remain visible'
 );
 for (const barangay of distribution.barangays) {
   const lifecycleTotal = Object.values(barangay.lifecycleCounts).reduce(

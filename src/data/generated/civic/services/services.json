@@ -450,7 +450,8 @@
         "text": "30 minutes"
       },
       "public_notes": [
-        "The fee depends on the official Charter schedule. Check the Charter or verify with the office."
+        "The fee depends on the official Charter schedule. Check the Charter or verify with the office.",
+        "The Charter prints a total of 30 minutes, but the times listed for its steps add up to 28 minutes. The printed total is shown here."
       ],
       "requirements": [
         {
@@ -1002,7 +1003,8 @@
         "text": "35 minutes"
       },
       "public_notes": [
-        "The fee depends on the official Charter schedule. Check the Charter or verify with the office."
+        "The fee depends on the official Charter schedule. Check the Charter or verify with the office.",
+        "The Charter prints a total of 35 minutes, but the times listed for its steps add up to 32 minutes. The printed total is shown here."
       ],
       "requirements": [
         {
@@ -1098,7 +1100,8 @@
         "text": "1 day, 1 hour and 40 minutes"
       },
       "public_notes": [
-        "The fee depends on the official Charter schedule. Check the Charter or verify with the office."
+        "The fee depends on the official Charter schedule. Check the Charter or verify with the office.",
+        "The Charter prints a total of 1 day, 1 hour and 40 minutes, but the times listed for its steps add up to 1 working day, 1 hour and 25 minutes. The printed total is shown here."
       ],
       "requirements": [
         {
@@ -8538,7 +8541,8 @@
       },
       "public_notes": [
         "The Charter's own TOTAL fee row prints \"None\" even though ₱50.00 is listed at the payment step. This listing preserves the Charter's exact figure without asserting it as a confirmed total or describing the service as free.",
-        "Where to go: RHU I, 2nd St. Looban, Brgy. Dolores; RHU II, Gloria 1, Brgy. Sindalan; RHU III, Bulusan St., Brgy. San Nicolas; RHU IV, Diretso St., Brgy. San Agustin; RHU V, Northville 14, Phase 1, Brgy. Calulut; RHU VI (Super Health Center), City Civic Center, Brgy. San Isidro;. The Charter also lists the 46 Barangay Health Stations, but its steps are handled and the certificate is claimed at the Rural Health Unit."
+        "Where to go: RHU I, 2nd St. Looban, Brgy. Dolores; RHU II, Gloria 1, Brgy. Sindalan; RHU III, Bulusan St., Brgy. San Nicolas; RHU IV, Diretso St., Brgy. San Agustin; RHU V, Northville 14, Phase 1, Brgy. Calulut; RHU VI (Super Health Center), City Civic Center, Brgy. San Isidro;. The Charter also lists the 46 Barangay Health Stations, but its steps are handled and the certificate is claimed at the Rural Health Unit.",
+        "The Charter prints a total of 2 working days and 17 minutes, but the times listed for its steps add up to 1 to 2 working days and 47 minutes. The printed total is shown here; allow for the longer time."
       ],
       "requirements": [
         {
@@ -12855,7 +12859,8 @@
       },
       "public_notes": [
         "Walk-in and on-site processing times are distinct; on-site requests take substantially longer than walk-in requests. Vaccine or medicine availability and staff scheduling are not guaranteed, and emergency or outbreak response may affect deployment. Dated barangay vaccination campaigns are not permanent availability.",
-        "Fees and processing times were checked against the 2026 Citizen's Charter, 3rd Edition, on 2027-01-02."
+        "Fees and processing times were checked against the 2026 Citizen's Charter, 3rd Edition, on 2027-01-02.",
+        "The Charter prints a total of 1 day and 12 minutes for on-site requests, but the times listed for its steps add up to 1 day and 15 minutes. The printed total is shown here; allow for the longer time."
       ],
       "requirements": [
         {
@@ -14184,7 +14189,8 @@
       },
       "public_notes": [
         "NACC or RACCO adjudicates the adoption and issues the final order; CCRO registers the completed adoption.",
-        "Any nationally available new Certificate of Live Birth is issued through PSA, not by CCRO as a PSA certificate."
+        "Any nationally available new Certificate of Live Birth is issued through PSA, not by CCRO as a PSA certificate.",
+        "The Charter prints a total of 7 days and 45 minutes, but the times listed for its steps add up to 7 days and 37 minutes. The printed total is shown here."
       ],
       "requirements": [
         {
@@ -14276,7 +14282,8 @@
       },
       "public_notes": [
         "The court supplies the judgment and Certificate of Finality; CCRO does not adjudicate the underlying case.",
-        "PSA national annotation and certificate issuance are separate downstream processes."
+        "PSA national annotation and certificate issuance are separate downstream processes.",
+        "The Charter prints a total of 7 days and 45 minutes, but the times listed for its steps add up to 7 days and 37 minutes. The printed total is shown here."
       ],
       "requirements": [
         {
@@ -15940,7 +15947,7 @@
       "forms": [],
       "freshness_status": "verified",
       "id": "csfwd-charter-2025-1e-external-01",
-      "last_verified": "2026-09-07",
+      "last_verified": "2027-01-02",
       "office": {
         "acronym": "CSFWD",
         "division": "Commercial Service Department (PW-CSF Commercial Department)",
@@ -15958,7 +15965,8 @@
       },
       "public_notes": [
         "'None' means no separate processing fee is charged for accepting the payment. It does not mean the water bill itself is waived.",
-        "Only in-person payment at a CSFWD/PW-CSF Main or Sub-Office is published; no online payment channel is confirmed."
+        "Only in-person payment at a CSFWD/PW-CSF Main or Sub-Office is published; no online payment channel is confirmed.",
+        "This Charter (March 2025) describes a service run jointly with PrimeWater (PW-CSF). Punto Central Luzon and GMA Regional TV reported in November 2025 that the City suspended PrimeWater's business permit on November 17, 2025 and asked CSFWD to take over, and that PrimeWater said its agreement with CSFWD remained in effect. No newer CSFWD Charter was found as of January 2, 2027. Confirm the counter, fees and requirements with CSFWD first."
       ],
       "requirements": [
         {
@@ -16025,7 +16033,7 @@
       "forms": [],
       "freshness_status": "verified",
       "id": "csfwd-charter-2025-1e-external-02",
-      "last_verified": "2026-09-07",
+      "last_verified": "2027-01-02",
       "office": {
         "acronym": "CSFWD",
         "division": "Commercial Service Department (PW-CSF Commercial Department)",
@@ -16042,7 +16050,8 @@
         "text": "6 minutes"
       },
       "public_notes": [
-        "This is change of registered account name/ownership only, not a general mailing-address or contact-information update."
+        "This is change of registered account name/ownership only, not a general mailing-address or contact-information update.",
+        "This Charter (March 2025) describes a service run jointly with PrimeWater (PW-CSF). Punto Central Luzon and GMA Regional TV reported in November 2025 that the City suspended PrimeWater's business permit on November 17, 2025 and asked CSFWD to take over, and that PrimeWater said its agreement with CSFWD remained in effect. No newer CSFWD Charter was found as of January 2, 2027. Confirm the counter, fees and requirements with CSFWD first."
       ],
       "requirements": [
         {
@@ -16123,7 +16132,7 @@
       "forms": [],
       "freshness_status": "verified",
       "id": "csfwd-charter-2025-1e-external-03",
-      "last_verified": "2026-09-07",
+      "last_verified": "2027-01-02",
       "office": {
         "acronym": "CSFWD",
         "division": "Commercial Service Department and Technical Department (PW-CSF Commercial and Technical Departments)",
@@ -16143,7 +16152,8 @@
         "Eligibility is limited to the City of San Fernando and Sto. Tomas, Pampanga, within CSFWD/PW-CSF service coverage. Confirm coverage before relying on this service; not every San Fernando barangay or property is served.",
         "No online application channel is confirmed; apply in person at CSFWD/PW-CSF Customer Service.",
         "Tapping/installation, boring/jetting, cutting/breaking, excavation, restoration, and material charges are subject to current market values and site conditions. No universal flat connection fee is published.",
-        "This replaces an older legacy web workflow (1-2 day survey, fixed Monday/Wednesday orientation, 1-5 day installation), which is superseded by the current 2025 Charter's Day 1-9 process."
+        "This replaces an older legacy web workflow (1-2 day survey, fixed Monday/Wednesday orientation, 1-5 day installation), which is superseded by the current 2025 Charter's Day 1-9 process.",
+        "This Charter (March 2025) describes a service run jointly with PrimeWater (PW-CSF). Punto Central Luzon and GMA Regional TV reported in November 2025 that the City suspended PrimeWater's business permit on November 17, 2025 and asked CSFWD to take over, and that PrimeWater said its agreement with CSFWD remained in effect. No newer CSFWD Charter was found as of January 2, 2027. Confirm the counter, fees and requirements with CSFWD first."
       ],
       "requirements": [
         {
@@ -16216,7 +16226,7 @@
       "forms": [],
       "freshness_status": "verified",
       "id": "csfwd-charter-2025-1e-external-04",
-      "last_verified": "2026-09-07",
+      "last_verified": "2027-01-02",
       "office": {
         "acronym": "CSFWD",
         "division": "Commercial Service Department and Technical Department (PW-CSF Commercial and Technical Departments)",
@@ -16233,7 +16243,8 @@
         "text": "1 working day and 6 minutes total; implementation occurs within 24 working hours after preparation of the Job Order"
       },
       "public_notes": [
-        "'24 working hours' describes this transaction's technical implementation standard. It is not evidence of a 24/7 hotline or a round-the-clock office."
+        "'24 working hours' describes this transaction's technical implementation standard. It is not evidence of a 24/7 hotline or a round-the-clock office.",
+        "This Charter (March 2025) describes a service run jointly with PrimeWater (PW-CSF). Punto Central Luzon and GMA Regional TV reported in November 2025 that the City suspended PrimeWater's business permit on November 17, 2025 and asked CSFWD to take over, and that PrimeWater said its agreement with CSFWD remained in effect. No newer CSFWD Charter was found as of January 2, 2027. Confirm the counter, fees and requirements with CSFWD first."
       ],
       "requirements": [
         {
@@ -16300,7 +16311,7 @@
       "forms": [],
       "freshness_status": "verified",
       "id": "csfwd-charter-2025-1e-external-05",
-      "last_verified": "2026-09-07",
+      "last_verified": "2027-01-02",
       "office": {
         "acronym": "CSFWD",
         "division": "Commercial Service Department and Technical Department (PW-CSF Commercial and Technical Departments)",
@@ -16317,7 +16328,8 @@
         "text": "9 working days total; the Charter also records 1 working day and 37 minutes of active handling/implementation"
       },
       "public_notes": [
-        "This is a separate transaction from Reconnection Within 24 Hours; the two are not combined."
+        "This is a separate transaction from Reconnection Within 24 Hours; the two are not combined.",
+        "This Charter (March 2025) describes a service run jointly with PrimeWater (PW-CSF). Punto Central Luzon and GMA Regional TV reported in November 2025 that the City suspended PrimeWater's business permit on November 17, 2025 and asked CSFWD to take over, and that PrimeWater said its agreement with CSFWD remained in effect. No newer CSFWD Charter was found as of January 2, 2027. Confirm the counter, fees and requirements with CSFWD first."
       ],
       "requirements": [
         {
@@ -16394,7 +16406,7 @@
       "forms": [],
       "freshness_status": "verified",
       "id": "csfwd-charter-2025-1e-external-06",
-      "last_verified": "2026-09-07",
+      "last_verified": "2027-01-02",
       "office": {
         "acronym": "CSFWD",
         "division": "Commercial Service Department (PW-CSF Commercial Department)",
@@ -16412,7 +16424,8 @@
       },
       "public_notes": [
         "Verified benefit: a 5% discount where monthly consumption is 30 cubic meters or below.",
-        "No PWD, lifeline, or other discount procedure is currently published; this service covers only the verified senior citizen discount."
+        "No PWD, lifeline, or other discount procedure is currently published; this service covers only the verified senior citizen discount.",
+        "This Charter (March 2025) describes a service run jointly with PrimeWater (PW-CSF). Punto Central Luzon and GMA Regional TV reported in November 2025 that the City suspended PrimeWater's business permit on November 17, 2025 and asked CSFWD to take over, and that PrimeWater said its agreement with CSFWD remained in effect. No newer CSFWD Charter was found as of January 2, 2027. Confirm the counter, fees and requirements with CSFWD first."
       ],
       "requirements": [
         {
@@ -16489,7 +16502,7 @@
       "forms": [],
       "freshness_status": "verified",
       "id": "csfwd-charter-2025-1e-external-07",
-      "last_verified": "2026-09-07",
+      "last_verified": "2027-01-02",
       "office": {
         "acronym": "CSFWD",
         "division": "Commercial Service Department (PW-CSF Commercial Department)",
@@ -16507,7 +16520,8 @@
       },
       "public_notes": [
         "Same-location and different-location transfers use different requirement sets, both preserved here.",
-        "This service integrates the earlier separate meter-relocation and different-location transfer procedures into one Charter transaction."
+        "This service integrates the earlier separate meter-relocation and different-location transfer procedures into one Charter transaction.",
+        "This Charter (March 2025) describes a service run jointly with PrimeWater (PW-CSF). Punto Central Luzon and GMA Regional TV reported in November 2025 that the City suspended PrimeWater's business permit on November 17, 2025 and asked CSFWD to take over, and that PrimeWater said its agreement with CSFWD remained in effect. No newer CSFWD Charter was found as of January 2, 2027. Confirm the counter, fees and requirements with CSFWD first."
       ],
       "requirements": [
         {
@@ -16562,7 +16576,7 @@
       "forms": [],
       "freshness_status": "verified",
       "id": "csfwd-charter-2025-1e-external-08",
-      "last_verified": "2026-09-07",
+      "last_verified": "2027-01-02",
       "office": {
         "acronym": "CSFWD",
         "division": "Commercial Service Department and Technical Department (PW-CSF Commercial and Technical Departments)",
@@ -16581,7 +16595,8 @@
       "public_notes": [
         "Leak reports, no-water/low-pressure complaints, water-quality concerns, meter-accuracy checks, and meter replacement are subtypes of this one canonical service, not separate services or routes.",
         "A stolen meter report additionally requires an original Barangay blotter.",
-        "This is the technical maintenance-reporting channel. It is separate from the Feedback and Complaints Mechanism, which handles general customer feedback/complaints, not technical water-supply reports."
+        "This is the technical maintenance-reporting channel. It is separate from the Feedback and Complaints Mechanism, which handles general customer feedback/complaints, not technical water-supply reports.",
+        "This Charter (March 2025) describes a service run jointly with PrimeWater (PW-CSF). Punto Central Luzon and GMA Regional TV reported in November 2025 that the City suspended PrimeWater's business permit on November 17, 2025 and asked CSFWD to take over, and that PrimeWater said its agreement with CSFWD remained in effect. No newer CSFWD Charter was found as of January 2, 2027. Confirm the counter, fees and requirements with CSFWD first."
       ],
       "requirements": [
         {
@@ -16690,7 +16705,7 @@
       "forms": [],
       "freshness_status": "verified",
       "id": "csfwd-charter-2025-1e-external-09",
-      "last_verified": "2026-09-07",
+      "last_verified": "2027-01-02",
       "office": {
         "acronym": "CSFWD",
         "division": "Commercial Service Department and Technical Department (PW-CSF Commercial and Technical Departments)",
@@ -16707,7 +16722,8 @@
         "text": "4 working days total; the Charter separately shows 1 day and 4 minutes of active handling/implementation"
       },
       "public_notes": [
-        "Full settlement of the outstanding balance is required before disconnection."
+        "Full settlement of the outstanding balance is required before disconnection.",
+        "This Charter (March 2025) describes a service run jointly with PrimeWater (PW-CSF). Punto Central Luzon and GMA Regional TV reported in November 2025 that the City suspended PrimeWater's business permit on November 17, 2025 and asked CSFWD to take over, and that PrimeWater said its agreement with CSFWD remained in effect. No newer CSFWD Charter was found as of January 2, 2027. Confirm the counter, fees and requirements with CSFWD first."
       ],
       "requirements": [
         {
@@ -17605,8 +17621,8 @@
         "phone": "(045) 649-8540"
       },
       "office_hours": {
-        "schedule": "Published City Treasurer's Office institutional hours only",
-        "scope": "No specific published hours beyond the general City Hall office schedule were verified for this batch."
+        "schedule": "8:00 a.m.-7:00 p.m., Monday-Thursday",
+        "scope": "Published City Treasurer's Office institutional page hours only"
       },
       "online_channels": [],
       "processing_time": {
@@ -17704,8 +17720,8 @@
         "phone": "(045) 649-8540"
       },
       "office_hours": {
-        "schedule": "Published City Treasurer's Office institutional hours only",
-        "scope": "No specific published hours beyond the general City Hall office schedule were verified for this batch."
+        "schedule": "8:00 a.m.-7:00 p.m., Monday-Thursday",
+        "scope": "Published City Treasurer's Office institutional page hours only"
       },
       "online_channels": [],
       "processing_time": {
@@ -17807,8 +17823,8 @@
         "phone": "(045) 649-8540"
       },
       "office_hours": {
-        "schedule": "Published City Treasurer's Office institutional hours only",
-        "scope": "No specific published hours beyond the general City Hall office schedule were verified for this batch."
+        "schedule": "8:00 a.m.-7:00 p.m., Monday-Thursday",
+        "scope": "Published City Treasurer's Office institutional page hours only"
       },
       "online_channels": [],
       "processing_time": {

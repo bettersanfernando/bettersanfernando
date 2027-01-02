@@ -44,10 +44,16 @@ export function projectSeoTitle(
       candidate.project_name === project.project_name
   );
   if (twins.length === 0) return inCity(name, t);
-  const detail =
-    project.contractor && twins.some(twin => twin.year === project.year)
-      ? `${project.year}, ${project.contractor}`
-      : project.year;
+  const sameYear = twins.filter(twin => twin.year === project.year);
+  const detail = [
+    project.year,
+    sameYear.length > 0 && project.contractor,
+    // Same name, year and contractor: only the contract number tells them apart.
+    sameYear.some(twin => twin.contractor === project.contractor) &&
+      project.identifiers.contract_number,
+  ]
+    .filter(Boolean)
+    .join(', ');
   return inCity(`${name} (${detail})`, t);
 }
 

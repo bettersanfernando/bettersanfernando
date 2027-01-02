@@ -29,8 +29,8 @@ assert.deepEqual(
 );
 
 const expectedRecordCounts = {
-  projects: 326,
-  'project-evidence': 646,
+  projects: 425,
+  'project-evidence': 824,
   'project-cost-utilization': 298,
   population: 35,
   geography: 36,

@@ -128,8 +128,8 @@ if (barangays) {
 let projectIds = new Set();
 if (projects) {
   const list = projects.projects ?? [];
-  if (list.length !== 326) {
-    fail(`Expected 326 projects, got ${list.length}`);
+  if (list.length !== 425) {
+    fail(`Expected 425 projects, got ${list.length}`);
   }
   for (const p of list) {
     if (projectIds.has(p.id)) {
@@ -141,8 +141,8 @@ if (projects) {
 
 if (evidence) {
   const list = evidence.evidence ?? [];
-  if (list.length !== 646) {
-    fail(`Expected 646 evidence records, got ${list.length}`);
+  if (list.length !== 824) {
+    fail(`Expected 824 evidence records, got ${list.length}`);
   }
   for (const e of list) {
     if (!projectIds.has(e.project_id)) {
