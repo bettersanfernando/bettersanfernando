@@ -49,9 +49,12 @@ const SOLO_CIRCUMSTANCES: readonly Concept[] = (
       'unmarried|unwed|not married|never married|hindi kasal|di kasal|hindi kami kasal|hindi po kami kasal|hindi pa kami kasal',
     ],
     ['pregnant-woman', 'pregnant|pregnancy|buntis|nagbubuntis'],
-    ['overseas-filipino-worker-low-semi-skilled', 'ofw'],
+    ['overseas-filipino-worker-low-semi-skilled', 'ofw|ofws'],
     ['legal-or-de-facto-separation', 'separated|separation|hiwalay'],
-    ['spouse-abandonment', 'abandoned|abandonment|iniwan|left me'],
+    [
+      'spouse-abandonment',
+      'abandoned|abandonment|iniwan|iniwanan|left me|left us',
+    ],
     ['rape-victim', 'rape|raped|ginahasa'],
     [
       'person-deprived-of-liberty',
@@ -59,7 +62,7 @@ const SOLO_CIRCUMSTANCES: readonly Concept[] = (
     ],
     [
       'legal-guardian-adoptive-or-foster-parent',
-      'guardian|adoptive|adopted|adoption|foster|ampon',
+      'guardian|guardians|adoptive|adopted|adoption|foster|ampon',
     ],
     [
       'nullity-or-annulment-of-marriage',
@@ -67,7 +70,7 @@ const SOLO_CIRCUMSTANCES: readonly Concept[] = (
     ],
     [
       'relative-within-the-fourth-civil-degree',
-      'relative|kamag anak|tita|tito|lola|lolo|aunt|uncle|grandparent|grandmother',
+      'relative|relatives|kamag anak|tita|tito|lola|lolo|aunt|uncle|grandparent|grandmother',
     ],
     [
       'spouse-incapacitated-due-to-physical-or-mental-condition',

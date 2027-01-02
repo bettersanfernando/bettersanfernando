@@ -470,6 +470,12 @@ test('a named solo parent circumstance brings its own requirements', () => {
     ['solo parent, patay na asawa ko', 'death-of-spouse'],
     ['solo parent asawa ko nakabilanggo', 'person-deprived-of-liberty'],
     ['solo parent adoption requirements', 'legal-guardian'],
+    ['solo parent ID for widows', 'death-of-spouse'],
+    ['solo parent ID for guardians', 'legal-guardian'],
+    ['solo parent benefits for relatives', 'fourth-civil-degree'],
+    ['solo parent ofws', 'overseas-filipino-worker'],
+    ['solo parent, hindi pa kami kasal', 'unmarried-father-or-mother'],
+    ['solo parent, my husband left us', 'spouse-abandonment'],
   ];
   for (const [question, circumstance] of cases) {
     const { records, primary } = retrieve(question);
