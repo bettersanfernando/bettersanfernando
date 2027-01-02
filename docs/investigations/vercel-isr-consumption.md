@@ -189,3 +189,52 @@ unmodified `main` (`a216d40`) — not regressions:
 
 Everything else passes, including `crawl-discovery` and the updated
 `static-locales`.
+
+## 2027-01-02 follow-up
+
+Read from the Hobby dashboard (rolling 30 days, 2026-12-03 to 2027-01-02),
+the project's ISR and Firewall pages, and local production builds.
+
+### Measured
+
+- ISR Reads: 687K of 1M for the team, 627,750 of them this project. Fast
+  Origin Transfer: 5.88 GB of 10 GB (5.11 GB this project). ISR Writes 721.
+- Most days used 9K to 37K read units. 2027-01-02 used about 92K.
+- In the 12 hours to 17:33 PHT on that day, 93K units were read. The project
+  and service routes show every page in both languages (850 and 376 unique
+  paths).
+- Four full-sitemap checks were run against production that day, each right
+  after a deployment had emptied the ISR cache. They account for about 5.6K of
+  11.8K requests in 24 hours, and an estimated 80K of the 93K units.
+- **Unit basis (resolves the December question).** Project pages averaged
+  about 14 units a read. The HTML is 120 KB uncompressed (15 units of 8 KB)
+  and 17 KB gzipped (3 units), so reads are metered close to uncompressed
+  size. Vercel's documentation does not say which. Origin transfer follows the
+  same daily shape.
+- Other large clients in 24 hours: Meta (1.2K requests, about 870 of them
+  `meta-webindexer`), Microsoft (874, including bingbot and OAI-SearchBot) and
+  Amazon (962).
+
+### Change
+
+The not-found screen was serialized into the payload of every page, because
+Next.js ships the not-found boundary with each one. Its markup now lives in
+`src/components/layout/NotFoundView.tsx`, a client component.
+
+| Page (EN)      | HTML bytes        | RSC bytes         |
+| -------------- | ----------------- | ----------------- |
+| Home           | 284,556 → 277,273 | 132,567 → 125,995 |
+| Project detail | 122,815 → 115,575 | 48,439 → 41,867   |
+| Service detail | 114,853 → 107,613 | 44,686 → 38,114   |
+| Office detail  | 90,496 → 83,213   | 31,806 → 25,234   |
+
+Next.js now inlines the small `[locale]` layout segment into each page
+segment, so a prefetched route has two segment files instead of three. Each
+page loads one more script (about 1 KB gzipped). The effect on production
+reads is estimated at about 6% and has not been measured.
+
+### Not changed
+
+- Crawler rules. Blocking `meta-webindexer` would reduce traffic but removes
+  the site from an AI answer index.
+- Homepage markup. Its size is ordinary section markup, not a stray data blob.
