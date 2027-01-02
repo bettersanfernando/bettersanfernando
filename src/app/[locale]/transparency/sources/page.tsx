@@ -28,7 +28,7 @@ export async function generateMetadata() {
   });
 }
 
-// UI-only presentation grouping for the 12 published domains
+// UI-only presentation grouping for the 13 published domains
 const DOMAIN_GROUPS = (t: PageT) =>
   [
     {
@@ -66,7 +66,12 @@ const DOMAIN_GROUPS = (t: PageT) =>
       description: t(
         'City finances, statutory Full Disclosure reports, and general official documents.'
       ),
-      domainIds: ['finance', 'full-disclosure', 'official-documents'],
+      domainIds: [
+        'finance',
+        'full-disclosure',
+        'official-documents',
+        'national-budget-fy2027',
+      ],
     },
   ] as const;
 
