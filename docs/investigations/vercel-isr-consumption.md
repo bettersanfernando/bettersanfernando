@@ -197,8 +197,8 @@ the project's ISR and Firewall pages, and local production builds.
 
 ### Measured
 
-- ISR Reads: 687K of 1M for the team, 627,750 of them this project. Fast
-  Origin Transfer: 5.88 GB of 10 GB (5.11 GB this project). ISR Writes 721.
+- This project used 627,750 ISR read units and 5.11 GB of Fast Origin
+  Transfer.
 - Most days used 9K to 37K read units. 2027-01-02 used about 92K.
 - In the 12 hours to 17:33 PHT on that day, 93K units were read. The project
   and service routes show every page in both languages (850 and 376 unique
