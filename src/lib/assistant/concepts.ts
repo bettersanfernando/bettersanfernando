@@ -17,6 +17,19 @@ export type Concept = Readonly<{
 const PWD =
   'service:issuance-of-person-with-disability-identification-card-and-purchase-booklets-';
 
+const PWD_TRANSFER_TERMS = [
+  'transfer pwd',
+  'transferred pwd',
+  'moving pwd',
+  'moved pwd',
+  'lipat pwd',
+  'ilipat pwd',
+  'lumipat pwd',
+  'lilipat pwd',
+];
+const PWD_TRANSFER_OUT =
+  'service:issuance-of-certificate-of-transfer-pwd-id-records';
+
 export const CONCEPTS: readonly Concept[] = [
   {
     id: 'police-clearance',
@@ -136,13 +149,17 @@ export const CONCEPTS: readonly Concept[] = [
   },
   {
     id: 'pwd-transfer',
-    terms: ['transfer pwd', 'lipat pwd', 'ilipat pwd'],
+    terms: PWD_TRANSFER_TERMS,
+    records: [PWD_TRANSFER_OUT],
+    note: 'Issuance of Certificate of Transfer is for moving out of the City. The Issuance of PWD Identification Card for Transferred Registrants is the current Charter procedure for moving in. Acceptance of Certificate of Transfer comes from the older 2nd Edition only.',
+  },
+  {
+    id: 'pwd-transfer-in',
+    terms: PWD_TRANSFER_TERMS,
     records: [
-      'service:issuance-of-certificate-of-transfer-pwd-id-records',
       'service:issuance-of-pwd-identification-card-for-transferred-registrants-pwd-id-records',
       'service:acceptance-of-certificate-of-transfer-pwd-id-records',
     ],
-    note: 'Issuance of Certificate of Transfer is for moving out of the City. The Issuance of PWD Identification Card for Transferred Registrants is the current Charter procedure for moving in. Acceptance of Certificate of Transfer comes from the older 2nd Edition only.',
   },
   {
     id: 'pwd-lost',
@@ -174,6 +191,7 @@ export const CONCEPTS: readonly Concept[] = [
       `${PWD}for-new-applicants`,
       `${PWD}for-renewal`,
       `${PWD}replace-lost-or-stolen-id`,
+      PWD_TRANSFER_OUT,
     ],
     note: 'New, renewal and lost-card PWD ID applications are separate services.',
   },

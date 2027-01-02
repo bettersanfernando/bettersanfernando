@@ -314,11 +314,23 @@ test('finds the services that are new in the 3rd Edition Charter', () => {
   }
   const ids = (question: string) =>
     retrieve(question).records.map(record => record.id);
-  assert.ok(
-    ids('lipat ng PWD ID papuntang San Fernando').includes(
-      'service:issuance-of-pwd-identification-card-for-transferred-registrants-pwd-id-records'
-    )
-  );
+  // Moving in and moving out are separate services, so the model needs both in
+  // full, and not the new-applicant procedure.
+  for (const question of [
+    'lipat ng PWD ID papuntang San Fernando',
+    'I have a PWD ID from Angeles City and I am moving to San Fernando',
+    'Is a secondary ID enough for the PWD ID transfer?',
+  ]) {
+    const found = retrieve(question);
+    assert.deepEqual(
+      found.records.slice(0, found.primary).map(record => record.id),
+      [
+        'service:issuance-of-certificate-of-transfer-pwd-id-records',
+        'service:issuance-of-pwd-identification-card-for-transferred-registrants-pwd-id-records',
+      ],
+      question
+    );
+  }
   assert.ok(
     ids('libreng gamot').includes(
       'service:availment-of-medicines-philhealth-gamot-medicines'
@@ -498,6 +510,15 @@ test('language follows the question', () => {
     'taglish'
   );
   assert.equal(detectLanguage('cedula', 'fil'), 'fil');
+  // "San" in a place name is not the Filipino "san" (where).
+  assert.equal(
+    detectLanguage(
+      'I am moving from San Jose to San Fernando. How do I get a PWD ID?'
+    ),
+    'en'
+  );
+  assert.equal(detectLanguage('population of San Fernando'), 'en');
+  assert.equal(detectLanguage('san po ang city hall ng San Fernando'), 'fil');
 });
 
 test('profanity: catches disguised forms, spares ordinary words', () => {
