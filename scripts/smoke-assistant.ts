@@ -258,6 +258,65 @@ test('a finance period that is not published is named as missing', () => {
   );
 });
 
+test('general fund questions use the year asked', () => {
+  const found = retrieve('how much is in the general fund 2026');
+  assert.equal(
+    found.records[0]?.id,
+    'finance:finance-report-cash-flow-2026-q2'
+  );
+  assert.match(
+    retrieve('general fund 2010').notes.join(' '),
+    /No such report for 2010/
+  );
+});
+
+test('uses the records verified against the 2026 3rd Edition Charter', () => {
+  const text = (question: string) => retrieve(question).records[0]?.text ?? '';
+  assert.match(text('latest citizens charter edition'), /2026, 3rd Edition/);
+  assert.match(
+    text('how long does a complaint to the city administrator take'),
+    /7 days total/
+  );
+  assert.match(
+    text('where is the animal bite center'),
+    /Old Heroes Hall Building/
+  );
+  assert.match(
+    text('GIS assistive device general intake sheet'),
+    /but not in the 3rd Edition/
+  );
+  assert.equal(
+    retrieve('transfer PWD ID to another city').records[0]?.id,
+    'service:issuance-of-certificate-of-transfer-pwd-id-records'
+  );
+});
+
+test('project amounts keep their kind, and the two school bids are not added', () => {
+  const school =
+    retrieve('Pampanga High School 20 classroom building budget').records[0]
+      ?.text ?? '';
+  assert.match(school, /Approved budget for the contract: PHP 63,080,000/);
+  assert.doesNotMatch(school, /126,310,753|63,230,753/);
+  const health =
+    retrieve('Super Health Center extension contract amount').records[0]
+      ?.text ?? '';
+  assert.match(health, /Contract amount: PHP 19,981,410\.24/);
+  const canal =
+    getAssistantRecord('project:proj-2026-panipuan-canal')?.text ?? '';
+  assert.match(canal, /Winning bid: PHP 2,987,474\.31/);
+  assert.doesNotMatch(canal, /Contract amount/);
+});
+
+test('an unpublished ordinance number is not swapped for another', () => {
+  const missing = retrieve('ordinance 2025-008');
+  assert.match(missing.notes.join(' '), /No record numbered 2025-008/);
+  assert.ok(missing.records.every(record => !/^ordinance:/.test(record.id)));
+  assert.equal(
+    retrieve('ordinance 2017-033').records[0]?.id,
+    'ordinance:ord-2017-033'
+  );
+});
+
 test('finance follow-ups keep the report and change the period', () => {
   const previous = {
     question: 'special education fund q3 2026',

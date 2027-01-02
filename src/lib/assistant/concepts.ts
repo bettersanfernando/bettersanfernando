@@ -130,6 +130,15 @@ export const CONCEPTS: readonly Concept[] = [
     ],
   },
   {
+    id: 'pwd-transfer',
+    terms: ['transfer pwd', 'lipat pwd', 'ilipat pwd'],
+    records: [
+      'service:issuance-of-certificate-of-transfer-pwd-id-records',
+      'service:acceptance-of-certificate-of-transfer-pwd-id-records',
+    ],
+    note: 'One service is for moving out of the City and the other is for moving in.',
+  },
+  {
     id: 'pwd-lost',
     terms: [
       'lost pwd',

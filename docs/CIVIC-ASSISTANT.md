@@ -15,6 +15,9 @@ English, Filipino, or Taglish, using only records published on this site.
 4. `retrieve.ts` finds records using `concepts.ts` (how residents phrase
    things), barangay names, project filters, and the site search index. If
    nothing matches, the reply says so and links to search.
+   A question about a fund gets the report for the period asked, and the record
+   states its dates. If that period, or an ordinance number, is not published,
+   the reply says so first instead of passing off another one.
 5. `prompt.ts` sends those records and the question to Workers AI.
 6. `verify.ts` checks each line before it is sent, against the record it cites.
    A sentence with an amount, phone, duration, date, time, weekday, email, or
@@ -96,6 +99,8 @@ browser tab's session storage until the tab closes or the resident starts over.
 
 - The verifier can miss a figure given the wrong meaning within one record, such
   as a tax rate called the total fee, and it cannot check claims without figures.
+- Finance records say that pesos are assumed when a report names no currency.
+  Quarterly reports are running totals, so a single quarter cannot be answered.
 - Word lists and patterns miss new phrasing. They are a first filter; the model
   has no tools, secrets, or write access to misuse.
 - Crisis numbers in `replies.ts` are not part of the civic export. They match a

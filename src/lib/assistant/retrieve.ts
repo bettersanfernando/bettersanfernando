@@ -114,7 +114,8 @@ function findFinanceReports(
   );
   const named =
     FINANCE_TYPES.find(([pattern]) => pattern.test(text))?.[1] ??
-    (isBudget ? 'annual_budget' : undefined);
+    (isBudget ? 'annual_budget' : undefined) ??
+    (/\bgeneral fund\b/.test(text) ? 'general_fund' : undefined);
   // "how about Q2?" after a finance answer asks about the same kind of report.
   const followed =
     !named && years.length + quarters.length > 0 ? earlier : undefined;
@@ -369,9 +370,17 @@ export function retrieve(
 
   const asksLegislation = LEGISLATION_WORDS.test(text);
   if (asksLegislation) {
-    findByKeywords(subject, /^(ordinance|resolution|executive-order):/)
-      .slice(0, 3)
-      .forEach(id => primary.add(id));
+    const number = /\b(?:19|20)\d\d-\d{2,3}\b/.exec(message)?.[0];
+    const found = findByKeywords(
+      subject,
+      /^(ordinance|resolution|executive-order):/
+    ).filter(id => !number || id.includes(number));
+    found.slice(0, 3).forEach(id => primary.add(id));
+    if (number && found.length === 0) {
+      notes.push(
+        `No record numbered ${number} is published here. Say that first. Do not describe a different ordinance, resolution or order as that one.`
+      );
+    }
     if (primary.size === 0) primary.add('page:/legislation');
   }
   const barangayWords = barangays.flatMap(barangay => words(barangay.name));
