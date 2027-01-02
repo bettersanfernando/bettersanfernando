@@ -7,18 +7,18 @@ const first = getProcurementStatistics();
 const second = getProcurementStatistics();
 
 assert.deepEqual(first, second, 'procurement statistics must be deterministic');
-assert.equal(first.projects.total, 326);
-assert.equal(first.evidence.total, 646);
+assert.equal(first.projects.total, 425);
+assert.equal(first.evidence.total, 824);
 assert.deepEqual(first.projects.lifecycle, [
-  { key: 'PLANNED', count: 2, denominator: 326, percentage: 0.6 },
-  { key: 'PROCUREMENT', count: 24, denominator: 326, percentage: 7.4 },
-  { key: 'AWARDED', count: 226, denominator: 326, percentage: 69.3 },
-  { key: 'CONTRACTED', count: 33, denominator: 326, percentage: 10.1 },
+  { key: 'PLANNED', count: 1, denominator: 425, percentage: 0.2 },
+  { key: 'PROCUREMENT', count: 36, denominator: 425, percentage: 8.5 },
+  { key: 'AWARDED', count: 241, denominator: 425, percentage: 56.7 },
+  { key: 'CONTRACTED', count: 106, denominator: 425, percentage: 24.9 },
   {
     key: 'IMPLEMENTATION_REPORTED',
     count: 41,
-    denominator: 326,
-    percentage: 12.6,
+    denominator: 425,
+    percentage: 9.6,
   },
 ]);
 assert.equal(
@@ -30,10 +30,10 @@ assert.deepEqual(
     first.projects.fieldCoverage.map(item => [item.key, item.count])
   ),
   {
-    approvedBudgetAbc: 286,
-    winningBidAmount: 250,
-    contractAmount: 37,
-    contractNumber: 35,
+    approvedBudgetAbc: 386,
+    winningBidAmount: 309,
+    contractAmount: 111,
+    contractNumber: 108,
   }
 );
 assert.ok(
@@ -41,17 +41,17 @@ assert.ok(
     item => item.denominator === first.projects.total
   )
 );
-assert.equal(first.bidResults.total, 239);
-assert.equal(first.bidResults.projectsRepresented, 239);
+assert.equal(first.bidResults.total, 253);
+assert.equal(first.bidResults.projectsRepresented, 253);
 assert.deepEqual(
   Object.fromEntries(
     first.bidResults.fieldCoverage.map(item => [item.key, item.count])
   ),
   {
-    approvedBudgetAbc: 231,
-    winningBidAmount: 238,
-    winningBidder: 238,
-    attachment: 239,
+    approvedBudgetAbc: 245,
+    winningBidAmount: 252,
+    winningBidder: 252,
+    attachment: 253,
   }
 );
 assert.ok(
@@ -67,10 +67,10 @@ assert.equal(
   first.bidResults.total
 );
 assert.equal(first.bidResults.unknownDocumentDate, 14);
-assert.equal(first.awardsAndContracts.awarded, 226);
-assert.equal(first.awardsAndContracts.contracted, 33);
-assert.equal(first.awardsAndContracts.withContractAmount, 37);
-assert.equal(first.awardsAndContracts.withContractNumber, 35);
+assert.equal(first.awardsAndContracts.awarded, 241);
+assert.equal(first.awardsAndContracts.contracted, 106);
+assert.equal(first.awardsAndContracts.withContractAmount, 111);
+assert.equal(first.awardsAndContracts.withContractNumber, 108);
 
 const pageSource = readNextRoute('/statistics/procurement');
 for (const privateField of [

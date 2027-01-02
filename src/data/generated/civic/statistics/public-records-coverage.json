@@ -127,7 +127,7 @@
     {
       "availability_status": "available",
       "canonical_route": "/projects",
-      "count": 326,
+      "count": 425,
       "count_basis": "published_item_level",
       "coverage_note": "Published project records only; this is not every project undertaken by the City.",
       "metadata_granularity": "record_level",
@@ -152,7 +152,7 @@
     {
       "availability_status": "available",
       "canonical_route": "/projects/sources",
-      "count": 646,
+      "count": 824,
       "count_basis": "published_evidence_records",
       "coverage_note": "Evidence records support projects and are not additional projects or necessarily unique source documents.",
       "metadata_granularity": "evidence_record_level",
@@ -177,7 +177,7 @@
     {
       "availability_status": "available",
       "canonical_route": "/services",
-      "count": 177,
+      "count": 188,
       "count_basis": "derived_records",
       "coverage_note": "Resident-facing service records are derived from Citizen's Charter documents; they are not documents themselves.",
       "metadata_granularity": "derived_record_level",

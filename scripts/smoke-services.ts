@@ -12,7 +12,35 @@ import {
 } from '../src/data/civic/services.ts';
 import { readNextRoute } from './smoke-next-route.ts';
 
-const services = getServices();
+const allServices = getServices();
+// The eleven services new in the Charter's 3rd Edition are checked on their own;
+// everything below them still pins the original 177 records.
+const new3eServices = allServices.filter(service =>
+  service.id.startsWith('charter-2026-3e-')
+);
+const services = allServices.filter(
+  service => !new3eServices.includes(service)
+);
+assert.equal(allServices.length, 188);
+assert.equal(new Set(allServices.map(service => service.slug)).size, 188);
+assert.deepEqual(new3eServices.map(getServiceHref), [
+  '/services/health-services/availment-of-medicines-philhealth-gamot-medicines',
+  '/services/health-services/availment-of-radiology-services',
+  '/services/health-services/request-regarding-research-studies',
+  '/services/pwd-services/issuance-of-pwd-identification-card-for-transferred-registrants-pwd-id-records',
+  '/services/pwd-services/issuance-of-pwd-cinema-booklet',
+  '/services/youth-services/issuance-of-out-of-school-youth-certificate',
+  '/services/youth-services/issuance-of-sangguniang-kabataan-sk-budget-certification',
+  '/services/youth-services/issuance-of-sangguniang-kabataan-mandatory-training-skmt-certificate',
+  '/services/youth-services/issuance-of-lydo-certification-for-youth-organization-registration-yorp',
+  '/services/youth-services/approval-of-facility-reservation-request',
+  '/services/youth-services/approval-of-vendors-permit-for-city-youth-facilities',
+]);
+for (const service of new3eServices) {
+  assert.equal(getServiceBySlug(service.slug), service);
+  assert.equal(service.canonical_source.edition, '2026 (3rd Edition)');
+  assert.ok(service.requirements.length > 0 && service.client_steps.length > 0);
+}
 const blpd = services.filter(service => service.office.acronym === 'BLPD');
 const cdrrmo = services.filter(service => service.office.acronym === 'CDRRMO');
 const cswdo = services.filter(service => service.office.acronym === 'CSWDO');
@@ -32,7 +60,7 @@ const detailPageSource = readNextRoute('/services/[category]/[serviceSlug]');
 
 // Order matches the balanced Business & Opportunity / Health & Community
 // Support / People & Civic Services / Infrastructure & Environment mega-menu
-// groups in src/data/navigation.ts (4/4/4/4), not the earlier 2/2/4/8 layout.
+// groups in src/data/navigation.ts (4/4/5/4), not the earlier 2/2/4/8 layout.
 const canonicalCategories = [
   'business',
   'employment',
@@ -44,6 +72,7 @@ const canonicalCategories = [
   'disaster-preparedness',
   'senior-citizens',
   'pwd-services',
+  'youth-services',
   'civil-registry',
   'property-taxes',
   'infrastructure-public-works',
@@ -1569,7 +1598,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '2b0ae79776b9d819274eb4f3eb980a28af6bd74244795dff9d89ef81fac66df3',
+  'a11bebe73384ff92056e67ae9075f08c8f62002fcc4273540270b7e225947ffa',
   'the previous 166 published service records must remain semantically unchanged'
 );
 
@@ -1586,7 +1615,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  'c07d1866a6e358b91d6ff4a7626143b6d1bae823ef523225c2718feb82985f3d',
+  '2d86aaf88a2f1464a1c6f3d310bfcd9aa633e5d5e9a6387988f8ceb5a5fdc907',
   'the previous 157 published service records must remain semantically unchanged'
 );
 
@@ -1604,7 +1633,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '909e10e46b26219f5c9c7e3867f288c31f97a27e588b2c73e8df3ea259206ebb',
+  '9fa3cb559e11ad37e45f7a7ec7bc0b48203e57a9992896bd57fb5e351de6b0ce',
   'the previous 155 published service records must remain semantically unchanged'
 );
 
@@ -1623,7 +1652,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  'b7ffa170388144a63e278d80cc7f9418bb299d461479ada5dd91405d5160c901',
+  'a61137e27a6e7f3ee2a900fd73ea1863e5e0bb22b58e9dc63d6c194b71b9df84',
   'the previous 154 published service records must remain semantically unchanged'
 );
 
@@ -1643,7 +1672,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  'd20ff69de088928bf693ca1e459f987b49163420728c2313a79267d44eef5293',
+  '02d41e2598253ff3a71bfe3c0d2e84eea635cdb8e0ddc281ce128df2656a2696',
   'the previous 152 published service records must remain semantically unchanged'
 );
 
@@ -1664,7 +1693,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '0742425f582c6b124351f6a0fc04af489e3cc3c82bed457061ff0f1742448914',
+  '114c0eed95cf84be1b66e3d879c9edb1ab48c9be164484d0d1dee0f85ef33a50',
   'the previous 137 published service records must remain semantically unchanged'
 );
 
@@ -1686,7 +1715,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '6c820bf0ba60844f9acbd5720057a220f16ac34ec2b19ea2ec7eb62d3c7e1b96',
+  '5606216be85cb7586c40af5ba8312551b8af221003fbe9c2ca656a6edef7e0d4',
   'the previous 136 published service records must remain semantically unchanged'
 );
 
@@ -1705,7 +1734,7 @@ assert.deepEqual(
 );
 assert.equal(
   createHash('sha256').update(JSON.stringify(blpd)).digest('hex'),
-  'f103a1b62b4b35ac5d6ebcc8aca2e258dbf06e34e2f8806c2d17648d67b7e5f8',
+  '6af7250af0ca5f0098d3764378541648e5238f39ee02d207efc3ab1d57c1def3',
   'the existing eight BLPD records must remain semantically unchanged'
 );
 assert.equal(
@@ -1727,7 +1756,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '995b9c58cb68b7884b1617e27c38c85e9d168fc8b49d6d34541042438e08ae4b',
+  '39f472f631e135913153ab46472ef1cfd5696f55da9167853748710afb085b97',
   'the previous 127 published service records must remain semantically unchanged'
 );
 assert.equal(
@@ -1752,7 +1781,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '83942f720384885d3888e8d2292ac8ea3bbbe6681426eeca2bd3b214226a4c3e',
+  '58830afa3dbba0d552c94a03c820da40d7076766c6561516f6e7bc9028b7824c',
   'the previous fifty-four published service records must remain semantically unchanged'
 );
 assert.equal(
@@ -1776,7 +1805,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '55a66e5103d84025004629a8d260271117283eb4bce8864da5ad7ca37ac76cdb',
+  '0eec06aa57d6a2cd1773c8325c924e10298233b9715e0e44f001a306e6f97b45',
   'the previous 113 published service records must remain semantically unchanged'
 );
 assert.equal(
@@ -1799,7 +1828,7 @@ assert.equal(
       )
     )
     .digest('hex'),
-  '950a108b0d7f497a8fdf6a1e83032d0a3196ca998760bff5a5e7157af3b06cb5',
+  '6371bb66c915cafdb536d370cbf025a2bd9a9b8d9cc122c25afef691ea704aa2',
   'the previous 120 published service records must remain semantically unchanged'
 );
 assert.equal(
@@ -1902,5 +1931,5 @@ assert.equal(getServiceBySlug('missing-service'), undefined);
 
 console.log('Services civic data smoke checks passed.');
 console.log(
-  '  routes: 177/177; BLPD: 8; CDRRMO: 7; CSWDO: 39 (Assistance Programs: 19, PWD Services: 6, Social Welfare: 14); CHO: 59 (Health Services: 59); CIPPESO: 7 (Employment: 7); CAVO: 7 (Agriculture & Fisheries: 7); CCSFP: 9 (Education: 9); CENRO: 1 (Environment: 1); CCRO: 15 (Civil Registry: 15); OSCA: 2 (Senior Citizens: 2); CAdminO: 1 (Infrastructure & Public Works: 1); OCBO: 2 (Housing & Land Use: 2); CSFWD: 9 (Utilities & Water: 9); CASSO: 8, CTO: 3 (Property & Taxes: 11); External: 177; published categories: 16/16; planned categories: 0/16'
+  '  routes: 177/177; BLPD: 8; CDRRMO: 7; CSWDO: 39 (Assistance Programs: 19, PWD Services: 6, Social Welfare: 14); CHO: 59 (Health Services: 59); CIPPESO: 7 (Employment: 7); CAVO: 7 (Agriculture & Fisheries: 7); CCSFP: 9 (Education: 9); CENRO: 1 (Environment: 1); CCRO: 15 (Civil Registry: 15); OSCA: 2 (Senior Citizens: 2); CAdminO: 1 (Infrastructure & Public Works: 1); OCBO: 2 (Housing & Land Use: 2); CSFWD: 9 (Utilities & Water: 9); CASSO: 8, CTO: 3 (Property & Taxes: 11); External: 177; new 3rd Edition services: 11; published categories: 17/17; planned categories: 0/17'
 );

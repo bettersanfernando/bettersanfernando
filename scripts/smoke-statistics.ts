@@ -19,19 +19,19 @@ assert.deepEqual(summary.population, {
   urbanBarangays: 34,
   ruralBarangays: 1,
 });
-assert.equal(summary.projects.total, 326);
+assert.equal(summary.projects.total, 425);
 assert.deepEqual(summary.projects.lifecycle, {
-  PLANNED: 2,
-  PROCUREMENT: 24,
-  AWARDED: 226,
-  CONTRACTED: 33,
+  PLANNED: 1,
+  PROCUREMENT: 36,
+  AWARDED: 241,
+  CONTRACTED: 106,
   IMPLEMENTATION_REPORTED: 41,
 });
-assert.equal(summary.projects.attributedToBarangay, 297);
-assert.equal(summary.projects.unattributed, 29);
-assert.equal(summary.procurement.evidence, 646);
-assert.equal(summary.procurement.bidResults, 239);
-assert.equal(summary.procurement.bidResultProjects, 239);
+assert.equal(summary.projects.attributedToBarangay, 395);
+assert.equal(summary.projects.unattributed, 30);
+assert.equal(summary.procurement.evidence, 824);
+assert.equal(summary.procurement.bidResults, 253);
+assert.equal(summary.procurement.bidResultProjects, 253);
 assert.equal(summary.government.officeRecords, 44);
 assert.equal(summary.geography.cityBoundaries, 1);
 assert.equal(summary.geography.barangayBoundaries, 35);

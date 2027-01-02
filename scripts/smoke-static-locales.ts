@@ -131,7 +131,7 @@ assert.deepEqual(
   ),
   ['/fil/:path*']
 );
-assert.equal(paths.length, 578);
+assert.equal(paths.length, 688);
 console.log(
   `Static locale smoke passed: ${paths.length * 2} public HTML paths prerendered; ${queryRoutes.length + serviceCategoryPaths.length} query-dependent families retained.`
 );

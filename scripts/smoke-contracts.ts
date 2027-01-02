@@ -16,12 +16,12 @@ const projects = getProjects();
 const records = getAwardAndContractRecords();
 const summary = getContractsSummary(records, projects.length);
 
-assert.equal(projects.length, 326);
-assert.equal(records.length, 259);
-assert.equal(summary.awarded, 226);
-assert.equal(summary.contracted, 33);
-assert.equal(summary.withContractAmount, 37);
-assert.equal(summary.withContractNumber, 35);
+assert.equal(projects.length, 425);
+assert.equal(records.length, 347);
+assert.equal(summary.awarded, 241);
+assert.equal(summary.contracted, 106);
+assert.equal(summary.withContractAmount, 111);
+assert.equal(summary.withContractNumber, 108);
 assert.ok(
   records.every(record =>
     ['AWARDED', 'CONTRACTED'].includes(record.project.lifecycle_status)
@@ -43,12 +43,12 @@ const amountWithoutContractedLifecycle = records.filter(
     hasContractAmount(record.project) &&
     record.project.lifecycle_status === 'AWARDED'
 );
-assert.equal(amountWithoutContractedLifecycle.length, 4);
+assert.equal(amountWithoutContractedLifecycle.length, 5);
 assert.equal(
   amountWithoutContractedLifecycle.filter(
     record => !hasContractNumber(record.project)
   ).length,
-  2
+  3
 );
 assert.ok(
   records
@@ -72,15 +72,15 @@ for (const sort of CONTRACT_RECORD_SORTS) {
 }
 assert.equal(
   filterAndSortContractRecords(records, { lifecycle: 'CONTRACTED' }).length,
-  33
+  106
 );
 assert.equal(
   filterAndSortContractRecords(records, { contractAmount: 'available' }).length,
-  37
+  111
 );
 assert.equal(
   filterAndSortContractRecords(records, { contractNumber: 'available' }).length,
-  35
+  108
 );
 assert.ok(
   records

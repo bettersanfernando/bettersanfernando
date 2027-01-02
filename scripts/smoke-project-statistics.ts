@@ -8,10 +8,10 @@ const projects = getProjects();
 const statistics = aggregateProjectStatistics(projects);
 
 // 1. Project counts & denominations
-assert.equal(statistics.totalProjects, 326);
-assert.equal(statistics.barangayAttribution.attributed, 297);
-assert.equal(statistics.barangayAttribution.unattributed, 29);
-assert.equal(statistics.barangayAttribution.representedBarangays, 34);
+assert.equal(statistics.totalProjects, 425);
+assert.equal(statistics.barangayAttribution.attributed, 395);
+assert.equal(statistics.barangayAttribution.unattributed, 30);
+assert.equal(statistics.barangayAttribution.representedBarangays, 35);
 assert.equal(
   statistics.barangayAttribution.attributed +
     statistics.barangayAttribution.unattributed,
@@ -23,10 +23,10 @@ assert.equal(
 assert.deepEqual(
   Object.fromEntries(statistics.lifecycle.map(item => [item.key, item.count])),
   {
-    PLANNED: 2,
-    PROCUREMENT: 24,
-    AWARDED: 226,
-    CONTRACTED: 33,
+    PLANNED: 1,
+    PROCUREMENT: 36,
+    AWARDED: 241,
+    CONTRACTED: 106,
     IMPLEMENTATION_REPORTED: 41,
   }
 );
@@ -36,7 +36,7 @@ assert.equal(
   'lifecycle counts must include every published project exactly once'
 );
 
-// 3. Project type totals reconcile with 324
+// 3. Project type totals reconcile with the project total
 assert.equal(
   statistics.projectTypes.reduce((sum, item) => sum + item.count, 0),
   statistics.totalProjects,
@@ -44,7 +44,7 @@ assert.equal(
 );
 assert.equal(statistics.projectTypes.length, 11);
 
-// 4. Project year totals reconcile with 324
+// 4. Project year totals reconcile with the project total
 assert.equal(
   statistics.years.reduce((sum, item) => sum + item.count, 0),
   statistics.totalProjects,
@@ -56,14 +56,14 @@ assert.deepEqual(
   'project years must be chronological'
 );
 
-// 5. Project category totals reconcile with 326
+// 5. Project category totals reconcile with the project total
 assert.deepEqual(
   Object.fromEntries(
     statistics.projectCategories.map(item => [item.key, item.count])
   ),
   {
-    INFRASTRUCTURE_CAPITAL: 262,
-    INFRASTRUCTURE_MAINTENANCE: 64,
+    INFRASTRUCTURE_CAPITAL: 344,
+    INFRASTRUCTURE_MAINTENANCE: 81,
   }
 );
 assert.equal(
@@ -80,9 +80,9 @@ assert.deepEqual(
     item.unavailableCount,
   ]),
   [
-    ['approved_budget_abc', 286, 40],
-    ['winning_bid_amount', 250, 76],
-    ['contract_amount', 37, 289],
+    ['approved_budget_abc', 386, 39],
+    ['winning_bid_amount', 309, 116],
+    ['contract_amount', 111, 314],
   ]
 );
 

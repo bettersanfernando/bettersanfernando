@@ -213,8 +213,8 @@ for (const source of [mapPageSource, mapViewSource, barangayMapSource]) {
 const searchDocuments = getSearchDocuments();
 assert.equal(
   searchDocuments.length,
-  1860,
-  'expected exactly 1860 search documents across services, projects, barangays, government, and public-records'
+  2250,
+  'expected exactly 2250 search documents across services, projects, barangays, government, and public-records'
 );
 assert.equal(getBarangays().length, 35, 'expected exactly 35 barangays');
 assert.equal(

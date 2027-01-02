@@ -291,6 +291,60 @@ test('uses the records verified against the 2026 3rd Edition Charter', () => {
   );
 });
 
+test('finds the services that are new in the 3rd Edition Charter', () => {
+  const cases: [string, string][] = [
+    ['PWD cinema booklet', 'issuance-of-pwd-cinema-booklet'],
+    ['saan magpa x-ray sa San Fernando', 'availment-of-radiology-services'],
+    ['how to reserve the CYDO gym', 'approval-of-facility-reservation-request'],
+    [
+      'paano magreserve ng gym ng kabataan',
+      'approval-of-facility-reservation-request',
+    ],
+    [
+      'OSY certificate requirements',
+      'issuance-of-out-of-school-youth-certificate',
+    ],
+    [
+      'SK budget certification',
+      'issuance-of-sangguniang-kabataan-sk-budget-certification',
+    ],
+  ];
+  for (const [question, slug] of cases) {
+    assert.equal(retrieve(question).records[0]?.id, `service:${slug}`);
+  }
+  const ids = (question: string) =>
+    retrieve(question).records.map(record => record.id);
+  assert.ok(
+    ids('lipat ng PWD ID papuntang San Fernando').includes(
+      'service:issuance-of-pwd-identification-card-for-transferred-registrants-pwd-id-records'
+    )
+  );
+  assert.ok(
+    ids('libreng gamot').includes(
+      'service:availment-of-medicines-philhealth-gamot-medicines'
+    )
+  );
+  assert.equal(
+    ids('lined canal Malpitic')[0],
+    'project:proj-2026-canal-malpitic-02273'
+  );
+});
+
+test('does not name a current water operator', () => {
+  for (const question of [
+    'who runs the water service PrimeWater',
+    'sino nagpapatakbo ng tubig PrimeWater o CSFWD',
+  ]) {
+    const found = retrieve(question);
+    assert.ok(found.records.length > 0, question);
+    assert.match(found.notes.join(' '), /today is not confirmed/, question);
+  }
+  assert.match(
+    getAssistantRecord('service:various-maintenance-services')?.text ?? '',
+    /Who operates this service today is not confirmed here/
+  );
+});
+
 test('project amounts keep their kind, and the two school bids are not added', () => {
   const school =
     retrieve('Pampanga High School 20 classroom building budget').records[0]

@@ -24,24 +24,24 @@ const records = resolveProjectEvidence(evidence);
 const counts = countProjectEvidenceByStage(evidence);
 
 // 1. Evidence and project integrity
-assert.equal(evidence.length, 646);
-assert.equal(projects.length, 326);
-assert.equal(counts.BID_RESULTS, 239);
+assert.equal(evidence.length, 824);
+assert.equal(projects.length, 425);
+assert.equal(counts.BID_RESULTS, 253);
 assert.equal(counts.NTA_UTILIZATION_REPORT, 229);
 assert.equal(counts.PROCUREMENT_MONITORING_REPORT, 79);
-assert.equal(counts.NOTICE_OF_AWARD, 40);
-assert.equal(counts.ITB, 52);
+assert.equal(counts.NOTICE_OF_AWARD, 114);
+assert.equal(counts.ITB, 142);
 assert.equal(counts.APP, 7);
 assert.equal(records.length, evidence.length, 'no evidence may be orphaned');
-assert.equal(new Set(evidence.map(item => item.project_id)).size, 326);
+assert.equal(new Set(evidence.map(item => item.project_id)).size, 425);
 
 // 2. Document coverage derivation
 const withAttachmentCount = evidence.filter(hasAttachment).length;
 const withoutAttachmentCount = evidence.length - withAttachmentCount;
-assert.equal(withAttachmentCount, 641);
+assert.equal(withAttachmentCount, 819);
 assert.equal(withoutAttachmentCount, 5);
 const coveragePct = ((withAttachmentCount / evidence.length) * 100).toFixed(1);
-assert.equal(coveragePct, '99.2');
+assert.equal(coveragePct, '99.4');
 
 // 3. Provenance and link validation
 for (const item of evidence) {
@@ -74,17 +74,17 @@ assert.equal(
 // 5. Filtering: Source Authority
 assert.equal(
   filterProjectEvidence(records, { authority: 'PRIMARY_OFFICIAL' }).length,
-  86
+  250
 );
 assert.equal(
   filterProjectEvidence(records, { authority: 'PRIMARY_OFFICIAL_CSFP' }).length,
-  560
+  574
 );
 
 // 6. Filtering: Document availability
 assert.equal(
   filterProjectEvidence(records, { document: 'attachment' }).length,
-  641
+  819
 );
 assert.equal(
   filterProjectEvidence(records, { document: 'page-only' }).length,
@@ -93,7 +93,7 @@ assert.equal(
 
 // 7. Filtering: Year & Undated
 assert.equal(filterProjectEvidence(records, { year: '2024' }).length, 73);
-assert.equal(filterProjectEvidence(records, { year: 'undated' }).length, 362);
+assert.equal(filterProjectEvidence(records, { year: 'undated' }).length, 452);
 
 // 8. Search query matching
 assert.equal(
@@ -139,7 +139,7 @@ for (const sortOption of [
 // 10. Pagination: 10 per page
 const PAGE_SIZE = 10;
 const totalPages = Math.ceil(records.length / PAGE_SIZE);
-assert.equal(totalPages, 65);
+assert.equal(totalPages, 83);
 const page1 = records.slice(0, PAGE_SIZE);
 assert.equal(page1.length, 10);
 

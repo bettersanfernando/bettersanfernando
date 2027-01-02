@@ -311,6 +311,7 @@ const knownRealDestinations = new Set([
   '/services/social-welfare',
   '/services/senior-citizens',
   '/services/pwd-services',
+  '/services/youth-services',
   '/services/infrastructure-public-works',
   '/services/housing-land-use',
   '/services/utilities-water',
@@ -397,8 +398,8 @@ function menuSectionHeadingKeys(menuId: string) {
 
 assert.deepEqual(
   menuSectionCounts('services'),
-  [4, 4, 4, 4],
-  'Services mega menu must be balanced 4/4/4/4'
+  [4, 4, 5, 4],
+  'Services mega menu must be balanced 4/4/5/4'
 );
 assert.deepEqual(menuSectionHeadingKeys('services'), [
   'navigation.sections.businessOpportunity',

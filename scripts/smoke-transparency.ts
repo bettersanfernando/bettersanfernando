@@ -17,11 +17,11 @@ assert.equal(
   summary.release.publishedDomains,
   inventory.publishedDomains.length
 );
-assert.equal(summary.projects.total, 326);
-assert.equal(summary.projects.evidence, 646);
-assert.equal(summary.projects.bidResults, 239);
-assert.equal(summary.projects.awarded, 226);
-assert.equal(summary.projects.contracted, 33);
+assert.equal(summary.projects.total, 425);
+assert.equal(summary.projects.evidence, 824);
+assert.equal(summary.projects.bidResults, 253);
+assert.equal(summary.projects.awarded, 241);
+assert.equal(summary.projects.contracted, 106);
 assert.equal(summary.government.officeRecords, 44);
 assert.equal(summary.legislation.executiveOrders, 13);
 assert.equal(summary.legislation.ordinances, 11);

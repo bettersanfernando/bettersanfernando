@@ -15,6 +15,7 @@ const destinationPresentation = {
   socialWelfare: ['users', 'socialWelfare'],
   seniorCitizens: ['users', 'seniorCitizens'],
   pwdServices: ['accessibility', 'pwdServices'],
+  youthServices: ['users', 'youthServices'],
   hotlines: ['phone', 'hotlines'],
   infrastructurePublicWorks: ['construction', 'infrastructurePublicWorks'],
   housingLandUse: ['building', 'housingLandUse'],
@@ -167,6 +168,11 @@ const navigationStructure = [
           {
             labelKey: 'navigation.items.pwdServices',
             href: '/services/pwd-services',
+            kind: 'real',
+          },
+          {
+            labelKey: 'navigation.items.youthServices',
+            href: '/services/youth-services',
             kind: 'real',
           },
           {

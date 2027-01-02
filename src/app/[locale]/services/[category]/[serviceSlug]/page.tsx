@@ -647,20 +647,22 @@ export default async function ServiceDetailPage({
                     >
                       {service.office_contact.phone}
                     </a>
-                    {'extensions' in service.office_contact && (
-                      <p className="mt-1 text-gray-700">
-                        {t('Extensions {{extensions}}', {
-                          extensions:
-                            service.office_contact.extensions.join(', '),
-                        })}
-                        {'extension_office_extension' in
-                          service.office_contact &&
-                          t('; Extension Office {{extension}}', {
-                            extension:
-                              service.office_contact.extension_office_extension,
+                    {'extensions' in service.office_contact &&
+                      service.office_contact.extensions && (
+                        <p className="mt-1 text-gray-700">
+                          {t('Extensions {{extensions}}', {
+                            extensions:
+                              service.office_contact.extensions.join(', '),
                           })}
-                      </p>
-                    )}
+                          {'extension_office_extension' in
+                            service.office_contact &&
+                            t('; Extension Office {{extension}}', {
+                              extension:
+                                service.office_contact
+                                  .extension_office_extension,
+                            })}
+                        </p>
+                      )}
                   </div>
                 </div>
               )}

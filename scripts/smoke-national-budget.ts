@@ -90,7 +90,7 @@ assert.ok(!/sha256|checksum|confidence|reviewer|match_/i.test(raw));
 
 // 6. Separation from local projects: no proj- linkage, no combined totals.
 assert.ok(!/proj-/.test(raw), 'no local project linkage');
-assert.equal(getProjects().length, 326, 'local project count unchanged');
+assert.equal(getProjects().length, 425, 'local project count unchanged');
 for (const key of Object.keys(metadata)) {
   assert.ok(
     !/total|combined|difference|delta|increase/i.test(key),
@@ -143,5 +143,5 @@ assert.equal(
 );
 
 console.log(
-  'National budget smoke passed: 6 verified records, held rows absent, no cross-version totals, 326 local projects unchanged.'
+  'National budget smoke passed: 6 verified records, held rows absent, no cross-version totals, 425 local projects unchanged.'
 );

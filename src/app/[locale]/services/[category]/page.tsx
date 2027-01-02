@@ -39,7 +39,7 @@ export function generateStaticParams() {
   return [...validCategories].map(category => ({ category }));
 }
 
-// Only the 16 real-category case gets real metadata — a legacy-slug or
+// Only the 17 real-category case gets real metadata — a legacy-slug or
 // unknown segment redirects/404s before this would ever matter for a real
 // response, and notFound()'s own metadata (noindex) takes over instead.
 export async function generateMetadata({

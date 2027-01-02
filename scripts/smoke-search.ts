@@ -553,10 +553,15 @@ for (const query of ['dialysis', 'hemodialysis']) {
     `"${query}" must only match the published pre-hemodialysis service`
   );
 }
-assert.equal(
-  searchCivicRecords('gamot', 'services')[0]?.id,
-  'service:charter-2026-2e-city-health-office-external-09',
-  '"gamot" must rank the medicines service first'
+assert.deepEqual(
+  searchCivicRecords('gamot', 'services')
+    .slice(0, 2)
+    .map(result => result.id),
+  [
+    'service:charter-2026-3e-city-health-office-external-10',
+    'service:charter-2026-2e-city-health-office-external-09',
+  ],
+  '"gamot" must rank the two medicines services first'
 );
 for (const query of ['super health center', 'civic health', 'infirmary']) {
   assert.ok(

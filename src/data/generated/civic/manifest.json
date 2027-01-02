@@ -72,19 +72,19 @@
       "sha256": "6406acb11d81d458b41132717e6fde39cebb5daa7b49eee4f5e7aac468e62246"
     },
     "projects/city-projects.json": {
-      "record_count": 326,
+      "record_count": 425,
       "schema_version": 1,
-      "sha256": "383955cef899a8b5e782d5b9141a4a29b2935609370d723988881fd4d81e6b96"
+      "sha256": "a6c4cd57c1dc8d1410dbfa05b3a87d78912673411549502ef1e07654aead717c"
     },
     "projects/project-cost-utilization.json": {
       "record_count": 298,
       "schema_version": 1,
-      "sha256": "648c549289262b9b639d30b3e1bd7029633a98ae757899bc702c5a71dd4c58e6"
+      "sha256": "db3b2921529d815d09165af65a0fdced69d0fa56b78af028f292285a8a49a337"
     },
     "projects/project-evidence.json": {
-      "record_count": 646,
+      "record_count": 824,
       "schema_version": 1,
-      "sha256": "b0ab40cefa5abab1d72569e7e9b9934eb76f0180a82fffe8b2ba3b08fb4d6555"
+      "sha256": "9f776515ecf318ec890396db962df8d22a9f1999d5a4bea07ff46322e098d550"
     },
     "projects/project-id-redirects.json": {
       "record_count": 21,
@@ -92,19 +92,19 @@
       "sha256": "f872c122adc3359b8f00c2d8af4de7ca9f38e63967ef13d8331209f01bf4e2e3"
     },
     "services/services.json": {
-      "record_count": 177,
+      "record_count": 188,
       "schema_version": 1,
-      "sha256": "fb49d937d7d2793a7da3db4b496e2bc68b0c83d9e38c99377744d7dc4125e0bb"
+      "sha256": "01ecef9cfe7852c2c9506628a47e07d4dee576e8ac3df1fee8d20695ab8da599"
     },
     "services/utilities-water-resources.json": {
       "record_count": 2,
       "schema_version": 1,
-      "sha256": "7ebb165b2881b3599e5c5dbd49626b7fd3a3c92a335fc023a8fc011a548fba98"
+      "sha256": "035993a5b05c1a5e036942f08ae296d8d59fd209d9a9271d4b6db9ba8968c9d6"
     },
     "statistics/public-records-coverage.json": {
       "record_count": 8,
       "schema_version": 1,
-      "sha256": "a9920c3f0e052fd42fbabcf83df54efe61264cc89e5fc70ac78b8446098ca616"
+      "sha256": "e233699a2397328033bdcb8a6be6511a9ccf185d6cf0da91b88abdb00dfa6997"
     },
     "transparency/full-disclosure.json": {
       "record_count": 12,
@@ -174,6 +174,7 @@
     "data/services/city-treasurer-property-freshness-enrichment.json",
     "data/services/city-treasurer-property-publication-review.json",
     "data/services/citizens-charter-3e-service-updates.json",
+    "data/services/citizens-charter-3e-new-services-publication-review.json",
     "data/government/hotlines-publication-review.json",
     "data/government/barangay-contacts-publication-review.json",
     "data/government/official-links-publication-review.json",
@@ -222,7 +223,7 @@
     "xlsx/**"
   ],
   "source_data_version": "v0.1.1",
-  "source_revision_sha256": "7d8219eea8c79abe9dc150af1c9b474de6babe06ea1cb3032b70ca2a7bd1554d",
+  "source_revision_sha256": "51142870dbb2ce861e3e6bbc96bbf1a634292753bb8b605b6ac8213f5e9dc57f",
   "sources": [
     {
       "applies_to": [

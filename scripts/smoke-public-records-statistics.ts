@@ -21,13 +21,13 @@ const units = new Set(metrics.map(metric => metric.unit_label));
 assert.ok(units.size > 1, 'metrics must use more than one distinct unit');
 
 const projectMetric = metrics.find(metric => metric.record_type === 'project');
-assert.equal(projectMetric?.count, 326);
+assert.equal(projectMetric?.count, 425);
 const evidenceMetric = metrics.find(
   metric => metric.record_type === 'project_evidence'
 );
-assert.equal(evidenceMetric?.count, 646);
+assert.equal(evidenceMetric?.count, 824);
 const servicesMetric = metrics.find(metric => metric.record_type === 'service');
-assert.equal(servicesMetric?.count, 177);
+assert.equal(servicesMetric?.count, 188);
 const fullDisclosureMetric = metrics.find(
   metric => metric.record_type === 'full_disclosure_document'
 );

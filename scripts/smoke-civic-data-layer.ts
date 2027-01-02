@@ -39,15 +39,15 @@ function assert(condition: boolean, message: string): void {
 
 const projects = getProjects();
 assert(
-  projects.length === 326,
-  `expected 326 projects, got ${projects.length}`
+  projects.length === 425,
+  `expected 425 projects, got ${projects.length}`
 );
 
 const projectIds = new Set(projects.map(p => p.id));
 assert(projectIds.size === projects.length, 'duplicate project IDs found');
 assert(
   projects.every(project => getProjectById(project.id) === project),
-  'all 326 canonical project detail IDs must resolve'
+  'all 425 canonical project detail IDs must resolve'
 );
 
 const implementationReported = projects.filter(
@@ -95,8 +95,8 @@ assert(
 
 const evidence = getAllProjectEvidence();
 assert(
-  evidence.length === 646,
-  `expected 646 evidence records, got ${evidence.length}`
+  evidence.length === 824,
+  `expected 824 evidence records, got ${evidence.length}`
 );
 assert(
   evidence.filter(e => e.stage === 'NTA_UTILIZATION_REPORT').length === 229,
@@ -115,8 +115,8 @@ assert(
 
 const bidResults = evidence.filter(e => e.stage === 'BID_RESULTS');
 assert(
-  bidResults.length === 239,
-  `expected 239 BID_RESULTS evidence records, got ${bidResults.length}`
+  bidResults.length === 253,
+  `expected 253 BID_RESULTS evidence records, got ${bidResults.length}`
 );
 
 const bidResultsWithoutSource = bidResults.filter(

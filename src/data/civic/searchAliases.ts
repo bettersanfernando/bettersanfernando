@@ -187,6 +187,13 @@ const ALIAS_TABLE: Readonly<Record<string, readonly string[]>> = {
     'lisensya sa negosyo',
   ],
   'availment-of-medicines': ['gamot'],
+  'availment-of-medicines-philhealth-gamot-medicines': [
+    'gamot',
+    'yakap',
+    'upsc',
+  ],
+  'availment-of-radiology-services': ['xray', 'x-ray', 'ultrasound'],
+  'issuance-of-out-of-school-youth-certificate': ['osy'],
   'receiving-of-emergency-call': ['baha', 'albug', 'flood', 'emerhensiya'],
   'response-for-emergency-call': [
     'baha',
@@ -371,6 +378,12 @@ const ALIAS_TABLE: Readonly<Record<string, readonly string[]>> = {
     'pwd id',
     'disability services',
     'serbisyo para sa pwd',
+  ],
+  'youth-services': [
+    'youth development',
+    'sangguniang kabataan',
+    'kabataan',
+    'cydo',
   ],
   'senior-citizens': [
     'senior citizen',

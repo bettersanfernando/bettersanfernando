@@ -37,7 +37,7 @@ import { unshout } from '../../../lib/detailTitles';
 // without duplicating this ~300-line view. Rendered by
 // src/app/services/[category]/page.tsx (a Server Component, since it
 // also needs permanentRedirect()/notFound()) for a category segment that
-// matched one of the 16 real PublishedServiceCategory values.
+// matched one of the 17 real PublishedServiceCategory values.
 
 const utilitiesWaterResources = getUtilitiesWaterResources();
 const services = getServices();
@@ -70,7 +70,11 @@ function categoryIntro(
       );
     case 'pwd-services':
       return t(
-        'A reviewed subset of PWD identification and registration services currently published from the City Social Welfare and Development Office.'
+        'A reviewed subset of PWD identification, registration, and cinema-booklet services currently published from the City Social Welfare and Development Office and the City Persons With Disability Affairs Office.'
+      );
+    case 'youth-services':
+      return t(
+        "Six reviewed Citizen's Charter services from the City Youth Development Office (CYDO)."
       );
     case 'employment':
       return t(
@@ -127,6 +131,10 @@ function categoryCoverageNote(
     case 'pwd-services':
       return t(
         'This is a bounded collection, not all assistance programs and not complete coverage of CSWDO or City social-welfare services.'
+      );
+    case 'youth-services':
+      return t(
+        'This is a bounded collection, not a complete inventory of City youth, sports, or Sangguniang Kabataan programs. Youth organizations register with the National Youth Commission; the LYDO certification listed here is one of its requirements.'
       );
     case 'employment':
       return t(
